@@ -23,8 +23,12 @@
 
 The previous Free Singapore project, `gcc-homepage` (`svyulvjezdzgooywntyl`), served homepage v1 after migration `gcc_homepage_content_v1` on 28 October 2026. On 18 November it reported `RESTORE_FAILED` and a restore retry was rejected. The replacement uses the Git seed; data from the original project could not be copied.
 
+## Application autofill
+
+Migration `gcc_application_autofill_v1` (Supabase version `20261202112558`) adds the read-only `get_application_autofill` RPC to the hosted project. A rolled-back PostgreSQL test verified field selection, latest-source selection, and account isolation. A request without a user session received HTTP 401 from the hosted Data API. Verification left no test accounts or submissions.
+
 ## Extending deployment
 
-For another environment, apply `schema.sql`, `forms.generated.sql`, and `accounts.sql` as recorded migrations, seed `homepage.v2.json`, and repeat access checks. Follow [backend setup](../docs/BACKEND_SETUP.md) for provider, redirect and frontend environment configuration.
+For another environment, apply `schema.sql`, `forms.generated.sql`, `accounts.sql`, and `autofill.sql` as recorded migrations, seed `homepage.v2.json`, and repeat access checks. Follow [backend setup](../docs/BACKEND_SETUP.md) for provider, redirect and frontend environment configuration.
 
 Store Supabase secret/service-role keys and Google Client Secret in their designated service settings.

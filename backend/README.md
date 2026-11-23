@@ -11,10 +11,28 @@ Panduan utama: [setup dan konfigurasi](../docs/BACKEND_SETUP.md). Bukti penerapa
 | `schema.sql` | Dokumen homepage tunggal dengan kontrak v1/v2 dan akses baca publik |
 | `forms.generated.sql` | Metadata validasi dari tiga konfigurasi form |
 | `accounts.sql` | Profil, pengajuan immutable, validasi, column grants, RLS dan trigger |
+| `autofill.sql` | RPC baca terbatas untuk pengisian ulang antarprogram |
 
 Terapkan dalam urutan di atas sebagai pengelola, ketika project sehat, melalui migration yang tercatat. Rerun tidak mengganti konten atau pengajuan. `gcc_private` berisi helper internal dan tidak boleh diekspos melalui Data API.
 
 `program_applications` menerima hanya `program_slug` dan `answers` dari browser. Database menetapkan pemilik berdasarkan session, ID, versi, dan waktu penerimaan. User hanya dapat membaca pengajuan sendiri; satu pengajuan per program, tanpa edit/delete. Pengelola meninjau lewat dashboard. Tidak ada skor/kelulusan otomatis.
+
+## Autofill pengajuan
+
+Panggil `POST /rest/v1/rpc/get_application_autofill` dengan body `{"target_program":"growthx"}` saat user sudah login. Gunakan publishable key serta access token user. Dari supabase-js:
+
+```ts
+const { data, error } = await supabase.rpc('get_application_autofill', {
+  target_program: 'growthx',
+});
+const suggestion = data?.[0] ?? null;
+```
+
+Hasil adalah array berisi maksimal satu record `{ source_program, answers }`. RPC membaca pengajuan versi 1 terakhir milik user dari program lain. Hasilnya `[]` jika belum ada sumber atau slug tujuan tidak dikenal. Slug yang valid adalah `growthcamp`, `growthx`, dan `growthconnect` (label GrowthClient di website).
+
+- Semua pasangan hanya berbagi `name`, `contactType`, dan `contact` sebagai data kontak.
+- GrowthCamp dan GrowthX juga berbagi `university`, `program`, `semester`, dan `city`. Lokasi usaha GrowthClient tidak ikut disalin.
+- Jika RPC gagal, frontend dapat tetap menawarkan pengisian manual. Saat memakai saran, isi field yang belum disentuh dan perlakukan jenis serta isi kontak sebagai satu pasangan. Pengajuan sudah tersimpan tetap menampilkan konfirmasi yang ada.
 
 ## Maintenance konten
 
