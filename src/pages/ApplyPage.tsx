@@ -5,6 +5,7 @@ import { logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { FaqList, StepBadge } from "../components/content/blocks";
 import { buttonStyles } from "../components/UI/button-styles";
 import { applyClosing, applyFaq, applyHero, businessCase, choosePath, collaborate, contribute, expectations, pathCards } from "../data/apply-content";
+import { revealRef } from "../components/motion/reveal";
 
 const contributeIcons = {
   book: <BookOpen size={22} aria-hidden="true" />,
@@ -54,7 +55,7 @@ export default function ApplyPage() {
               {pathCards.map((card) => {
                 const dark = card.slug === "growthwork";
                 return (
-                  <article key={card.slug} aria-labelledby={`path-${card.slug}`} className={`rounded-3xl p-5 ${dark ? "bg-brand-green text-white" : "bg-white text-black"}`}>
+                  <article ref={revealRef} key={card.slug} aria-labelledby={`path-${card.slug}`} className={`rounded-3xl p-5 ${dark ? "bg-brand-green text-white" : "bg-white text-black"}`}>
                     <p className={`text-[11px] font-bold uppercase tracking-wide ${dark ? "text-white" : "text-teal-deep"}`}>{card.audience}</p>
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                       <h3 id={`path-${card.slug}`} className="font-brand text-[29px] leading-none">{card.name}</h3>
@@ -114,7 +115,7 @@ export default function ApplyPage() {
         <section aria-labelledby="case-title" className={container}>
           <h2 id="case-title" className="font-display text-[38px] font-bold italic leading-tight text-white md:text-5xl">{businessCase.title}</h2>
           <p className="mt-4 text-base font-bold leading-snug text-white md:text-lg">{businessCase.description}</p>
-          <div className="mt-8 rounded-3xl bg-white p-5 md:max-w-2xl">
+          <div ref={revealRef} className="mt-8 rounded-3xl bg-white p-5 md:max-w-2xl">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="inline-block rounded-md bg-sun px-2.5 py-1 text-[11px] font-bold uppercase text-black">{businessCase.badge}</span>
@@ -145,7 +146,7 @@ export default function ApplyPage() {
           <p className="mt-4 text-base font-bold leading-snug text-white md:text-lg">{contribute.description}</p>
           <ul className="mt-8 flex flex-col gap-4 md:grid md:grid-cols-3">
             {contribute.items.map((item) => (
-              <li key={item.title} className="rounded-2xl bg-white p-4 text-black">
+              <li ref={revealRef} key={item.title} className="rounded-2xl bg-white p-4 text-black">
                 <div className="flex items-center gap-4">
                   {contributeIcons[item.icon]}
                   <h3 className="font-display text-[22px] font-bold">{item.title}</h3>
@@ -169,7 +170,7 @@ export default function ApplyPage() {
             <p className="mt-4 text-base leading-snug text-white md:text-lg">{expectations.description}</p>
             <ul className="mt-8 flex flex-col gap-4 md:grid md:grid-cols-3">
               {expectations.items.map((item) => (
-                <li key={item.title} className="rounded-2xl bg-white p-5">
+                <li ref={revealRef} key={item.title} className="rounded-2xl bg-white p-5">
                   <h3 className="font-display text-[26px] font-bold leading-tight text-forest">{item.title}</h3>
                   <p className="mt-3 text-base leading-snug text-forest/80">{item.text}</p>
                 </li>
@@ -186,7 +187,7 @@ export default function ApplyPage() {
         </section>
 
         <section aria-labelledby="apply-closing-title" className="px-6 pb-14 md:px-8 md:pb-24">
-          <div className="mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10">
+          <div ref={revealRef} className="mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10">
             <h2 id="apply-closing-title" className="font-display text-[35px] font-bold italic leading-tight text-white">
               {applyClosing.title.map((line) => <span key={line} className="block">{line}</span>)}
             </h2>

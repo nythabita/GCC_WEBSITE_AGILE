@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Camera, ChevronLeft, Minus, Plus } from "lucide-react";
 import { buttonStyles, type ButtonStyleOptions } from "../UI/button-styles";
+import { revealRef } from "../motion/reveal";
 
 // Shared building blocks for the inner pages (Learn, Apply, Grow, Tentang, Assessment, program detail).
 // Geometry follows the Figma mobile frames: 342px content column, 24px gutters, 16px card radius.
@@ -98,7 +99,7 @@ export function FaqList({ items, label, tone = "mint" }: { items: FaqItem[]; lab
 
 export function ClosingCta({ title, description, cta }: { title: ReactNode; description: string; cta: { label: string; to: string } }) {
   return (
-    <section aria-label="Ajakan bertindak" className="rounded-2xl bg-mint p-5 md:p-10">
+    <section ref={revealRef} aria-label="Ajakan bertindak" className="rounded-2xl bg-mint p-5 md:p-10">
       <h2 className="font-display text-[28px] font-bold leading-[1.1] text-forest md:text-4xl">{title}</h2>
       <p className="mt-4 text-base leading-snug text-forest/80">{description}</p>
       <ArrowLink to={cta.to} className="mt-7">{cta.label}</ArrowLink>

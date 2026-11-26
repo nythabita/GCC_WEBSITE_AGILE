@@ -125,6 +125,14 @@
     color: transparent;
   }
   html { scroll-behavior: smooth; }
+
+  /* Cards fade and rise once as they scroll into view (components/motion/reveal.ts).
+     Screen only, and off for visitors who ask for reduced motion. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-reveal="hidden"] { opacity: 0; }
+    [data-reveal="shown"] { animation: reveal-in 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards; }
+  }
+  @keyframes reveal-in { from { opacity: 0; translate: 0 28px; } }
   .page-container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 16px; }
   .page-section { padding-block: 48px; }
   .page-title { font-size: 36px; font-weight: 700; line-height: 1.1; }

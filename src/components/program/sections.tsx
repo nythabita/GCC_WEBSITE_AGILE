@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import { ArrowLink, BackLink, Eyebrow, FaqList, PageContainer, StepBadge, type FaqItem, type Step } from "../content/blocks";
+import { revealRef } from "../motion/reveal";
 
 // Section building blocks shared by the program pages (GrowthWork, GrowthClient, GrowthCamp).
 // Geometry follows the Figma mobile frames; desktop only widens the column and lays cards in a grid.
@@ -88,7 +89,7 @@ export function CardStack({ items, compact = false, serif = false, small = false
   return (
     <ul className={`flex flex-col gap-4 md:grid md:grid-cols-3 lg:gap-6 ${className}`}>
       {items.map((item, index) => (
-        <li key={item.title} className={`rounded-2xl bg-white px-5 text-forest ${compact ? "py-[18px]" : "py-[18px]"}`}>
+        <li ref={revealRef} key={item.title} className={`rounded-2xl bg-white px-5 text-forest ${compact ? "py-[18px]" : "py-[18px]"}`}>
           <div className="flex items-center gap-4">
             {icons?.[index]}
             <h3 className={serif ? "tracking-normal font-display text-[22px] font-bold leading-tight lg:text-[26px]" : `font-ui font-semibold leading-tight ${compact ? "text-[15px] font-bold lg:text-[17px]" : "text-[17px] lg:text-xl"}`}>{item.title}</h3>
@@ -184,7 +185,7 @@ export type CaseData = { badge: string; name: string; question: string; focus: s
 
 export function CaseCard({ data, icon, soft = false }: { data: CaseData; icon?: string; soft?: boolean }) {
   return (
-    <div className="mt-6 rounded-3xl bg-white p-5 md:max-w-2xl">
+    <div ref={revealRef} className="mt-6 rounded-3xl bg-white p-5 md:max-w-2xl">
       <div className="flex items-start justify-between gap-3">
         <div>
           <span className={`inline-block rounded-md px-2.5 py-1 text-[11px] font-bold uppercase ${soft ? "bg-[#fdebd0] text-berry" : "bg-sun text-black"}`}>{data.badge}</span>
@@ -219,7 +220,7 @@ export function FaqSection({ id, title, items, label, children, eyebrow = "Perta
 export function BerryClosing({ id, title, description, cta }: { id: string; title: TitleLines; description: string; cta: Cta }) {
   return (
     <section aria-labelledby={id} className="px-6 pb-14 md:px-8 md:pb-24">
-      <div className="mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10 lg:max-w-4xl lg:p-14">
+      <div ref={revealRef} className="mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10 lg:max-w-4xl lg:p-14">
         <h2 id={id} className="tracking-normal font-display font-bold italic text-white">
           <span className="block text-[27px] leading-[1.3] lg:text-4xl">{title[0]}</span>
           <span className="block text-[34px] leading-[1.15] lg:text-5xl">{title[1]}</span>

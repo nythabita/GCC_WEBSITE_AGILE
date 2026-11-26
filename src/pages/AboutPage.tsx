@@ -4,6 +4,8 @@ import { aboutHero as aboutHeroPhoto } from "../assets/about";
 import { winnerKanarazukatsu, winnerValexa } from "../assets/home";
 import { buttonStyles } from "../components/UI/button-styles";
 import { aboutClosing, aboutHero, ourImpact, ourJourney, ourPeople, ourPurpose, ourValues, whoWeAre } from "../data/about-content";
+import CountUp from "../components/motion/CountUp";
+import { revealRef } from "../components/motion/reveal";
 
 // About GCC (/about), from the Figma frame "GCC_About Revisi" (1. DISCOVER).
 // The hero and "The People Behind GCC" use the same group photo, as in Figma. The achievement photos are
@@ -125,7 +127,7 @@ function Purpose() {
         <Eyebrow>{ourPurpose.eyebrow}</Eyebrow>
         <Title id="purpose-title" lines={ourPurpose.title} />
         <div className="mt-[38px] md:grid md:grid-cols-2 md:gap-12">
-          <div className="rounded-xl border border-brand-green bg-paper-soft px-5 pb-8 pt-[18px] md:self-start md:px-8">
+          <div ref={revealRef} className="rounded-xl border border-brand-green bg-paper-soft px-5 pb-8 pt-[18px] md:self-start md:px-8">
             <p className={`text-sm font-bold ${ink}`}>{ourPurpose.visionLabel}</p>
             <p className={`mt-4 font-sub text-[23px] font-bold leading-[1.43] md:text-3xl ${ink}`}>{ourPurpose.vision}</p>
           </div>
@@ -161,7 +163,7 @@ function Values() {
         {ourValues.values.map((value) => {
           const { card, Icon } = valueStyles[value.tone];
           return (
-            <li key={value.title} className={`rounded-xl px-[18px] pb-6 pt-[22px] md:px-6 ${card}`}>
+            <li ref={revealRef} key={value.title} className={`rounded-xl px-[18px] pb-6 pt-[22px] md:px-6 ${card}`}>
               <div className="flex items-center gap-[26px]">
                 <Icon size={22} strokeWidth={2.1} aria-hidden="true" className="text-brand-green" />
                 <h3 className={`font-sub text-lg font-bold uppercase ${ink}`}>{value.title}</h3>
@@ -190,8 +192,8 @@ function Impact() {
           <p className={`mt-4 text-sm font-bold ${ink}`}>{mentorship.year}</p>
           <ul className="mt-3 flex flex-col gap-3">
             {mentorship.stats.map((stat) => (
-              <li key={stat.label} className="grid min-h-20 grid-cols-[104px_1fr] items-center rounded-xl bg-white px-5">
-                <span className="font-sub text-[34px] font-bold text-azure">{stat.value}</span>
+              <li ref={revealRef} key={stat.label} className="grid min-h-20 grid-cols-[104px_1fr] items-center rounded-xl bg-white px-5">
+                <span className="font-sub text-[34px] font-bold text-azure"><CountUp value={stat.value} /></span>
                 <span className={`text-base font-bold ${ink}`}>{stat.label}</span>
               </li>
             ))}
@@ -204,8 +206,8 @@ function Impact() {
           <p className={`mt-3 text-base leading-[1.56] ${ink}`}>{team.description}</p>
           <ul className="mt-6 flex flex-col gap-3">
             {team.stats.map((stat) => (
-              <li key={stat.label} className="grid min-h-[90px] grid-cols-[88px_1fr] items-center rounded-xl bg-[#e8f8f3] px-[18px]">
-                <span className="font-sub text-4xl font-bold text-azure">{stat.value}</span>
+              <li ref={revealRef} key={stat.label} className="grid min-h-[90px] grid-cols-[88px_1fr] items-center rounded-xl bg-[#e8f8f3] px-[18px]">
+                <span className="font-sub text-4xl font-bold text-azure"><CountUp value={stat.value} /></span>
                 <span className={`text-[15px] font-bold ${ink}`}>{stat.label}</span>
               </li>
             ))}
@@ -216,7 +218,7 @@ function Impact() {
       <h3 className={`mt-14 max-w-[300px] font-sub text-[22px] font-bold leading-[1.3] md:max-w-none md:text-3xl ${ink}`}>{ourImpact.achievementsTitle}</h3>
       <ul className="mt-6 flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-8">
         {ourImpact.achievements.map((item) => (
-          <li key={item.title}>
+          <li ref={revealRef} key={item.title}>
             <Photo {...achievementPhotos[item.photo]} />
             <h4 className={`mt-6 font-sub text-[22px] font-bold ${ink}`}>{item.title}</h4>
             <p className={`mt-3 text-base leading-[1.56] ${ink}`}>{item.description}</p>

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { BriefcaseBusiness, ChevronDown, ChevronLeft, ChevronRight, MapPin, Search } from "lucide-react";
 import { logoGrowthWork } from "../assets/brand";
 import { growthWorkCopy as copy, growthWorkJobs, jobCategories, jobIndustries, JOBS_PER_PAGE, type GrowthWorkJob } from "../data/growthwork-jobs";
+import { revealRef } from "../components/motion/reveal";
 
 // GrowthWork marketplace (/apply/growthwork), from the Figma frame "GrowthX — Mobile" in
 // "3. PAGE APPLY (GROWTHWORK)". Search, filters and page live in the URL so links and Back keep them.
@@ -43,7 +44,7 @@ function Select({ id, label, icon: Icon, value, options, onChange }: { id: strin
 function JobCard({ job }: { job: GrowthWorkJob }) {
   const titleId = `job-${job.id}`;
   return (
-    <li>
+    <li ref={revealRef}>
       <Link to={`/apply/growthwork/${job.id}`} aria-labelledby={titleId} className="grid grid-cols-[52px_1fr] gap-x-[26px] rounded-[10px] border border-black/50 bg-[#f1f1f1] px-2 py-2 pr-4 transition-colors duration-150 hover:bg-white">
         <span aria-hidden="true" className="flex size-[52px] items-center justify-center rounded-full bg-brand-green text-xl font-bold text-white">CC</span>
         <div className="py-0.5">

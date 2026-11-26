@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { puzzleRed } from "../assets/discover";
 import { heroPitchingDay } from "../assets/home";
 import { assessmentAllPrograms, assessmentHero, assessmentOptions } from "../data/discover-content";
+import { revealRef } from "../components/motion/reveal";
 
 const optionTones = {
   berry: { card: "bg-berry border-berry", badge: "bg-white text-black", title: "text-white", link: "text-white" },
@@ -32,7 +33,7 @@ export default function AssessmentPage() {
           {assessmentOptions.map((option) => {
             const tone = optionTones[option.tone];
             return (
-              <li key={option.number} className={`flex flex-col rounded-2xl border p-3 ${tone.card}`}>
+              <li ref={revealRef} key={option.number} className={`flex flex-col rounded-2xl border p-3 ${tone.card}`}>
                 <div className="flex items-start gap-4">
                   <span className={`flex h-[27px] w-11 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${tone.badge}`}>{option.number}</span>
                   <h2 className={`font-display text-[26px] font-bold italic leading-[0.95] ${tone.title}`}>

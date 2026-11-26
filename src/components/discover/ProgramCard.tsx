@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { iconCheck, programCardBackground } from "../../assets/home";
 import type { Program } from "../../data/site-content";
 import { buttonStyles } from "../UI/button-styles";
+import { revealRef } from "../motion/reveal";
 
 // Program card from the latest Figma card design: green for the student programs,
 // grey (#727272) for GrowthClient so the business (UMKM) side reads differently.
@@ -10,7 +11,7 @@ export default function ProgramCard({ program }: { program: Program }) {
   const surface = program.tone === "grey" ? "bg-[#727272]" : "bg-brand-green";
 
   return (
-    <article aria-labelledby={titleId} className="mx-auto w-full max-w-[326px] md:max-w-none">
+    <article ref={revealRef} aria-labelledby={titleId} className="mx-auto w-full max-w-[326px] md:max-w-none">
       <div className={`relative mx-auto min-h-[419px] w-full max-w-[296px] overflow-hidden rounded-[15px] px-4 pb-8 pt-4 text-white md:max-w-none md:min-h-[460px] md:px-6 md:pt-6 lg:min-h-[500px] lg:px-7 ${surface}`}>
         <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-5" />
         <div className="relative">

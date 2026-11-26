@@ -61,7 +61,7 @@ Font:
 
 Tombol: `buttonStyles({ variant, size, fullWidth, className })`. Varian: primary, secondary, ghost, rose, paper, white, outline, berry, berry-soft, sun. Ukuran sm/md/lg/xl. Link pakai `buttonStyles` pada `Link`/`a`, bukan tombol di dalam link.
 
-Layout: **mobile first** (kelas tanpa prefix = mobile 390px; `md:` ke atas untuk desktop). Container `max-w-7xl px-6 md:px-8`. Desktop diturunkan dari gaya mobile karena Figma hanya punya mobile. Tidak ada animasi kecuali transisi warna singkat.
+Layout: **mobile first** (kelas tanpa prefix = mobile 390px; `md:` ke atas untuk desktop). Container `max-w-7xl px-6 md:px-8`. Desktop diturunkan dari gaya mobile karena Figma hanya punya mobile. Animasi: kartu muncul sekali saat di-scroll (`components/motion/reveal.ts`) dan angka statistik menghitung naik (`CountUp.tsx`), disetujui pemilik 26 Nov 2026, tanpa library, mati saat reduced motion. Selain itu hanya transisi warna singkat; efek tombol ditolak pemilik.
 
 ## 4. Pola kerja yang sudah terbukti
 

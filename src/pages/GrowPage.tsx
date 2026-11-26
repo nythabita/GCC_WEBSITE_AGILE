@@ -4,6 +4,7 @@ import { growEnvelope } from "../assets/discover";
 import { FaqList, StepBadge } from "../components/content/blocks";
 import { buttonStyles } from "../components/UI/button-styles";
 import { growClosing, growFaq, growHero, keepMoving, nextStep, reflection, whatComesNext } from "../data/grow-content";
+import { revealRef } from "../components/motion/reveal";
 
 const icons = {
   book: <BookOpen size={22} aria-hidden="true" className="text-brand-blue" />,
@@ -39,7 +40,7 @@ export default function GrowPage() {
           <section id="kesempatan" aria-labelledby="next-title" className="mt-16 scroll-mt-24 md:mt-24 md:max-w-xl">
             <h2 id="next-title" className="font-display text-[40px] font-bold italic leading-none text-black">{whatComesNext.title}</h2>
             <p className="mt-4 text-base font-bold leading-snug text-black">{whatComesNext.description}</p>
-            <div className="mt-8 rounded-2xl bg-brand-green p-5 text-white">
+            <div ref={revealRef} className="mt-8 rounded-2xl bg-brand-green p-5 text-white">
               <span className="flex size-11 items-center justify-center rounded-lg bg-white"><Info size={22} aria-hidden="true" className="text-brand-blue" /></span>
               <p className="mt-9 font-brand text-2xl leading-tight">
                 {whatComesNext.card.title.map((line) => <span key={line} className="block">{line}</span>)}
@@ -81,7 +82,7 @@ export default function GrowPage() {
             <p className="mt-5 text-base leading-snug text-white/90 md:text-lg">{reflection.description}</p>
             <ul className="mt-8 flex flex-col gap-4 md:grid md:grid-cols-3">
               {reflection.items.map((item) => (
-                <li key={item.label} className={`rounded-2xl p-5 ${item.tone === "rose" ? "bg-rose text-white" : "bg-white text-black"}`}>
+                <li ref={revealRef} key={item.label} className={`rounded-2xl p-5 ${item.tone === "rose" ? "bg-rose text-white" : "bg-white text-black"}`}>
                   <div className="flex items-center gap-3">
                     {icons[item.icon]}
                     <p className={`text-[11px] font-bold uppercase tracking-wide ${item.tone === "rose" ? "text-white" : "text-slate"}`}>{item.label}</p>
@@ -100,7 +101,7 @@ export default function GrowPage() {
             <p className="mt-4 text-base leading-snug text-white/90 md:text-lg">{nextStep.description}</p>
             <div className="mt-8 flex flex-col gap-4 md:grid md:grid-cols-2">
               {nextStep.cards.map((card) => (
-                <div key={card.title} className={`rounded-2xl p-5 ${card.tone === "sun" ? "bg-sun" : "bg-mint-wash"}`}>
+                <div ref={revealRef} key={card.title} className={`rounded-2xl p-5 ${card.tone === "sun" ? "bg-sun" : "bg-mint-wash"}`}>
                   <h3 className={`font-brand text-[32px] leading-tight ${card.tone === "sun" ? "text-black" : "text-navy"}`}>{card.title}</h3>
                   <p className="mt-3 text-base leading-snug text-black">{card.description}</p>
                   <Link to={card.cta.to} className={buttonStyles({ variant: card.tone === "sun" ? "white" : "sun", size: "md", fullWidth: true, className: "mt-5 text-[15px]" })}>

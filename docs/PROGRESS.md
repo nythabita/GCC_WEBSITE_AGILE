@@ -84,3 +84,10 @@ python -I pdf_extract.py "<pdf>" <outdir> --y0=267 --zoom=1 <name>:<x>:392:<ting
 - Aset dari Figma (diekspor lewat plugin API di browser, 26 Nov): logo GrowthWork & GrowthClient baru (`src/assets/brand/logo-growth{work,client}.webp`), foto mentor Akmal & Kevin (`src/assets/discover/`), foto hero/tim About (`src/assets/about/`). Foto pencapaian About memakai foto pemenang yang sudah ada (versi Figma hanya 87–174px).
 - Placeholder yang tersisa: data loker selain 5 kartu Figma + detail "Konsultan Marine" (`src/data/growthwork-jobs.ts`).
 - QA: `docs/qa/routes.mjs` diperbarui; `form-flow.mjs` (alur GrowthX lama) usang.
+
+## Animasi kartu & angka (26 Nov 2026)
+
+- Kartu di Discover, About, /programs, Apply, Assessment, Grow, Learn, GrowthCamp/GrowthClient, dan daftar loker GrowthWork: `ref={revealRef}`.
+- Angka Track Record (Discover) dan statistik Our Impact (About): `<CountUp>`.
+- CSS + IntersectionObserver saja (Motion & tw-animate-css dicoba lalu dibuang karena berat). Pemilik tidak mau efek tombol.
+- `docs/qa/shot.mjs` memakai reduced motion supaya screenshot penuh tidak menyembunyikan kartu.

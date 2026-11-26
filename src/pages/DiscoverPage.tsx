@@ -16,6 +16,8 @@ import {
   type DiscoverProgram,
 } from "../data/discover-content";
 import { community } from "../data/site-content";
+import CountUp from "../components/motion/CountUp";
+import { revealRef } from "../components/motion/reveal";
 
 // Landing page (/), from the Figma frame "GCC_Discover Revisi" (1. DISCOVER). Mobile values are the
 // design's 390px frame; md+ spreads the same blocks into columns.
@@ -91,7 +93,7 @@ function WhyGrow() {
           {whyGrow.items.map((item) => {
             const Icon = whyIcons[item.icon];
             return (
-              <li key={item.title} className="grid grid-cols-[24px_1fr] gap-x-[22px] rounded-xl border border-black bg-white px-[18px] py-[18px] md:px-6 md:py-6">
+              <li ref={revealRef} key={item.title} className="grid grid-cols-[24px_1fr] gap-x-[22px] rounded-xl border border-black bg-white px-[18px] py-[18px] md:px-6 md:py-6">
                 <Icon size={22} strokeWidth={2.25} aria-hidden="true" className="mt-0.5 text-brand-green" />
                 <div>
                   <h3 className="font-sub text-lg font-bold leading-snug text-[#24272b]">{item.title}</h3>
@@ -110,7 +112,7 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
   const logo = programLogos[program.slug];
   const titleId = `discover-program-${program.slug}`;
   return (
-    <article aria-labelledby={titleId} className="relative overflow-hidden rounded-[15px] border border-white bg-brand-green px-[17px] pb-7 pt-5 text-white md:px-7 md:pt-7">
+    <article ref={revealRef} aria-labelledby={titleId} className="relative overflow-hidden rounded-[15px] border border-white bg-brand-green px-[17px] pb-7 pt-5 text-white md:px-7 md:pt-7">
       <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-10" />
       <div className="relative flex h-full flex-col">
         <div className="flex items-start justify-between gap-3">
@@ -165,7 +167,7 @@ function Mentors() {
       <p className="mt-3 text-center font-sub text-base font-bold text-[#24272b] md:text-xl">{discoverMentors.subtitle}</p>
       <ul className="mt-[42px] flex flex-col gap-12 md:mx-auto md:mt-12 md:grid md:max-w-5xl md:grid-cols-2 md:gap-8">
         {discoverMentors.items.map((mentor) => (
-          <li key={mentor.name} className="rounded-xl border border-black/50 bg-white px-[21px] pb-6 pt-[21px] md:px-7 md:pt-7">
+          <li ref={revealRef} key={mentor.name} className="rounded-xl border border-black/50 bg-white px-[21px] pb-6 pt-[21px] md:px-7 md:pt-7">
             <div className="grid grid-cols-[82px_1fr] gap-x-5">
               <img src={mentorPhotos[mentor.name]} alt={`Foto ${mentor.name}`} width={82} height={96} className="block h-24 w-[82px] bg-black object-cover" />
               <div>
@@ -228,8 +230,8 @@ function Impact() {
         <h3 className="mt-[50px] text-center font-display text-[40px] font-bold italic leading-[1.1] text-black md:mt-20 md:text-6xl">{discoverImpact.trackRecordTitle}</h3>
         <ul className="mx-auto mt-[22px] grid max-w-[351px] grid-cols-2 gap-x-[23px] gap-y-[21px] md:mt-12 md:max-w-5xl md:grid-cols-4 md:gap-6">
           {discoverImpact.stats.map((stat) => (
-            <li key={stat.label} className="flex min-h-[106px] flex-col items-center justify-center rounded-[10px] bg-rose px-3 py-3 text-center text-white md:min-h-[150px]">
-              <p className="font-display text-5xl font-bold italic leading-none md:text-6xl">{stat.value}</p>
+            <li ref={revealRef} key={stat.label} className="flex min-h-[106px] flex-col items-center justify-center rounded-[10px] bg-rose px-3 py-3 text-center text-white md:min-h-[150px]">
+              <p className="font-display text-5xl font-bold italic leading-none md:text-6xl"><CountUp value={stat.value} /></p>
               <p className="mt-2 font-display text-base font-bold leading-tight md:text-xl">{stat.label}</p>
             </li>
           ))}
