@@ -1,7 +1,7 @@
-import ProgramCard from "../components/home/ProgramCard";
-import { programs } from "../data/homepage-content";
+import ProgramCard from "../components/discover/ProgramCard";
+import { programs } from "../data/site-content";
 
-// "Explore Page" (latest Figma export, Group 72): the three program cards on their own page.
+// Program list (/programs, reached from "Pilih Program"): the three program cards on their own page.
 // White fades to the brand green behind the middle card and back to white.
 export default function ProgramsPage() {
   return (
@@ -11,7 +11,7 @@ export default function ProgramsPage() {
           Explore How We Learn and Grow
         </h1>
         <div className="mt-[37px] flex flex-col gap-[75px] md:mt-14 md:grid md:grid-cols-3 md:items-start md:gap-8">
-          {programs.map((program) => <ProgramCard key={program.slug} program={program} variant="explore" />)}
+          {programs.map((program) => <ProgramCard key={program.slug} program={program} />)}
         </div>
       </div>
     </main>

@@ -6,7 +6,7 @@ export const growHero = {
   title: ["Your Next Step", "Starts Here"],
   description: "Terus kembangkan diri setelah belajar dan praktik. Kenali arah pengembanganmu dan jelajahi kesempatan berikutnya bersama GCC.",
   cta: { label: "Lihat kesempatan", to: "/grow#kesempatan" },
-  photoCaption: "GrowthX Internal Training",
+  photoCaption: "GrowthWork Internal Training",
 };
 
 export const whatComesNext = {
@@ -20,7 +20,7 @@ export const keepMoving = {
   description: "Gunakan proses belajar dan praktik sebagai bekal untuk menentukan langkah berikutnya.",
   steps: [
     { number: "01", title: "Bangun fondasi", description: "Kenali konsep dan cara berpikir consulting melalui GrowthCamp.", tone: "blue" },
-    { number: "02", title: "Terapkan keterampilan", description: "Jelajahi GrowthX dan proses tinjauan kesiapan untuk kontribusi proyek.", tone: "teal" },
+    { number: "02", title: "Terapkan keterampilan", description: "Jelajahi GrowthWork dan proses tinjauan kesiapan untuk kontribusi proyek.", tone: "teal" },
     { number: "03", title: "Tentukan langkah berikutnya", description: "Refleksikan pengalamanmu, kenali hal yang perlu dikembangkan, dan periksa kesempatan yang tersedia.", tone: "red" },
   ] as const,
 };
@@ -40,7 +40,7 @@ export const nextStep = {
   description: "Kamu dapat kembali belajar atau mengenali jalur kontribusi proyek.",
   cards: [
     { title: "Perkuat fondasi", description: "Pelajari GrowthCamp untuk membangun dasar consulting dan problem solving.", cta: { label: "Jelajahi Learn", to: "/learn" }, tone: "sun" },
-    { title: "Kenali penerapan", description: "Pelajari jalur GrowthX untuk mahasiswa dan GrowthConnect untuk pengajuan tantangan UMKM.", cta: { label: "Jelajahi Apply", to: "/apply" }, tone: "mint" },
+    { title: "Kenali penerapan", description: "Pelajari jalur GrowthWork untuk mahasiswa dan GrowthClient untuk pengajuan tantangan UMKM.", cta: { label: "Jelajahi Apply", to: "/apply" }, tone: "mint" },
   ] as const,
 };
 

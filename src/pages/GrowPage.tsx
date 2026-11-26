@@ -31,7 +31,7 @@ export default function GrowPage() {
               </Link>
             </div>
             <figure className="mx-auto mt-9 max-w-[218px] md:mt-0">
-              <img src={growEnvelope} alt="Foto tim GrowthX dalam amplop" className="block h-auto w-full" />
+              <img src={growEnvelope} alt="Foto tim GrowthWork dalam amplop" className="block h-auto w-full" />
               <figcaption className="-mt-2 -rotate-3 text-center font-display text-[22px] font-bold text-black">{growHero.photoCaption}</figcaption>
             </figure>
           </section>

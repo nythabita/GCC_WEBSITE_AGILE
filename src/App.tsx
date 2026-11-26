@@ -5,16 +5,17 @@ import Footer from "./components/layout/footer";
 import LearnPage from "./pages/LearnPage";
 import ApplyPage from "./pages/ApplyPage";
 import GrowPage from "./pages/GrowPage";
-import HomePageLoader from "./pages/HomePageLoader";
 import DiscoverPage from "./pages/DiscoverPage";
+import AboutPage from "./pages/AboutPage";
 import AssessmentPage from "./pages/AssessmentPage";
 import ProgramsPage from "./pages/ProgramsPage";
-import GrowthXPage from "./pages/GrowthXPage";
-import GrowthConnectPage from "./pages/GrowthConnectPage";
+import GrowthWorkPage from "./pages/GrowthWorkPage";
+import GrowthWorkJobPage from "./pages/GrowthWorkJobPage";
+import GrowthWorkApplyPage from "./pages/GrowthWorkApplyPage";
+import GrowthClientPage from "./pages/GrowthClientPage";
 import GrowthCampPage from "./pages/GrowthCampPage";
 import LoginPage from "./pages/LoginPage";
 import ProgramForm from "./components/form/ProgramForm";
-import { growthxForm } from "./data/forms/growthx-form";
 import { growthconnectForm } from "./data/forms/growthconnect-form";
 import { growthcampForm } from "./data/forms/growthcamp-form";
 import RequireAuth from "./auth/RequireAuth";
@@ -40,23 +41,30 @@ export default function App() {
       <ScrollToHash />
       {!bare && <Navbar />}
       <Routes>
-        <Route path="/" element={<HomePageLoader />} />
+        {/* Discover is the landing page; there is no separate Home page any more. */}
+        <Route path="/" element={<DiscoverPage />} />
+        <Route path="/discover" element={<Navigate to="/" replace />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/apply" element={<ApplyPage />} />
         <Route path="/grow" element={<GrowPage />} />
-        <Route path="/discover" element={<DiscoverPage />} />
-        <Route path="/about" element={<Navigate to="/discover" replace />} />
         <Route path="/assessment" element={<AssessmentPage />} />
         <Route path="/programs" element={<ProgramsPage />} />
         <Route path="/pilih-program" element={<Navigate to="/assessment" replace />} />
         <Route path="/learn/growthcamp" element={<GrowthCampPage />} />
         <Route path="/learn/growthcamp/form" element={<RequireAuth><ProgramForm config={growthcampForm} /></RequireAuth>} />
-        <Route path="/apply/growthx" element={<GrowthXPage />} />
-        <Route path="/apply/growthx/form" element={<RequireAuth><ProgramForm config={growthxForm} /></RequireAuth>} />
-        <Route path="/apply/growthconnect" element={<GrowthConnectPage />} />
-        <Route path="/apply/growthconnect/form" element={<RequireAuth><ProgramForm config={growthconnectForm} /></RequireAuth>} />
+        <Route path="/apply/growthwork" element={<GrowthWorkPage />} />
+        <Route path="/apply/growthwork/:jobId" element={<GrowthWorkJobPage />} />
+        <Route path="/apply/growthwork/:jobId/lamar" element={<RequireAuth><GrowthWorkApplyPage /></RequireAuth>} />
+        <Route path="/apply/growthclient" element={<GrowthClientPage />} />
+        <Route path="/apply/growthclient/form" element={<RequireAuth><ProgramForm config={growthconnectForm} /></RequireAuth>} />
+        {/* Old program names (GrowthX → GrowthWork, GrowthConnect → GrowthClient). */}
+        <Route path="/apply/growthx" element={<Navigate to="/apply/growthwork" replace />} />
+        <Route path="/apply/growthx/form" element={<Navigate to="/apply/growthwork" replace />} />
+        <Route path="/apply/growthconnect" element={<Navigate to="/apply/growthclient" replace />} />
+        <Route path="/apply/growthconnect/form" element={<Navigate to="/apply/growthclient/form" replace />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="*" element={<HomePageLoader />} />
+        <Route path="*" element={<DiscoverPage />} />
       </Routes>
       {!bare && <Footer />}
     </>

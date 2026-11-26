@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test';
-import homepage from '../backend/homepage.v2.json' with { type: 'json' };
 
 const owner = '11111111-1111-4111-8111-111111111111';
 const savedId = '33333333-3333-4333-8333-333333333333';
@@ -42,7 +41,7 @@ async function completeForm(page: Page, steps = 4) {
 }
 
 test('a logged-out visitor must sign in before accessing a program form', async ({page})=> {
-  await page.goto('/apply/growthx/form');
+  await page.goto('/apply/growthclient/form');
   await expect(page).toHaveURL(/\/login\?next=/);
   await expect(page.getByRole('heading',{name:'Masuk ke GCC'})).toBeVisible();
 });
@@ -73,12 +72,12 @@ test('Google redirect exchanges the code and returns to the protected form', asy
     await route.fulfill({ json: sessionFixture() });
   });
   await page.route('**/rest/v1/program_applications?*', (route) => route.fulfill({ json: [] }));
-  await page.goto('/apply/growthx/form');
+  await page.goto('/apply/growthclient/form');
   await page.getByRole('button', { name: 'Lanjutkan dengan Google' }).click();
   await expect(page.getByRole('heading', { name: 'Anda sudah masuk' })).toBeVisible();
   await expect(page.getByText('tester@example.com')).toBeVisible();
   await page.getByRole('button', { name: 'Lanjutkan', exact: true }).click();
-  await expect(page).toHaveURL(/\/apply\/growthx\/form$/);
+  await expect(page).toHaveURL(/\/apply\/growthclient\/form$/);
   await expect(page.locator('form')).toBeVisible();
 });
 
@@ -92,34 +91,62 @@ test('a denied Google consent shows a retryable error', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('Login Google belum berhasil');
   await expect(page.getByRole('button', { name: 'Lanjutkan dengan Google' })).toBeEnabled();
 });
-test('invalid URL shows an actionable field error before advancing to review', async({page})=> {
-  await signInFixture(page); await page.route('**/rest/v1/program_applications*',route=>route.fulfill({status:200,contentType:'application/json',body:'[]'}));
-  await page.goto('/apply/growthx/form'); await completeForm(page,2);
-  for (const field of await page.locator('form input[type=text],form textarea').all()) await field.fill('Jawaban uji');
-  await page.locator('input[name="portfolio"]').fill('https://example.com:bad');
-  await page.locator('form button[type=submit]').click();
-  await expect(page.getByRole('alert').filter({hasText:/tautan/})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Show Your Experience'})).toBeVisible();
-});
-test('homepage reports API failure honestly and exposes retry', async ({page})=> {
-  await page.route('**/rest/v1/homepage_content*', route=>route.fulfill({status:503,body:'Unavailable'}));
-  await page.goto('/');
-  await expect(page.getByRole('button',{name:'Coba lagi',exact:true})).toBeVisible();
-  await expect(page.getByRole('alert')).toBeVisible();
-});
-
-test('homepage reads the current hero, about, and calls to action from the API', async ({ page }) => {
-  await page.route('**/rest/v1/homepage_content*', (route) => route.fulfill({
-    json: [{ id: 'home', content: homepage, updated_at: '2026-11-18T00:00:00Z' }],
-  }));
+test('Discover is the landing page and needs no homepage API', async ({ page }) => {
+  let homepageRequests = 0;
+  await page.route('**/rest/v1/homepage_content*', (route) => { homepageRequests++; return route.abort(); });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Think Structurally/);
-  await expect(page.getByRole('heading', { name: homepage.about.title })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Explore Our Programs', exact: true }).first()).toHaveAttribute('href', '/programs');
-  await expect(page.getByRole('link', { name: 'Find Your Starting Point', exact: true }).first()).toHaveAttribute('href', '/assessment');
+  await expect(page.getByRole('link', { name: 'Jelajahi Program', exact: true }).first()).toHaveAttribute('href', '/programs');
+  await expect(page.getByRole('link', { name: 'About GCC', exact: true }).first()).toHaveAttribute('href', '/about');
+  await page.goto('/discover');
+  await expect(page).toHaveURL(/\/$/);
+  expect(homepageRequests).toBe(0);
 });
 
-for(const [slug,path] of [['growthcamp','/learn/growthcamp/form'],['growthx','/apply/growthx/form'],['growthconnect','/apply/growthconnect/form']] as const) {
+test('old program URLs redirect to GrowthWork and GrowthClient', async ({ page }) => {
+  await page.goto('/apply/growthx');
+  await expect(page).toHaveURL(/\/apply\/growthwork$/);
+  await page.goto('/apply/growthconnect');
+  await expect(page).toHaveURL(/\/apply\/growthclient$/);
+});
+
+test('GrowthWork listing filters and paginates ten jobs per page', async ({ page }) => {
+  await page.goto('/apply/growthwork');
+  const cards = page.locator('#job-list li h2');
+  await expect(cards).toHaveCount(10);
+  await page.getByRole('button', { name: 'Halaman 3', exact: true }).click();
+  await expect(page).toHaveURL(/page=3/);
+  await page.getByLabel('Industri').selectOption('F&B');
+  await expect(cards).toHaveCount(3);
+  await page.getByRole('searchbox', { name: 'Cari loker' }).fill('erp');
+  await page.getByRole('button', { name: 'Cari loker' }).click();
+  await expect(cards).toHaveCount(1);
+});
+
+test('GrowthWork application requires login and returns to the same job', async ({ page }) => {
+  await page.goto('/apply/growthwork/konsultan-marine');
+  await page.getByRole('link', { name: 'Lamar Sekarang' }).click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fapply%2Fgrowthwork%2Fkonsultan-marine%2Flamar$/);
+});
+
+test('GrowthWork application validates the CV and shows the confirmation', async ({ page }) => {
+  await signInFixture(page);
+  await page.goto('/apply/growthwork/konsultan-marine/lamar');
+  await page.getByRole('button', { name: 'Kirim Lamaran' }).click();
+  await expect(page.getByText('Unggah CV kamu dulu.')).toBeVisible();
+  const cv = page.locator('#apply-cv');
+  await cv.setInputFiles({ name: 'cv.docx', mimeType: 'application/msword', buffer: Buffer.from('x') });
+  await expect(page.getByText('CV harus berformat PDF.')).toBeVisible();
+  await cv.setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') });
+  await page.getByLabel('Nama Lengkap').fill('Test Student');
+  await page.getByLabel('Tempat, Tanggal Lahir').fill('Bandung, 17 Agustus 2003');
+  await page.getByLabel('Pengalaman Kerja').fill('Magang analis.');
+  await page.getByRole('button', { name: 'Kirim Lamaran' }).click();
+  await expect(page.getByRole('heading', { name: 'Jawaban dikirim' })).toBeVisible();
+});
+
+// The GrowthClient form still saves under the backend slug 'growthconnect'.
+for(const [slug,path] of [['growthcamp','/learn/growthcamp/form'],['growthconnect','/apply/growthclient/form']] as const) {
   test(`${slug}: failed save preserves form, successful save shows server receipt, reload shows existing submission`, async({page})=> {
     await signInFixture(page); let fail=true; let stored=false; let posts=0;
     const receipt={id:savedId,user_id:owner,program_slug:slug,form_version:1,submitted_at:'2026-11-18T00:00:00Z'};
@@ -145,15 +172,5 @@ test('signed-in user can sign out from navigation', async({page})=> {
   await page.route('**/auth/v1/logout*',route=>route.fulfill({status:204}));
   await page.goto('/programs'); await page.getByRole('button',{name:/Buka menu/}).click();
   await page.getByRole('button',{name:'Logout',exact:true}).click();
-  await page.goto('/apply/growthx/form'); await expect(page).toHaveURL(/\/login\?next=/);
-});
-test('changing selected contribution areas keeps each explanation attached to its area', async({page})=> {
-  await signInFixture(page);
-  await page.route('**/rest/v1/program_applications*',route=>route.fulfill({status:200,contentType:'application/json',body:'[]'}));
-  await page.goto('/apply/growthx/form'); await completeForm(page,1);
-  const areas=page.locator('fieldset[data-field="areas"]');
-  await areas.getByLabel('Analisis data',{exact:true}).check(); await areas.getByLabel('Pemasaran',{exact:true}).check();
-  await page.locator('textarea[name="abilities.0"]').fill('Analysis ability'); await page.locator('textarea[name="abilities.1"]').fill('Marketing ability');
-  await areas.getByLabel('Analisis data',{exact:true}).uncheck();
-  await expect(page.locator('textarea[name="abilities.0"]')).toHaveValue('Marketing ability');
+  await page.goto('/apply/growthclient/form'); await expect(page).toHaveURL(/\/login\?next=/);
 });

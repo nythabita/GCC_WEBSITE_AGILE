@@ -4,7 +4,8 @@
 import { chromium } from "playwright-core";
 
 const base = process.argv[2] ?? "http://localhost:5173";
-const ROUTES = ["/apply/growthx/form", "/apply/growthconnect/form", "/learn/growthcamp/form"];
+// GrowthX's multi-step form was replaced by the GrowthWork application (/apply/growthwork/:id/lamar).
+const ROUTES = ["/apply/growthclient/form", "/learn/growthcamp/form"];
 const browser = await chromium.launch();
 let failed = 0;
 const check = (name, ok) => { console.log(ok ? "ok  " : "FAIL", name); if (!ok) failed++; };

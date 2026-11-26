@@ -1,21 +1,21 @@
 import type { Step } from "../components/content/blocks";
 import type { CardItem, CaseData, TitleLines } from "../components/program/sections";
 
-// GrowthConnect program page, from the "4. PAGE APPLY - GROWTHCONNECT" Figma export. Static until the backend is connected.
-const formTo = "/apply/growthconnect/form";
+// GrowthClient program page, from the "4. PAGE APPLY - GROWTHCLIENT" Figma export. Static until the backend is connected.
+const formTo = "/apply/growthclient/form";
 
 export const connectHero = {
   eyebrow: "Pengajuan tantangan bisnis • UMKM",
-  name: "GrowthConnect",
+  name: "GrowthClient",
   title: ["Bring Your", "Business Challenge"] as TitleLines,
   description: "Ceritakan tantangan bisnis Anda agar GCC dapat memahami kebutuhan usaha dan meninjau kemungkinan kolaborasi.",
   cta: { label: "Ajukan Kasus Bisnis", to: formTo },
 };
 
 export const connectAbout = {
-  eyebrow: "Tentang GrowthConnect",
+  eyebrow: "Tentang GrowthClient",
   title: ["Start with Your", "Business Needs"] as TitleLines,
-  description: "GrowthConnect adalah jalur bagi UMKM untuk mengajukan permasalahan bisnis. Pengajuan membantu GCC memahami konteks usaha sebelum membahas kebutuhan dan lingkup kolaborasi.",
+  description: "GrowthClient adalah jalur bagi UMKM untuk mengajukan permasalahan bisnis. Pengajuan membantu GCC memahami konteks usaha sebelum membahas kebutuhan dan lingkup kolaborasi.",
   cards: [
     { title: "Untuk siapa?", text: "Pemilik UMKM atau perwakilan usaha yang memahami kondisi bisnis dan kebutuhan pengembangan usahanya." },
     { title: "Apa yang diajukan?", text: "Konteks usaha, tantangan utama, upaya yang sudah dilakukan, dan hasil yang diharapkan." },

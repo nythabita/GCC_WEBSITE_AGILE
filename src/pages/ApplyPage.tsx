@@ -1,8 +1,7 @@
 import { ArrowRight, BookOpen, Goal, MessageSquareText } from "lucide-react";
 import { Link } from "react-router";
 import { applyAwardPhoto, applyCampPhoto, iconStore } from "../assets/discover";
-import { logoGrowthConnect } from "../assets/brand";
-import { logoGrowthXMini } from "../assets/home";
+import { logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { FaqList, StepBadge } from "../components/content/blocks";
 import { buttonStyles } from "../components/UI/button-styles";
 import { applyClosing, applyFaq, applyHero, businessCase, choosePath, collaborate, contribute, expectations, pathCards } from "../data/apply-content";
@@ -53,16 +52,16 @@ export default function ApplyPage() {
             <p className="mt-3 text-base text-forest/80 md:text-lg">{choosePath.description}</p>
             <div className="mt-8 flex flex-col gap-6 md:grid md:grid-cols-2 md:items-start">
               {pathCards.map((card) => {
-                const dark = card.slug === "growthx";
+                const dark = card.slug === "growthwork";
                 return (
                   <article key={card.slug} aria-labelledby={`path-${card.slug}`} className={`rounded-3xl p-5 ${dark ? "bg-brand-green text-white" : "bg-white text-black"}`}>
                     <p className={`text-[11px] font-bold uppercase tracking-wide ${dark ? "text-white" : "text-teal-deep"}`}>{card.audience}</p>
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                       <h3 id={`path-${card.slug}`} className="font-brand text-[29px] leading-none">{card.name}</h3>
                       {dark ? (
-                        <img src={logoGrowthXMini} alt="Logo GrowthX Mentoring" className="w-[110px] shrink-0" />
+                        <img src={logoGrowthWork} alt="Logo GrowthWork" className="w-[110px] shrink-0" />
                       ) : (
-                        <img src={logoGrowthConnect} alt="Logo GrowthConnect" className="w-[96px] shrink-0" />
+                        <img src={logoGrowthClient} alt="Logo GrowthClient" className="w-[72px] shrink-0" />
                       )}
                     </div>
                     <p className="mt-5 font-display text-[26px] font-bold italic leading-tight">

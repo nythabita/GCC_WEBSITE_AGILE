@@ -15,7 +15,7 @@ export const choosePath = {
 };
 
 export type PathCard = {
-  slug: "growthx" | "growthconnect";
+  slug: "growthwork" | "growthclient";
   audience: string;
   name: string;
   tagline: string[];
@@ -26,9 +26,9 @@ export type PathCard = {
 
 export const pathCards: PathCard[] = [
   {
-    slug: "growthx",
+    slug: "growthwork",
     audience: "Untuk mahasiswa",
-    name: "GrowthX",
+    name: "GrowthWork",
     tagline: ["Put Your Skills", "into Practice"],
     description: "Sampaikan minat dan kesiapan untuk berkontribusi dalam proyek bersama GCC.",
     details: [
@@ -36,12 +36,12 @@ export const pathCards: PathCard[] = [
       { title: "Yang ditinjau", text: "Keahlian, pengalaman, dan ketersediaan waktu." },
       { title: "Langkah berikutnya", text: "Tinjauan kesiapan dan pembentukan tim oleh GCC." },
     ],
-    cta: { label: "Lihat GrowthX", to: "/apply/growthx" },
+    cta: { label: "Lihat GrowthWork", to: "/apply/growthwork" },
   },
   {
-    slug: "growthconnect",
+    slug: "growthclient",
     audience: "Untuk pemilik UMKM",
-    name: "GrowthConnect",
+    name: "GrowthClient",
     tagline: ["Bring Your", "Business Challenge"],
     description: "Ceritakan konteks usaha dan tantangan bisnis agar GCC memahami kebutuhan Anda.",
     details: [
@@ -49,7 +49,7 @@ export const pathCards: PathCard[] = [
       { title: "Yang dibutuhkan", text: "Profil usaha, tantangan, dan hasil yang diharapkan." },
       { title: "Langkah berikutnya", text: "Diskusi kebutuhan dan kesepakatan lingkup proyek." },
     ],
-    cta: { label: "Lihat GrowthConnect", to: "/apply/growthconnect" },
+    cta: { label: "Lihat GrowthClient", to: "/apply/growthclient" },
   },
 ];
 
@@ -76,7 +76,7 @@ export const businessCase = {
     { title: "Pertanyaan utama", text: "Bagaimana menentukan strategi pemasaran yang sesuai dengan pelanggan dan kapasitas usaha?" },
     { title: "Contoh keluaran", text: "Analisis pelanggan, pilihan strategi pemasaran, dan rekomendasi langkah awal." },
   ],
-  cta: { label: "Lihat contoh kasus", to: "/apply/growthconnect" },
+  cta: { label: "Lihat contoh kasus", to: "/apply/growthclient" },
 };
 
 export const contribute = {

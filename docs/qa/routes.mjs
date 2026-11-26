@@ -5,7 +5,9 @@ import { chromium } from "playwright-core";
 const base = process.argv[2] ?? "http://localhost:5173";
 const ROUTES = [
   "/", "/discover", "/about", "/assessment", "/pilih-program", "/programs",
-  "/learn", "/learn/growthcamp", "/learn/growthcamp/form", "/apply", "/apply/growthx", "/apply/growthx/form", "/apply/growthconnect", "/apply/growthconnect/form",
+  "/learn", "/learn/growthcamp", "/learn/growthcamp/form", "/apply",
+  "/apply/growthwork", "/apply/growthwork?page=2", "/apply/growthwork/konsultan-marine", "/apply/growthwork/konsultan-marine/lamar", "/apply/growthwork/tidak-ada",
+  "/apply/growthclient", "/apply/growthclient/form", "/apply/growthx", "/apply/growthx/form", "/apply/growthconnect", "/apply/growthconnect/form",
   "/grow", "/login", "/xyz",
 ];
 

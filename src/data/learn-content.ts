@@ -45,10 +45,10 @@ export const learningToPractice = {
   steps: [
     { number: "01", title: "Bangun fondasi", description: "Pelajari konsep melalui GrowthCamp.", tone: "teal" },
     { number: "02", title: "Latih penerapan", description: "Gunakan studi kasus dan diskusi untuk melatih analisis.", tone: "rose" },
-    { number: "03", title: "Jelajahi pengalaman proyek", description: "Pelajari GrowthX dan proses tinjauan kesiapan untuk berkontribusi.", tone: "teal" },
+    { number: "03", title: "Jelajahi pengalaman proyek", description: "Pelajari GrowthWork dan proses tinjauan kesiapan untuk berkontribusi.", tone: "teal" },
   ] satisfies Step[],
   note: "Partisipasi proyek mengikuti proses tinjauan GCC.",
-  cta: { label: "Kenali GrowthX", to: "/apply/growthx" },
+  cta: { label: "Kenali GrowthWork", to: "/apply/growthwork" },
 };
 
 // TODO(review): Figma shows only the first answer in full; the other two answers are drafted from the page's own wording.

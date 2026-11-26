@@ -1,3 +1,4 @@
+// OUTDATED: the GrowthX multi-step form was replaced by the GrowthWork job application (Nov 2026).
 // Smoke test for the GrowthX multi-step form: validation, per-step navigation, review state, finish.
 // Usage: node form-flow.mjs [baseUrl=http://localhost:5173]
 import { chromium } from "playwright-core";

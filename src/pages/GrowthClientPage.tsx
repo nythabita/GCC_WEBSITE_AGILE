@@ -1,15 +1,15 @@
-import { logoGrowthConnect } from "../assets/brand";
+import { logoGrowthClient } from "../assets/brand";
 import { PageContainer } from "../components/content/blocks";
 import { BerryClosing, CardStack, CaseCard, FaqSection, LabeledList, Note, ProgramHero, SectionHead, Timeline } from "../components/program/sections";
-import { connectAbout, connectAreas, connectCase, connectClosing, connectExpect, connectFaq, connectFlow, connectHero, connectPlan, connectPrepare, connectProblem } from "../data/growthconnect-content";
+import { connectAbout, connectAreas, connectCase, connectClosing, connectExpect, connectFaq, connectFlow, connectHero, connectPlan, connectPrepare, connectProblem } from "../data/growthclient-content";
 
-// "4. PAGE APPLY - GROWTHCONNECT" — program landing at /apply/growthconnect.
-export default function GrowthConnectPage() {
+// "4. PAGE APPLY - GROWTHCLIENT" — program landing at /apply/growthclient.
+export default function GrowthClientPage() {
   const h = connectHero;
   return (
     <main className="tracking-[0.02em]">
       <div className="bg-[linear-gradient(to_bottom,#fbfefd,#cff3ea_45%,#b9eddf)]">
-        <ProgramHero eyebrow={h.eyebrow} name={h.name} logo={logoGrowthConnect} logoAlt="Logo GrowthConnect" logoWidth={120} title={h.title} description={h.description} cta={h.cta} backTo="/programs" />
+        <ProgramHero eyebrow={h.eyebrow} name={h.name} logo={logoGrowthClient} logoAlt="Logo GrowthClient" logoWidth={84} title={h.title} description={h.description} cta={h.cta} backTo="/programs" />
         <section aria-labelledby="gc-about" className="pb-0 pt-6 md:pb-20">
           <PageContainer>
             <SectionHead id="gc-about" eyebrow={connectAbout.eyebrow} title={connectAbout.title} description={connectAbout.description} />
@@ -74,7 +74,7 @@ export default function GrowthConnectPage() {
         </PageContainer>
       </section>
 
-      <FaqSection id="gc-faq" title="Good to Know" items={connectFaq} label="Pertanyaan umum GrowthConnect">
+      <FaqSection id="gc-faq" title="Good to Know" items={connectFaq} label="Pertanyaan umum GrowthClient">
         <BerryClosing id="gc-closing" title={connectClosing.title} description={connectClosing.description} cta={connectClosing.cta} />
       </FaqSection>
     </main>

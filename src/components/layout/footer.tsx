@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="border-t-[3px] border-teal-deep bg-brand-green text-white">
       <div className="mx-auto grid w-full max-w-7xl gap-5 px-6 pb-0 pt-6 md:grid-cols-[1.4fr_1fr_1.2fr] md:gap-12 md:px-8 md:pt-12">
         <div>
-          <Link to="/" aria-label="Growth Consulting — Beranda" className="inline-block">
+          <Link to="/" aria-label="Growth Consulting — Discover" className="inline-block">
             <img src={logoGccWhite} alt="Growth Consulting" width={146} height={51} className="block h-auto w-[146px]" />
           </Link>
           <p className="mt-3 max-w-[342px] text-sm leading-snug">

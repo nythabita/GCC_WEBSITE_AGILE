@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import { ArrowLink, BackLink, Eyebrow, FaqList, PageContainer, StepBadge, type FaqItem, type Step } from "../content/blocks";
 
-// Section building blocks shared by the program pages (GrowthX, GrowthConnect, GrowthCamp).
+// Section building blocks shared by the program pages (GrowthWork, GrowthClient, GrowthCamp).
 // Geometry follows the Figma mobile frames; desktop only widens the column and lays cards in a grid.
 
 export type TitleLines = [string, string];

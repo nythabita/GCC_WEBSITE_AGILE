@@ -1,16 +1,16 @@
 import type { FormConfig } from "../../../shared/form-types.ts";
 
-// GrowthConnect business-challenge form, from the "4. PAGE APPLY - GROWTHCONNECT" Figma export (5 steps + finished screen).
+// GrowthClient business-challenge form, from the "4. PAGE APPLY - GROWTHCLIENT" Figma export (5 steps + finished screen).
 // Draft decisions (not in Figma): WhatsApp variant of the contact field, "terisi" wording on the review list, and the
 // budget range field is shown only after choosing "Memiliki kisaran" (Figma shows it in the empty state with a hint saying so).
 const option = (value: string) => ({ value, label: value });
 
 export const growthconnectForm: FormConfig = {
   slug: "growthconnect",
-  programName: "GrowthConnect",
+  programName: "GrowthClient",
   eyebrow: "Pengajuan tantangan bisnis",
-  backTo: "/apply/growthconnect",
-  backLabel: "Kembali ke GrowthConnect",
+  backTo: "/apply/growthclient",
+  backLabel: "Kembali ke GrowthClient",
   steps: [
     {
       id: "kontak",
@@ -188,7 +188,7 @@ export const growthconnectForm: FormConfig = {
   done: {
     title: "Simulasi Selesai",
     description: "Jawaban tidak dikirim atau disimpan.",
-    backLabel: "Kembali ke GrowthConnect",
+    backLabel: "Kembali ke GrowthClient",
     exploreLabel: "Jelajahi Apply",
     exploreTo: "/apply",
   },

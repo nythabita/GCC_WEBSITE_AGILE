@@ -73,3 +73,14 @@ python -I pdf_extract.py "<pdf>" <outdir> --y0=267 --zoom=1 <name>:<x>:392:<ting
 - **Jawaban FAQ GrowthX**: Figma hanya menampilkan jawaban pertama ("Belum. GCC meninjau..."). Tiga jawaban lain dirangkai dari kalimat di halaman yang sama; ada penanda `TODO(review)` di `src/data/growthx-content.ts`. Hal yang sama berlaku untuk FAQ di `growthconnect-content.ts` dan `growthcamp-content.ts` (hanya jawaban pertama yang ada di Figma).
 - Warna hijau memakai `#00C090` (keputusan pemilik), bukan `#00B58C` dari PDF.
 - Lisensi Budget 2012 dan penggantian EB Garamond masih perlu dikonfirmasi (lihat HANDOFF).
+
+## Revisi 26 Nov 2026 (gdocs "agile workspace" + Figma WORKING FILE)
+
+- Identitas: GrowthX → **GrowthWork**, GrowthConnect → **GrowthClient** (teks, URL `/apply/growthwork`, `/apply/growthclient`; URL lama redirect). Slug API/DB `growthx`/`growthconnect` dan file `src/data/forms/growthx-form.ts`/`growthconnect-form.ts` **sengaja tidak diubah** (dipakai backend/`shared/forms.ts`; urusan tim backend).
+- Home dihapus. `/` = Discover baru (frame "GCC_Discover Revisi"), `/discover` redirect ke `/`. Halaman baru About GCC `/about` (frame "GCC_About Revisi"). Loader homepage Supabase (`homepage_content`) tidak dipakai lagi.
+- Navigasi: menu Discover/Learn/Apply(GrowthWork, GrowthClient)/Grow; CTA drawer "Pilih Program" → `/programs`; link sekunder "About GCC" + Login; Assessment tetap ada tapi keluar dari footer & drawer. Indikator `/programs` tetap "Apply", `/assessment` "Pilih Program" (sesuai frame).
+- `/programs`: kartu GrowthWork "What will you do?", GrowthClient abu-abu (#727272) "For Business", GrowthCamp tetap.
+- GrowthWork marketplace: daftar (search, filter Industri/Kategori, 10 per halaman, state di URL), detail `/apply/growthwork/:id`, form lamaran `/apply/growthwork/:id/lamar` (wajib login; CV PDF ≤5 MB, nama, TTL, pengalaman) → layar "Jawaban dikirim". **Belum tersambung backend** (tidak ada upload/penyimpanan). Isi otomatis dari CV & deteksi sertifikat GrowthCamp ditunda (keputusan pemilik).
+- Aset dari Figma (diekspor lewat plugin API di browser, 26 Nov): logo GrowthWork & GrowthClient baru (`src/assets/brand/logo-growth{work,client}.webp`), foto mentor Akmal & Kevin (`src/assets/discover/`), foto hero/tim About (`src/assets/about/`). Foto pencapaian About memakai foto pemenang yang sudah ada (versi Figma hanya 87–174px).
+- Placeholder yang tersisa: data loker selain 5 kartu Figma + detail "Konsultan Marine" (`src/data/growthwork-jobs.ts`).
+- QA: `docs/qa/routes.mjs` diperbarui; `form-flow.mjs` (alur GrowthX lama) usang.

@@ -49,7 +49,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-nav-line bg-paper-soft">
       <nav aria-label="Navigasi utama" className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-6 lg:px-8">
         <Link to="/" className="shrink-0 rounded-lg" onClick={close}>
-          <img src={logoGccColor} alt="Growth Consulting — Beranda" width={110} height={37} className="block h-auto w-[110px] md:w-[124px]" />
+          <img src={logoGccColor} alt="Growth Consulting — Discover" width={110} height={37} className="block h-auto w-[110px] md:w-[124px]" />
         </Link>
 
         {/* Desktop navigation */}
@@ -68,7 +68,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Link to="/programs" className={buttonStyles({ variant: "rose", size: "sm" })}>Jelajahi Program</Link>
+          <Link to="/programs" className={buttonStyles({ variant: "rose", size: "sm" })}>Pilih Program</Link>
         </div>
 
         {/* Mobile: current section + menu button */}
@@ -140,7 +140,7 @@ export default function Navbar() {
 
             <div className="mt-6 flex flex-col gap-3">
               <Link to="/programs" onClick={close} className={buttonStyles({ variant: "rose", size: "md", fullWidth: true, className: "text-sm" })}>
-                <span className="flex-1 text-center">Jelajahi Program</span>
+                <span className="flex-1 text-center">Pilih Program</span>
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link to="/assessment" onClick={close} className={buttonStyles({ variant: "outline", size: "md", fullWidth: true, className: "border-teal-deep text-sm" })}>
