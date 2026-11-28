@@ -65,11 +65,11 @@ function Hero() {
                   variant: index === 0 ? "rose" : "white",
                   size: "lg",
                   fullWidth: true,
-                  className: `min-h-[52px] text-[15px] font-bold md:w-auto ${index === 0 ? "" : "!border-brand-green"}`,
+                  className: `min-h-[52px] text-[15px] font-bold md:w-auto ${index === 0 ? "btn-glow" : "!border-brand-green"}`,
                 })}
               >
                 {action.label}
-                <ArrowRight size={18} aria-hidden="true" />
+                {index !== 0 && <ArrowRight size={18} aria-hidden="true" />}
               </Link>
             ))}
           </div>
