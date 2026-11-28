@@ -57,21 +57,27 @@ function Hero() {
           </h1>
           <p className="mt-3 max-w-[340px] text-sm font-medium leading-[1.4] text-paper md:max-w-xl md:text-lg">{discoverHero.description}</p>
           <div className="mt-[22px] flex flex-col gap-3 md:flex-row md:gap-4">
-            {discoverHero.actions.map((action, index) => (
-              <Link
-                key={action.to}
-                to={action.to}
-                className={buttonStyles({
-                  variant: index === 0 ? "rose" : "white",
-                  size: "lg",
-                  fullWidth: true,
-                  className: `min-h-[52px] text-[15px] font-bold md:w-auto ${index === 0 ? "" : "!border-brand-green"}`,
-                })}
-              >
-                {action.label}
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            ))}
+            {discoverHero.actions.map((action, index) =>
+              index === 0 ? (
+                <Link key={action.to} to={action.to} className="btn-explore inline-block w-full text-[15px] font-bold leading-[1.4] md:w-auto">
+                  {action.label}
+                </Link>
+              ) : (
+                <Link
+                  key={action.to}
+                  to={action.to}
+                  className={buttonStyles({
+                    variant: "white",
+                    size: "lg",
+                    fullWidth: true,
+                    className: "min-h-[52px] text-[15px] font-bold md:w-auto !border-brand-green",
+                  })}
+                >
+                  {action.label}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              ),
+            )}
           </div>
         </div>
         <div className="-mx-6 pt-2 md:mx-0 md:pt-0">
