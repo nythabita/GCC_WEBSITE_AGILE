@@ -138,8 +138,8 @@
     cursor: pointer;
     transition: 0.4s;
   }
-  .btn-explore:hover { box-shadow: 7px 5px 56px -14px var(--color-brand-red); }
-  .btn-explore:active { transform: scale(0.97); box-shadow: 7px 5px 56px -10px var(--color-brand-red); }
+  .btn-explore:hover { box-shadow: 7px 5px 56px -4px #fff; }
+  .btn-explore:active { transform: scale(0.97); box-shadow: 7px 5px 56px -8px #fff; }
 
   /* Cards fade and rise once as they scroll into view (components/motion/reveal.ts).
      Screen only, and off for visitors who ask for reduced motion. */
