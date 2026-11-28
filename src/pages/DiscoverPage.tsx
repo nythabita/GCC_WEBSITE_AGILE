@@ -69,7 +69,7 @@ function Hero() {
                 })}
               >
                 {action.label}
-                <ArrowRight size={18} aria-hidden="true" />
+                {index !== 0 && <ArrowRight size={18} aria-hidden="true" />}
               </Link>
             ))}
           </div>
