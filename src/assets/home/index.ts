@@ -8,7 +8,6 @@ export { default as heroInternalTraining } from "./hero-internal-training.webp";
 export { default as divider } from "./divider.svg";
 export { default as iconCheck } from "./icon-check.png";
 export { default as programCardBackground } from "./program-card-bg.webp";
-export { default as logoGrowthCampMini } from "./logo-growthcamp-mini.svg";
 
 export { default as trophy } from "./trophy.webp";
 export { default as starA } from "./star-a.svg";

@@ -2,9 +2,8 @@ import {
   heroFirstMeet,
   heroInternalTraining,
   heroPitchingDay,
-  logoGrowthCampMini,
 } from "../assets/home";
-import { logoGrowthClient, logoGrowthWork } from "../assets/brand";
+import { logoGrowthCamp, logoGrowthClient, logoGrowthWork } from "../assets/brand";
 
 // Shared static content: the Discover hero collage, the program cards on /programs
 // (latest card design from the former homepage frame), and the achievement photos used on About.
@@ -26,7 +25,8 @@ export type Program = {
   badge: string;
   // GrowthClient is grey to set the business (UMKM) side apart from the student programs.
   tone: "green" | "grey";
-  logo: { src: string; alt: string; width: number };
+  // mobileWidth: smaller, padded logo centred against the title below md.
+  logo: { src: string; alt: string; width: number; mobileWidth?: number };
   benefits: string[];
 };
 
@@ -38,7 +38,7 @@ export const programs: Program[] = [
     cta: "Explore GrowthCamp",
     badge: "What will you learn?",
     tone: "green",
-    logo: { src: logoGrowthCampMini, alt: "Logo GrowthCamp", width: 74 },
+    logo: { src: logoGrowthCamp, alt: "Logo GrowthCamp", width: 100, mobileWidth: 80 },
     benefits: [
       "Memahami permasalahan bisnis dan mengidentifikasi akar penyebabnya.",
       "Menyusun analisis menggunakan framework consulting.",
