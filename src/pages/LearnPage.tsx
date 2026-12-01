@@ -1,6 +1,6 @@
 import { BookOpen, MessageSquareText, Target } from "lucide-react";
 import { Link } from "react-router";
-import { logoGrowthCampMini } from "../assets/home";
+import { logoGrowthCamp } from "../assets/brand";
 import { ArrowLink, Eyebrow, PageContainer } from "../components/content/blocks";
 import { BerryClosing, CardStack, CheckList, FaqSection, Note, Polaroid, SectionHead, Timeline } from "../components/program/sections";
 import { competencies, featuredGrowthCamp as camp, learnClosing, learnFaq, learnHero as hero, learningToPractice as practice } from "../data/learn-content";
@@ -51,7 +51,7 @@ export default function LearnPage() {
                 {camp.tagline.map((line) => <span key={line} className="block">{line}</span>)}
               </p>
             </div>
-            <img src={logoGrowthCampMini} alt="" aria-hidden="true" className="w-[89px] shrink-0" />
+            <img src={logoGrowthCamp} alt="" aria-hidden="true" className="h-auto w-[112px] shrink-0" />
           </div>
           <p className="-mr-2.5 mt-6 text-base font-bold leading-6 text-forest md:mr-0 md:max-w-2xl md:text-lg">{camp.description}</p>
           <Polaroid wide frame="bg-[#fbf6ee]" src={camp.photo.src} alt={camp.photo.alt} caption={camp.photo.caption} />

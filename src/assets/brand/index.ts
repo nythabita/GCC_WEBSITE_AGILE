@@ -6,4 +6,4 @@ export { default as logoGccWhite } from "./logo-gcc-white.png";
 // Program logos exported from Figma (WORKING FILE, Nov 2026).
 export { default as logoGrowthWork } from "./logo-growthwork.webp";
 export { default as logoGrowthClient } from "./logo-growthclient.webp";
-export { default as growthCamp } from "./growth-camp.png";
+export { default as logoGrowthCamp } from "./logo-growthcamp.webp";

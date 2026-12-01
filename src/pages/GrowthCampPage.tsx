@@ -1,5 +1,5 @@
 import { BookOpen, Goal, MessageSquareText } from "lucide-react";
-import { logoGrowthCampMini } from "../assets/home";
+import { logoGrowthCamp } from "../assets/brand";
 import { growthcampSession, growthcampSession3 } from "../assets/program";
 import { PageContainer } from "../components/content/blocks";
 import { BerryClosing, CardStack, CheckList, FaqSection, LabeledList, Note, Polaroid, ProgramHero, SectionHead, Timeline } from "../components/program/sections";
@@ -20,7 +20,7 @@ export default function GrowthCampPage() {
         <ProgramHero
           eyebrow={h.eyebrow}
           name={h.name}
-          logo={logoGrowthCampMini}
+          logo={logoGrowthCamp}
           logoAlt="Logo GrowthCamp"
           logoWidth={89}
           title={h.title}
