@@ -18,6 +18,7 @@ import {
 import { community } from "../data/site-content";
 import CountUp from "../components/motion/CountUp";
 import { revealRef } from "../components/motion/reveal";
+import { useTapEffect } from "../components/motion/useTapEffect";
 
 // Landing page (/), from the Figma frame "GCC_Discover Revisi" (1. DISCOVER). Mobile values are the
 // design's 390px frame; md+ spreads the same blocks into columns.
@@ -45,6 +46,7 @@ function YellowAccent() {
 
 function Hero() {
   const [first, second, last] = discoverHero.title;
+  const tap = useTapEffect();
   return (
     <section aria-labelledby="discover-title" className="relative overflow-hidden bg-brand-green text-white">
       <img src={heroCircles} alt="" aria-hidden="true" className="pointer-events-none absolute right-0 top-0 w-[390px] max-w-none select-none md:w-[560px] lg:w-[720px]" />
@@ -61,6 +63,7 @@ function Hero() {
               <Link
                 key={action.to}
                 to={action.to}
+                onClick={index === 0 ? tap(action.to) : undefined}
                 className={buttonStyles({
                   variant: index === 0 ? "rose" : "white",
                   size: "lg",

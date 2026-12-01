@@ -156,7 +156,8 @@
 }
 
 /* Discover hero "Jelajahi Program" only: warm glow + thin white ring on desktop hover, keyboard focus and tap/press.
-   Kept outside @layer so its transition wins over the button utilities. */
+   Kept outside @layer so its transition wins over the button utilities.
+   Touch: fast on, slightly slower off. `data-pressed` comes from components/motion/useTapEffect.ts. */
 .btn-glow {
   -webkit-tap-highlight-color: transparent;
   transition: background-color 150ms, border-color 150ms, box-shadow 500ms;
@@ -167,6 +168,14 @@
   }
 }
 .btn-glow:active,
+.btn-glow[data-pressed],
 .btn-glow:focus-visible {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 40px 8px rgba(255, 231, 153, 0.85), 0 8px 30px -4px rgba(255, 231, 153, 0.6);
+}
+@media (hover: none) {
+  /* Fade-out speed. */
+  .btn-glow { transition: background-color 150ms, border-color 150ms, box-shadow 300ms ease-out; }
+  /* Fade-in speed. */
+  .btn-glow:active,
+  .btn-glow[data-pressed] { transition-duration: 150ms, 150ms, 80ms; }
 }
