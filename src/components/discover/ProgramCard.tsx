@@ -16,9 +16,9 @@ export default function ProgramCard({ program }: { program: Program }) {
       <div className={`relative mx-auto min-h-[419px] w-full max-w-[296px] overflow-hidden rounded-[15px] px-4 pb-8 pt-4 text-white md:max-w-none md:min-h-[460px] md:px-6 md:pt-6 lg:min-h-[500px] lg:px-7 ${surface}`}>
         <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-5" />
         <div className="relative">
-          <div className={`flex justify-between gap-2 md:flex-wrap ${program.logo.mobileWidth ? "items-center md:items-start" : "items-start"}`}>
+          <div className="flex items-center justify-between gap-2 md:flex-wrap md:items-start">
             <h2 id={titleId} className="font-brand text-[26px] leading-[1.15] lg:text-3xl">{program.name}</h2>
-            <img src={program.logo.src} alt={program.logo.alt} width={program.logo.width} style={{ "--logo-w": `${program.logo.mobileWidth ?? program.logo.width}px`, "--logo-w-md": `${program.logo.width}px` } as CSSProperties} className={`h-auto w-(--logo-w) min-w-0 max-w-[40%] shrink object-contain md:ml-auto md:w-(--logo-w-md) md:max-w-full md:shrink-0 ${program.logo.mobileWidth ? "mr-1 mt-1 md:-mt-1 md:mr-0" : "-mt-1"}`} />
+            <img src={program.logo.src} alt={program.logo.alt} width={program.logo.width} style={{ "--logo-w": `${program.logo.mobileWidth ?? program.logo.width}px`, "--logo-w-md": `${program.logo.width}px` } as CSSProperties} className={`h-auto w-(--logo-w) min-w-0 max-w-[40%] shrink object-contain md:ml-auto md:w-(--logo-w-md) md:-mt-1 md:max-w-full md:shrink-0 ${program.logo.mobileWidth ? "mr-1 mt-1 md:mr-0" : ""}`} />
           </div>
           <p className="mt-4 inline-flex h-[30px] min-w-[200px] items-center justify-center rounded-[10px] bg-sun px-4 font-display text-xl font-bold italic leading-none text-black md:h-9 md:text-2xl">
             {program.badge}

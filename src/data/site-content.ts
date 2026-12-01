@@ -25,7 +25,7 @@ export type Program = {
   badge: string;
   // GrowthClient is grey to set the business (UMKM) side apart from the student programs.
   tone: "green" | "grey";
-  // mobileWidth: smaller, padded logo centred against the title below md.
+  // mobileWidth: smaller logo with extra padding below md.
   logo: { src: string; alt: string; width: number; mobileWidth?: number };
   benefits: string[];
 };

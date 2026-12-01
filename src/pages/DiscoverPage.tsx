@@ -25,10 +25,10 @@ import { revealRef } from "../components/motion/reveal";
 const whyIcons = { structure: Goal, doing: BookOpen, people: Users } as const;
 
 // Logos inside the program cards.
-const programLogos: Record<DiscoverProgram["slug"], { src: string; alt: string; className: string; centered?: boolean }> = {
-  growthcamp: { src: logoGrowthCamp, alt: "Logo GrowthCamp", className: "mr-1 w-[77px] md:-mt-1 md:mr-0 md:w-[96px]", centered: true },
-  growthwork: { src: logoGrowthWork, alt: "Logo GrowthWork", className: "-mt-1 w-[102px]" },
-  growthclient: { src: logoGrowthClient, alt: "Logo GrowthClient", className: "-mt-1 w-[60px]" },
+const programLogos: Record<DiscoverProgram["slug"], { src: string; alt: string; className: string }> = {
+  growthcamp: { src: logoGrowthCamp, alt: "Logo GrowthCamp", className: "mr-1 w-[77px] md:mr-0 md:w-[96px]" },
+  growthwork: { src: logoGrowthWork, alt: "Logo GrowthWork", className: "w-[102px]" },
+  growthclient: { src: logoGrowthClient, alt: "Logo GrowthClient", className: "w-[60px]" },
 };
 
 const mentorPhotos: Record<string, string> = { "Akmal Faqih Imani": mentorAkmal, "Kevin Chandrico Ulaan": mentorKevin };
@@ -115,9 +115,9 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
     <article ref={revealRef} aria-labelledby={titleId} className="relative overflow-hidden rounded-[15px] border border-white bg-brand-green px-[17px] pb-7 pt-5 text-white md:px-7 md:pt-7">
       <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-10" />
       <div className="relative flex h-full flex-col">
-        <div className={`flex justify-between gap-3 md:flex-wrap ${logo.centered ? "items-center md:items-start" : "items-start"}`}>
+        <div className="flex items-center justify-between gap-3 md:flex-wrap md:items-start">
           <h3 id={titleId} className="font-brand text-[26px] leading-none">{program.name}</h3>
-          <img src={logo.src} alt={logo.alt} className={`h-auto min-w-0 shrink object-contain md:ml-auto md:shrink-0 ${logo.className}`} />
+          <img src={logo.src} alt={logo.alt} className={`h-auto min-w-0 shrink object-contain md:-mt-1 md:ml-auto md:shrink-0 ${logo.className}`} />
         </div>
         {program.status && (
           <p className="mt-4 w-fit rounded-full border border-[#f0d070] bg-[#f0d070] px-3 py-0.5 text-[13px] font-bold text-[#24272b]">{program.status}</p>
