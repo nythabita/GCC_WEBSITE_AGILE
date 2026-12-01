@@ -49,7 +49,7 @@ export default function AssessmentPage() {
           })}
         </ol>
 
-        <Link to={assessmentAllPrograms.to} className="mt-6 flex min-h-[50px] items-center justify-between rounded-xl bg-white px-4 text-[15px] font-bold text-forest md:max-w-xl">
+        <Link to={assessmentAllPrograms.to} className="mt-6 flex min-h-[50px] items-center justify-between rounded-xl bg-white px-4 text-[15px] font-bold text-forest md:mx-auto md:max-w-xl">
           {assessmentAllPrograms.label}
           <ArrowRight size={18} aria-hidden="true" />
         </Link>

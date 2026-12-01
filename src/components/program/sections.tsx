@@ -170,9 +170,9 @@ export function Timeline({ steps, bright = false }: { steps: Step[]; bright?: bo
   );
 }
 
-export function Polaroid({ src, alt, caption, wide = false, frame = "bg-white" }: { src: string; alt: string; caption: string; wide?: boolean; frame?: string }) {
+export function Polaroid({ src, alt, caption, wide = false, frame = "bg-white", size = "md:max-w-[320px]" }: { src: string; alt: string; caption: string; wide?: boolean; frame?: string; size?: string }) {
   return (
-    <figure className={`mx-auto mt-6 md:max-w-[320px] ${wide ? "max-w-[342px]" : "max-w-[246px]"}`}>
+    <figure className={`mx-auto mt-6 ${size} ${wide ? "max-w-[342px]" : "max-w-[246px]"}`}>
       <div className={wide ? `px-6 pb-3 pt-3 ${frame}` : ""}>
         <img src={src} alt={alt} className={`block w-full object-cover ${wide ? "aspect-video" : "aspect-[4/3]"}`} />
       </div>
@@ -202,14 +202,14 @@ export function CaseCard({ data, icon, soft = false }: { data: CaseData; icon?: 
 }
 
 // FAQ on the mint gradient; the closing card (children) sits on the lighter end of the same gradient.
-export function FaqSection({ id, title, items, label, children, eyebrow = "Pertanyaan umum" }: { id: string; title: string; items: FaqItem[]; label: string; children?: ReactNode; eyebrow?: string }) {
+export function FaqSection({ id, title, items, label, children, eyebrow = "Pertanyaan umum", centered = false }: { id: string; title: string; items: FaqItem[]; label: string; children?: ReactNode; eyebrow?: string; centered?: boolean }) {
   return (
     <div className="bg-[linear-gradient(to_bottom,#62d8ba,#a7e9d8_55%,#f3fcfa_80%)]">
       <section aria-labelledby={id} className="pb-14 pt-10 md:pb-20">
         <PageContainer>
-          {eyebrow && <Eyebrow className="!text-white">{eyebrow}</Eyebrow>}
-          <h2 id={id} className={`${eyebrow ? "mt-5" : ""} tracking-normal font-display text-[37px] font-bold italic leading-[1.15] text-white md:text-[42px] lg:text-[54px]`}>{title}</h2>
-          <div className="mt-6 md:max-w-2xl lg:max-w-3xl"><FaqList label={label} items={items} tone="glass" /></div>
+          {eyebrow && <Eyebrow className={`!text-white ${centered ? "md:text-center" : ""}`}>{eyebrow}</Eyebrow>}
+          <h2 id={id} className={`${eyebrow ? "mt-5" : ""} tracking-normal font-display text-[37px] font-bold italic leading-[1.15] text-white md:text-[42px] lg:text-[54px] ${centered ? "md:text-center" : ""}`}>{title}</h2>
+          <div className={`mt-6 md:max-w-2xl lg:max-w-3xl ${centered ? "md:mx-auto" : ""}`}><FaqList label={label} items={items} tone="glass" /></div>
         </PageContainer>
       </section>
       {children}

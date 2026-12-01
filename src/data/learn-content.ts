@@ -1,6 +1,7 @@
 import type { FaqItem, Step } from "../components/content/blocks";
 import type { CardItem, TitleLines } from "../components/program/sections";
-import { learnHeroPhoto, learnWorkshopPhoto } from "../assets/learn";
+import { heroPitchingDay } from "../assets/home";
+import { learnWorkshopPhoto } from "../assets/learn";
 
 // Learn page copy from the "2. PAGE LEARN" Figma export (frame 1); design extract lives in docs/design/learn.
 
@@ -10,11 +11,10 @@ export const learnHero = {
   description: "Bangun cara berpikir terstruktur, pelajari problem solving, dan latih komunikasi melalui proses belajar bersama GCC.",
   cta: { label: "Lihat GrowthCamp", to: "/learn/growthcamp" },
   secondary: { label: "Belum yakin? Temukan jalurmu", to: "/assessment" },
-  photo: { src: learnHeroPhoto, alt: "Peserta onboarding GrowthCamp 2025 dalam pertemuan daring", caption: "Onboarding GrowthCamp 2025" },
+  photo: { src: heroPitchingDay, alt: "Peserta Growthcamp Pitching Day berfoto bersama", caption: "Growthcamp Pitching Day" },
 };
 
 export const competencies = {
-  eyebrow: "Fondasi yang dikembangkan",
   title: "Skills to Start With",
   description: "Kenali kemampuan yang dilatih dalam proses belajar.",
   items: [
@@ -47,7 +47,6 @@ export const learningToPractice = {
     { number: "02", title: "Latih penerapan", description: "Gunakan studi kasus dan diskusi untuk melatih analisis.", tone: "rose" },
     { number: "03", title: "Jelajahi pengalaman proyek", description: "Pelajari GrowthWork dan proses tinjauan kesiapan untuk berkontribusi.", tone: "teal" },
   ] satisfies Step[],
-  note: "Partisipasi proyek mengikuti proses tinjauan GCC.",
   cta: { label: "Kenali GrowthWork", to: "/apply/growthwork" },
 };
 

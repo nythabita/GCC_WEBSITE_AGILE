@@ -139,11 +139,10 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
           <li key={tag} className="rounded-full bg-sun px-2 py-0.5 text-xs font-semibold leading-[21px] text-[#24272b]">{tag}</li>
         ))}
       </ul>
-      {/* Below lg the button stays a plain red one; from lg it is the white-to-berry sweep pill. */}
-      <Link to={program.cta.to} className={buttonStyles({ variant: "rose", size: "lg", fullWidth: true, className: "mt-7 min-h-[52px] text-[15px] font-bold lg:hidden" })}>
-        {program.cta.label}
-        <ArrowRight size={18} aria-hidden="true" />
-      </Link>
+      {/* Below lg the button is the berry-to-white sweep pill (same as "Explore Growthcamp"); from lg it is white-to-berry. */}
+      <div className="mt-7 lg:hidden">
+        <DetailButton tone="berry" to={program.cta.to} label={program.cta.label} className="w-full" />
+      </div>
       <div className="mt-7 hidden lg:row-start-6 lg:block">
         <DetailButton to={program.cta.to} label={program.cta.label} className="w-full" />
       </div>
