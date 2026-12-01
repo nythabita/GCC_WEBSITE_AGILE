@@ -64,12 +64,12 @@ function Hero() {
               <Link
                 key={action.to}
                 to={action.to}
-                {...(index === 0 ? tap(action.to) : {})}
+                {...tap(action.to)}
                 className={buttonStyles({
                   variant: index === 0 ? "rose" : "white",
                   size: "lg",
                   fullWidth: true,
-                  className: `min-h-[52px] text-[15px] font-bold md:w-auto ${index === 0 ? "btn-glow" : "!border-brand-green"}`,
+                  className: `min-h-[52px] text-[15px] font-bold md:w-auto btn-glow ${index === 0 ? "" : "!border-brand-green"}`,
                 })}
               >
                 {action.label}
@@ -112,32 +112,40 @@ function WhyGrow() {
   );
 }
 
+// From lg the three cards share one grid (subgrid rows), so title, tagline, text, tags and button line up across cards.
 function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
   const logo = programLogos[program.slug];
   const titleId = `discover-program-${program.slug}`;
   return (
-    <article ref={revealRef} aria-labelledby={titleId} className="relative overflow-hidden rounded-[15px] border border-white bg-brand-green px-[17px] pb-7 pt-5 text-white md:px-7 md:pt-7">
-      <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-10" />
-      <div className="relative flex h-full flex-col">
-        <div className="flex items-center justify-between gap-3 md:flex-wrap md:items-start">
-          <h3 id={titleId} className="font-brand text-[26px] leading-none">{program.name}</h3>
-          <img src={logo.src} alt={logo.alt} className={`h-auto min-w-0 shrink object-contain md:-mt-1 md:ml-auto md:shrink-0 ${logo.className}`} />
-        </div>
-        {program.status && (
-          <p className="mt-4 w-fit rounded-full border border-[#f0d070] bg-[#f0d070] px-3 py-0.5 text-[13px] font-bold text-[#24272b]">{program.status}</p>
-        )}
-        <p className={`${program.status ? "mt-4 text-2xl" : "mt-3 text-[21px]"} font-display font-bold italic leading-[1.4] text-mist`}>
-          {program.tagline.map((line) => <span key={line} className="block">{line}</span>)}
-        </p>
+    <article ref={revealRef} aria-labelledby={titleId} className="relative isolate flex flex-col overflow-hidden rounded-[15px] border border-white bg-brand-green px-[17px] pb-7 pt-5 text-white md:mx-auto md:w-full md:max-w-xl md:px-7 md:pt-7 lg:row-span-6 lg:mx-0 lg:grid lg:max-w-none lg:grid-rows-subgrid">
+      <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-10" />
+      <div className="flex items-center justify-between gap-3 lg:row-start-1">
+        <h3 id={titleId} className="font-brand text-[26px] leading-none">{program.name}</h3>
+        <img src={logo.src} alt={logo.alt} className={`h-auto min-w-0 shrink object-contain ${logo.className}`} />
+      </div>
+      {program.status && (
+        <p className="mt-4 w-fit rounded-full border border-[#f0d070] bg-[#f0d070] px-3 py-0.5 text-[13px] font-bold text-[#24272b] lg:row-start-2">{program.status}</p>
+      )}
+      <p className={`${program.status ? "mt-4 text-2xl" : "mt-3 text-[21px]"} font-display font-bold italic leading-[1.4] text-mist md:text-[22px] lg:row-start-3 lg:mt-4`}>
+        {program.tagline.map((line) => <span key={line} className="block">{line}</span>)}
+      </p>
+      <div className="lg:row-start-4">
         {program.paragraphs.map((paragraph, index) => (
           <p key={paragraph} className={`${index === 0 ? "mt-4 text-[15px]" : "mt-4 text-sm"} leading-[1.53]`}>{paragraph}</p>
         ))}
-        <ul className="mt-5 flex flex-wrap gap-x-2 gap-y-2">
-          {program.tags.map((tag) => (
-            <li key={tag} className="rounded-full bg-sun px-2 py-0.5 text-xs font-semibold leading-[21px] text-[#24272b]">{tag}</li>
-          ))}
-        </ul>
-        <DetailButton to={program.cta.to} label={program.cta.label} className="mt-7 w-full md:mt-auto" />
+      </div>
+      <ul className="mt-5 flex flex-wrap content-start gap-x-2 gap-y-2 lg:row-start-5">
+        {program.tags.map((tag) => (
+          <li key={tag} className="rounded-full bg-sun px-2 py-0.5 text-xs font-semibold leading-[21px] text-[#24272b]">{tag}</li>
+        ))}
+      </ul>
+      {/* Below lg the button stays a plain red one; from lg it is the white-to-berry sweep pill. */}
+      <Link to={program.cta.to} className={buttonStyles({ variant: "rose", size: "lg", fullWidth: true, className: "mt-7 min-h-[52px] text-[15px] font-bold lg:hidden" })}>
+        {program.cta.label}
+        <ArrowRight size={18} aria-hidden="true" />
+      </Link>
+      <div className="mt-7 hidden lg:row-start-6 lg:block">
+        <DetailButton to={program.cta.to} label={program.cta.label} className="w-full" />
       </div>
     </article>
   );
@@ -152,7 +160,7 @@ function FindYourWay() {
         <strong className="block font-bold">{findYourWay.lead}</strong>
         {findYourWay.description}
       </p>
-      <div className="mt-[55px] flex flex-col gap-[27px] md:mt-12 md:grid md:grid-cols-3 md:gap-6">
+      <div className="mt-[55px] flex flex-col gap-[27px] md:mt-12 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0">
         {discoverPrograms.map((program) => <DiscoverProgramCard key={program.slug} program={program} />)}
       </div>
     </section>
@@ -211,10 +219,7 @@ function Journey() {
           </li>
         ))}
       </ol>
-      <Link to={discoverJourney.cta.to} className={buttonStyles({ variant: "rose", size: "lg", fullWidth: true, className: "mt-5 min-h-[52px] text-[15px] font-bold md:mt-12 md:w-auto" })}>
-        {discoverJourney.cta.label}
-        <ArrowRight size={18} aria-hidden="true" />
-      </Link>
+      <DetailButton tone="berry" to={discoverJourney.cta.to} label={discoverJourney.cta.label} className="mt-5 w-full md:mt-12 md:inline-flex md:w-auto" />
     </section>
   );
 }

@@ -155,7 +155,7 @@
   @media (min-width: 1024px) { .page-container { padding-inline: 32px; } }
 }
 
-/* Discover hero "Jelajahi Program" only: warm glow + thin white ring on desktop hover, keyboard focus and tap/press.
+/* Discover hero buttons ("Jelajahi Program", "About GCC"): warm glow + thin white ring on desktop hover, keyboard focus and tap/press.
    Kept outside @layer so its transition wins over the button utilities.
    Touch: instant on, slightly slower off. `data-pressed` comes from components/motion/useTapEffect.ts. */
 .btn-glow {
@@ -172,10 +172,10 @@
 .btn-glow:focus-visible {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 40px 8px rgba(255, 231, 153, 0.85), 0 8px 30px -4px rgba(255, 231, 153, 0.6);
 }
+/* Fade-in speed: 0ms = full glow the instant the finger lands. */
+.btn-glow:active,
+.btn-glow[data-pressed] { transition-duration: 150ms, 150ms, 0ms; }
 @media (hover: none) {
   /* Fade-out speed. */
   .btn-glow { transition: background-color 150ms, border-color 150ms, box-shadow 300ms ease-out; }
-  /* Fade-in speed: 0ms = full glow the instant the finger lands. */
-  .btn-glow:active,
-  .btn-glow[data-pressed] { transition-duration: 150ms, 150ms, 0ms; }
 }

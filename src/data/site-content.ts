@@ -87,7 +87,7 @@ export const community = {
   title: "Community",
   testimonials: [
     { emoji: "😎", text: "Dari mentoring ini, aku dapet insight yang nggak pernah aku temuin di kelas.", tilt: -1.6 },
-    { emoji: "🧑🏻‍🦱", text: "Mentor gue ngebantu banget pas lagi bingung ambil arah. Nggak cuma ngasih saran, tapi juga bikin gue mikir.", tilt: 4.3 },
+    { emoji: "🧑🏻‍🦱", text: "Mentor gue ngebantu banget pas lagi bingung ambil arah. Nggak cuma ngasih saran, tapi juga bikin gue mikir.", tilt: 1.7 },
     { emoji: "👩‍💻", text: "Tiap sesi mentoring tuh berasa kayak ngobrol sama kakak sendiri. Nyaman, tapi tetap ngasih insight.", tilt: -1.65 },
   ],
 };
