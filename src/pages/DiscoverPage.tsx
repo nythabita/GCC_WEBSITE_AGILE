@@ -4,6 +4,7 @@ import { logoGrowthCamp, logoGrowthClient, logoGrowthWork } from "../assets/bran
 import { mentorAkmal, mentorKevin } from "../assets/discover";
 import { heroCircles, programCardBackground } from "../assets/home";
 import HeroCollage from "../components/discover/HeroCollage";
+import DetailButton from "../components/UI/detail-button";
 import { buttonStyles } from "../components/UI/button-styles";
 import {
   discoverHero,
@@ -136,10 +137,7 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
             <li key={tag} className="rounded-full bg-sun px-2 py-0.5 text-xs font-semibold leading-[21px] text-[#24272b]">{tag}</li>
           ))}
         </ul>
-        <Link to={program.cta.to} className={buttonStyles({ variant: "rose", size: "lg", fullWidth: true, className: "mt-7 min-h-[52px] text-[15px] font-bold md:mt-auto md:translate-y-0" })}>
-          {program.cta.label}
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        <DetailButton to={program.cta.to} label={program.cta.label} className="mt-7 w-full md:mt-auto" />
       </div>
     </article>
   );
