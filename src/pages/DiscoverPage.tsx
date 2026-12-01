@@ -63,7 +63,7 @@ function Hero() {
               <Link
                 key={action.to}
                 to={action.to}
-                onClick={index === 0 ? tap(action.to) : undefined}
+                {...(index === 0 ? tap(action.to) : {})}
                 className={buttonStyles({
                   variant: index === 0 ? "rose" : "white",
                   size: "lg",
