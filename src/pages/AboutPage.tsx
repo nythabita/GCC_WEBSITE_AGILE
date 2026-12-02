@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight, Check, Users } from "lucide-react";
-import { aboutHero as aboutHeroPhoto } from "../assets/about";
+import { aboutHero as aboutHeroPhoto, aboutPeople as aboutPeoplePhoto } from "../assets/about";
 import { winnerKanarazukatsu, winnerValexa } from "../assets/home";
 import { buttonStyles } from "../components/UI/button-styles";
 import { aboutClosing, aboutHero, ourImpact, ourJourney, ourPeople, ourPurpose, ourValues, whoWeAre } from "../data/about-content";
@@ -237,8 +237,10 @@ function People() {
       <Eyebrow>{ourPeople.eyebrow}</Eyebrow>
       <Title id="people-title" lines={ourPeople.title} />
       <p className={`mt-6 max-w-[342px] text-base leading-[1.56] md:max-w-2xl md:text-lg ${ink}`}>{ourPeople.description}</p>
-      <div className="mt-6 md:grid md:grid-cols-2 md:items-start md:gap-12">
-        <Photo src={aboutHeroPhoto} alt="Anggota tim GCC berfoto bersama" />
+      <div className="mt-6 md:grid md:grid-cols-[7fr_5fr] md:items-start md:gap-12">
+        <div className="md:sticky md:top-28">
+          <Photo src={aboutPeoplePhoto} alt="Anggota tim GCC berfoto bersama" aspect="aspect-[3/2]" />
+        </div>
         <ul className="mt-10 flex flex-col md:mt-0">
           {ourPeople.divisions.map((division, index) => (
             <li key={division.title} className={`pb-5 ${index > 0 ? "border-t border-[#ded8cc] pt-5" : ""}`}>
