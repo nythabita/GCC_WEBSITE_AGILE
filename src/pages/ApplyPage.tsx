@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen, Goal, MessageSquareText } from "lucide-react";
 import { Link } from "react-router";
-import { applyAwardPhoto, applyCampPhoto, iconStore } from "../assets/discover";
+import { applyCampPhoto, iconStore } from "../assets/discover";
 import { logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { FaqList, StepBadge } from "../components/content/blocks";
 import { buttonStyles } from "../components/UI/button-styles";
@@ -105,9 +105,6 @@ export default function ApplyPage() {
               </li>
             ))}
           </ol>
-          <div className="mt-12">
-            <Polaroid src={applyAwardPhoto} alt="Tim GrowthCamp 2025 menerima penghargaan" caption={collaborate.photoCaption} tilt={1.5} />
-          </div>
         </div>
       </section>
 
