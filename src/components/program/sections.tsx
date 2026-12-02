@@ -108,14 +108,15 @@ export function Note({ children, tone = "dark", className = "" }: { children: Re
 // "ASPEK 01" style numbered text blocks on a white background.
 export type LabeledItem = CardItem & { extra?: { label: string; text: string } };
 
-export function LabeledList({ label, items, serifTitle = true, gap = "gap-14" }: { label: string; items: LabeledItem[]; serifTitle?: boolean; gap?: string }) {
+// `dividers`: a rule above every item (a heavier green one on the first row) instead of loose spacing, so the items stay distinct.
+export function LabeledList({ label, items, serifTitle = true, gap = "gap-14", dividers = false }: { label: string; items: LabeledItem[]; serifTitle?: boolean; gap?: string; dividers?: boolean }) {
   return (
-    <ol className={`flex flex-col ${gap} px-5 md:grid md:grid-cols-2 md:px-0`}>
+    <ol className={dividers ? "flex flex-col md:grid md:grid-cols-2 md:gap-x-14" : `flex flex-col ${gap} px-5 md:grid md:grid-cols-2 md:px-0`}>
       {items.map((item, index) => (
-        <li key={item.title}>
+        <li key={item.title} className={dividers ? "border-t border-sage py-6 first:border-t-2 first:border-teal-deep md:py-7 md:[&:nth-child(2)]:border-t-2 md:[&:nth-child(2)]:border-teal-deep" : undefined}>
           <p className="font-ui text-[11px] font-bold uppercase text-forest">{label} {String(index + 1).padStart(2, "0")}</p>
           <h3 className={`mt-3 tracking-normal text-[22px] leading-tight text-forest lg:text-[26px] ${serifTitle ? "font-display font-bold" : "font-sub font-semibold"}`}>{item.title}</h3>
-          <p className="-mr-5 mt-6 text-base font-semibold leading-6 text-forest md:mr-0 lg:text-lg lg:leading-7">{item.text}</p>
+          <p className={`${dividers ? "" : "-mr-5 "}mt-6 text-base font-semibold leading-6 text-forest md:mr-0 lg:text-lg lg:leading-7`}>{item.text}</p>
           {item.extra && (
             <>
               <p className="mt-6 text-sm font-semibold text-forest">{item.extra.label}</p>

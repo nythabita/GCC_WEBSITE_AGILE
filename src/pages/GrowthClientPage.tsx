@@ -30,7 +30,7 @@ export default function GrowthClientPage() {
       <section aria-labelledby="gc-problem" className="bg-white pb-4 pt-8 md:py-20">
         <PageContainer>
           <SectionHead id="gc-problem" eyebrow={connectProblem.eyebrow} title={connectProblem.title} description={connectProblem.description} />
-          <div className="mt-10"><LabeledList label="Pertanyaan" items={connectProblem.questions} gap="gap-[72px]" /></div>
+          <div className="mt-10"><LabeledList dividers label="Pertanyaan" items={connectProblem.questions} gap="gap-[72px]" /></div>
         </PageContainer>
       </section>
 
