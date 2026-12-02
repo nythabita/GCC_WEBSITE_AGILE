@@ -1,7 +1,7 @@
 import { BookOpen, Goal, MessageSquareText } from "lucide-react";
 import { logoGrowthCamp } from "../assets/brand";
 import { growthcampSession, growthcampSession3 } from "../assets/program";
-import { PageContainer } from "../components/content/blocks";
+import { PageContainer, type Step } from "../components/content/blocks";
 import { BerryClosing, CardStack, CheckList, FaqSection, LabeledList, Note, Polaroid, ProgramHero, SectionHead, Timeline } from "../components/program/sections";
 import { campAbout, campClosing, campFaq, campFit, campHero, campInside, campJourney, campPlan, campPractice, campProcess } from "../data/growthcamp-content";
 
@@ -57,8 +57,16 @@ export default function GrowthCampPage() {
       <section aria-labelledby="gcamp-process" className="bg-white pb-2 pt-8 md:py-20">
         <PageContainer>
           <SectionHead id="gcamp-process" eyebrow={campProcess.eyebrow} title={campProcess.title} description={campProcess.description} />
-          <CheckList items={campProcess.items} className="mt-8 md:max-w-2xl" />
-          <Polaroid wide src={growthcampSession3} alt="Peserta GrowthCamp sesi ke-3 berfoto bersama di ruang kelas" caption={campProcess.photoCaption} />
+          <CheckList items={campProcess.items} className="mt-8 md:hidden" />
+          <div className="mt-12 hidden md:block">
+            <Timeline
+              horizontalOnDesktop
+              steps={campProcess.items.map((item, index): Step => ({ number: String(index + 1).padStart(2, "0"), title: item.title, description: item.text, tone: index === campProcess.items.length - 1 ? "rose" : "teal" }))}
+            />
+          </div>
+          <div className="md:hidden">
+            <Polaroid wide src={growthcampSession3} alt="Peserta GrowthCamp sesi ke-3 berfoto bersama di ruang kelas" caption={campProcess.photoCaption} />
+          </div>
         </PageContainer>
       </section>
 
