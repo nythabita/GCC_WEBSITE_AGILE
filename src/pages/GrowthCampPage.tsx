@@ -49,7 +49,7 @@ export default function GrowthCampPage() {
       <section aria-labelledby="gcamp-inside" className="bg-white pb-8 pt-6 md:py-20">
         <PageContainer>
           <SectionHead id="gcamp-inside" eyebrow={campInside.eyebrow} title={campInside.title} description={campInside.description} />
-          <div className="mt-10"><LabeledList label="Bagian" items={campInside.parts} gap="gap-[72px]" /></div>
+          <div className="mt-10"><LabeledList dividers label="Bagian" items={campInside.parts} gap="gap-[72px]" /></div>
         </PageContainer>
       </section>
 
