@@ -31,7 +31,7 @@ export default function LearnPage() {
                   {/* Text link on mobile (Figma); outlined button from md so it sits next to the main one with room. */}
                   <Link
                     to={hero.secondary.to}
-                    className="mt-4 inline-block self-start text-sm font-semibold text-teal-deep underline underline-offset-4 md:mt-0 md:inline-flex md:min-h-13 md:items-center md:self-auto md:rounded-lg md:border md:border-forest/30 md:bg-white/60 md:px-6 md:text-[15px] md:no-underline md:transition-colors md:duration-150 md:hover:border-forest md:hover:bg-white"
+                    className="mt-4 inline-block self-center text-sm font-semibold text-teal-deep underline underline-offset-4 md:mt-0 md:inline-flex md:min-h-13 md:items-center md:self-auto md:rounded-lg md:border md:border-forest/30 md:bg-white/60 md:px-6 md:text-[15px] md:no-underline md:transition-colors md:duration-150 md:hover:border-forest md:hover:bg-white"
                   >
                     {hero.secondary.label}
                   </Link>
