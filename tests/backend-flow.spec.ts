@@ -264,3 +264,18 @@ test('Profil requires sign-in', async ({ page }) => {
   await page.goto('/profil');
   await expect(page).toHaveURL(/\/login\?next=%2Fprofil/);
 });
+
+test('desktop navbar keeps Profil and Logout in a burger menu next to Pilih Program', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await signInFixture(page);
+  await page.route('**/rest/v1/**', (route) => route.fulfill({ json: [] }));
+  await page.goto('/about');
+  const nav = page.getByRole('navigation', { name: 'Navigasi utama' });
+  await expect(nav.getByRole('link', { name: 'Profil' })).toHaveCount(0);
+  await expect(nav.getByRole('button', { name: 'Logout' })).toHaveCount(0);
+  await nav.getByRole('button', { name: 'Menu akun' }).click();
+  await expect(nav.getByRole('link', { name: 'Profil' })).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Logout' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(nav.getByRole('link', { name: 'Profil' })).toHaveCount(0);
+});
