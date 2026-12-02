@@ -147,23 +147,22 @@ export default function ApplyPage() {
           </div>
         </section>
 
-        <section aria-labelledby="apply-faq-title" className="pb-12 md:pb-20">
+        <section aria-labelledby="apply-faq-title" className="pb-14 md:pb-24">
           <div className={container}>
             <h2 id="apply-faq-title" className="font-display text-[40px] font-bold italic leading-none text-white">{applyFaq.title}</h2>
-            <div className="mt-6 md:max-w-2xl"><FaqList label="Pertanyaan umum Apply" items={applyFaq.items} tone="glass" /></div>
-          </div>
-        </section>
-
-        <section aria-labelledby="apply-closing-title" className="px-6 pb-14 md:px-8 md:pb-24">
-          <div ref={revealRef} className="mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10">
-            <h2 id="apply-closing-title" className="font-display text-[35px] font-bold italic leading-tight text-white">
-              {applyClosing.title.map((line) => <span key={line} className="block">{line}</span>)}
-            </h2>
-            <p className="mt-4 text-base leading-snug text-white">{applyClosing.description}</p>
-            <Link to={applyClosing.cta.to} className={buttonStyles({ variant: "white", size: "lg", fullWidth: true, className: "mt-6 text-[15px]" })}>
-              {applyClosing.cta.label}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="mt-6 flex flex-col gap-12 md:grid md:grid-cols-[7fr_5fr] md:items-start md:gap-12">
+              <FaqList label="Pertanyaan umum Apply" items={applyFaq.items} tone="glass" />
+              <section ref={revealRef} aria-labelledby="apply-closing-title" className="rounded-3xl bg-berry p-5 md:p-10">
+                <h2 id="apply-closing-title" className="font-display text-[35px] font-bold italic leading-tight text-white">
+                  {applyClosing.title.map((line) => <span key={line} className="block">{line}</span>)}
+                </h2>
+                <p className="mt-4 text-base leading-snug text-white">{applyClosing.description}</p>
+                <Link to={applyClosing.cta.to} className={buttonStyles({ variant: "white", size: "lg", fullWidth: true, className: "mt-6 text-[15px]" })}>
+                  {applyClosing.cta.label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </section>
+            </div>
           </div>
         </section>
       </div>

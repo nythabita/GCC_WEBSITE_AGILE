@@ -122,7 +122,7 @@ function Journey() {
 
 function Purpose() {
   return (
-    <section aria-labelledby="purpose-title" className="bg-[#f0e8d8]">
+    <section aria-labelledby="purpose-title" className="bg-[#f8f4ea]">
       <div className="mx-auto w-full max-w-7xl px-6 pb-[70px] pt-9 md:px-8 md:py-20">
         <Eyebrow>{ourPurpose.eyebrow}</Eyebrow>
         <Title id="purpose-title" lines={ourPurpose.title} />
