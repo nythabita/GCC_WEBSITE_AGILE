@@ -51,8 +51,11 @@ function isAnswered(field: Flat, answers: Answers): boolean {
 }
 
 
+// Required-field asterisk, in the berry accent so it reads as a flag rather than part of the label.
+const Req = () => <span className="text-berry"> *</span>;
+
 function FieldBlock({ id, label, required, hint, error, children, as = "label", sub = false }: { id: string; label: string; required?: boolean; hint?: string; error?: string; children: ReactNode; as?: "label" | "legend"; sub?: boolean }) {
-  const text = <>{label}{required ? " *" : ""}</>;
+  const text = <>{label}{required && <Req />}</>;
   const labelClass = sub ? "block text-sm font-semibold leading-5 text-forest" : "block text-base font-semibold leading-6 text-forest";
   return (
     <div className={sub ? "mt-6" : "mt-[26px]"}>
@@ -237,7 +240,7 @@ function FieldView({ field, answers, set, errors, sub = false }: { field: Field;
       const id = `${uid}-${field.id}`;
       return (
         <div className="mt-8" data-field={field.id}>
-          <p className="text-base font-semibold leading-6 text-forest">{field.label}{marksRequired(field) ? " *" : ""}</p>
+          <p className="text-base font-semibold leading-6 text-forest">{field.label}{marksRequired(field) && <Req />}</p>
           <label htmlFor={id} className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-line/70 bg-white p-4 text-[15px] font-semibold leading-[23px] text-forest">
             <input id={id} type="checkbox" checked={answers[field.id] === "yes"} onChange={(event) => set(field.id, event.target.checked ? "yes" : "")} aria-invalid={errors[field.id] ? true : undefined} className="mt-1 size-5 shrink-0 accent-brand-green" />
             {field.text}
@@ -249,7 +252,7 @@ function FieldView({ field, answers, set, errors, sub = false }: { field: Field;
     case "group":
       return (
         <fieldset className="mt-8" data-field={field.id}>
-          <legend className="text-base font-semibold leading-6 text-forest">{field.label}{marksRequired(field) ? " *" : ""}</legend>
+          <legend className="text-base font-semibold leading-6 text-forest">{field.label}{marksRequired(field) && <Req />}</legend>
           {field.hint && <p className="mt-2 text-[13px] font-semibold text-forest/80">{field.hint}</p>}
           {field.fields.map((item) => <FieldView key={item.id} sub field={item} answers={answers} set={set} errors={errors} />)}
         </fieldset>
@@ -447,7 +450,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
         <p className="-mr-2.5 mt-3 text-base font-semibold leading-6 text-forest md:mr-0">{head.description}</p>
 
         <Progress labels={labels} current={stage} />
-        <p className="mt-8 text-[13px] font-semibold text-forest">Tanda * menunjukkan pertanyaan wajib.</p>
+        <p className="mt-8 text-[13px] font-semibold text-forest">Tanda <span className="text-berry">*</span> menunjukkan pertanyaan wajib.</p>
 
         {stage < reviewIndex && (
           <form noValidate onSubmit={(event) => { event.preventDefault(); goNext(); }}>
