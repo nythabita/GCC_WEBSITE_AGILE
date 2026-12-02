@@ -59,11 +59,11 @@ export default function GrowPage() {
           <h2 id="moving-title" className="font-display text-[31px] font-bold italic leading-tight text-black md:text-5xl">{keepMoving.title}</h2>
           <p className="mt-4 text-base leading-snug text-black md:text-lg">{keepMoving.description}</p>
           <ol className="relative mt-8 flex max-w-xl flex-col gap-8 md:mt-12 md:grid md:max-w-none md:grid-cols-3 md:gap-8">
-            <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-0.5 bg-black md:bottom-auto md:right-[calc((100%-4rem)/3-1.25rem)] md:top-5 md:h-0.5 md:w-auto" />
+            <span aria-hidden="true" className="absolute hidden bottom-6 left-5 top-6 w-0.5 bg-black md:block md:bottom-auto md:right-[calc((100%-4rem)/3-1.25rem)] md:top-5 md:h-0.5 md:w-auto" />
             {keepMoving.steps.map((step) => (
-              <li key={step.title} className="relative flex items-start gap-4 md:flex-col md:gap-0">
-                <StepBadge number={step.number} tone={step.tone === "blue" ? "blue" : step.tone === "teal" ? "teal" : "rose"} className="md:shadow-[0_0_0_8px_white]" />
-                <div className="pt-1 md:pt-5">
+              <li key={step.title} className="relative flex items-center gap-4 before:absolute before:left-[19px] before:top-0 before:h-1/2 before:w-0.5 before:bg-black after:absolute after:left-[19px] after:top-1/2 after:-bottom-8 after:w-0.5 after:bg-black first-of-type:before:hidden last:after:hidden md:before:hidden md:after:hidden md:flex-col md:items-start md:gap-0">
+                <StepBadge number={step.number} tone={step.tone === "blue" ? "blue" : step.tone === "teal" ? "teal" : "rose"} className="relative z-10 md:shadow-[0_0_0_8px_white]" />
+                <div className="md:pt-5">
                   <h3 className="font-brand text-[17px] leading-tight text-black">{step.title}</h3>
                   <p className="mt-2 text-[15px] leading-snug text-black md:max-w-[280px]">{step.description}</p>
                 </div>

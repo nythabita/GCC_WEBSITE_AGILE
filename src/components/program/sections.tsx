@@ -158,11 +158,11 @@ export function Timeline({ steps, bright = false, horizontalOnDesktop = false }:
   const h = horizontalOnDesktop;
   return (
     <ol className={`relative flex max-w-xl flex-col gap-7 ${h ? "md:grid md:max-w-none md:gap-8" : ""}`} style={h ? { gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } : undefined}>
-      <span aria-hidden="true" className={`absolute bottom-6 left-5 top-6 w-px bg-sage ${h ? "md:bottom-auto md:right-[calc((100%-(var(--n)-1)*2rem)/var(--n)-1.25rem)] md:top-5 md:h-px md:w-auto" : ""}`} style={h ? ({ "--n": steps.length } as React.CSSProperties) : undefined} />
+      {h && <span aria-hidden="true" className={`absolute hidden bottom-6 left-5 top-6 w-px bg-sage ${h ? "md:block md:bottom-auto md:right-[calc((100%-(var(--n)-1)*2rem)/var(--n)-1.25rem)] md:top-5 md:h-px md:w-auto" : ""}`} style={{ "--n": steps.length } as React.CSSProperties} />}
       {steps.map((step) => (
-        <li key={step.title} className={`relative flex min-h-[85px] items-start gap-4 ${h ? "md:min-h-0 md:flex-col md:gap-0" : ""}`}>
-          <StepBadge number={step.number} tone={step.tone === "rose" ? "rose" : "teal"} className={step.tone === "rose" ? "" : bright ? "" : "!bg-teal-deep"} />
-          <div className={`pt-0.5 ${h ? "md:pt-5" : ""}`}>
+        <li key={step.title} className={`relative flex min-h-[85px] items-center gap-4 before:absolute before:left-5 before:top-0 before:h-1/2 before:w-px before:bg-sage after:absolute after:left-5 after:top-1/2 after:-bottom-7 after:w-px after:bg-sage first-of-type:before:hidden last:after:hidden ${h ? "md:before:hidden md:after:hidden md:items-start" : ""} ${h ? "md:min-h-0 md:flex-col md:gap-0" : ""}`}>
+          <StepBadge number={step.number} tone={step.tone === "rose" ? "rose" : "teal"} className={`relative z-10 ${step.tone === "rose" ? "" : bright ? "" : "!bg-teal-deep"}`} />
+          <div className={h ? "md:pt-5" : ""}>
             <h3 className="font-ui text-[17px] font-bold leading-tight text-forest">{step.title}</h3>
             <p className={`mt-2 text-[15px] font-semibold leading-6 text-forest/80 ${h ? "md:max-w-[280px]" : ""}`}>{step.description}</p>
           </div>
