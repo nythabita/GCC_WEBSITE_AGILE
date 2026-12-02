@@ -44,10 +44,10 @@ function Callout({ children }: { children: string }) {
   return <p className="mt-8 max-w-[342px] font-sub text-lg font-bold leading-[1.55] text-crimson md:max-w-3xl md:text-2xl">{children}</p>;
 }
 
-function Photo({ src, alt }: { src: string; alt: string }) {
+function Photo({ src, alt, aspect = "aspect-[332/175]" }: { src: string; alt: string; aspect?: string }) {
   return (
     <div className="rounded-xl border border-[#ded8cc] bg-white p-[5px]">
-      <img src={src} alt={alt} className="block aspect-[332/175] w-full rounded-lg object-cover" />
+      <img src={src} alt={alt} className={`block ${aspect} w-full rounded-lg object-cover`} />
     </div>
   );
 }
@@ -219,7 +219,7 @@ function Impact() {
       <ul className="mt-6 flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-8">
         {ourImpact.achievements.map((item) => (
           <li ref={revealRef} key={item.title}>
-            <Photo {...achievementPhotos[item.photo]} />
+            <Photo {...achievementPhotos[item.photo]} aspect="aspect-square" />
             <h4 className={`mt-6 font-sub text-[22px] font-bold ${ink}`}>{item.title}</h4>
             <p className={`mt-3 text-base leading-[1.56] ${ink}`}>{item.description}</p>
           </li>
