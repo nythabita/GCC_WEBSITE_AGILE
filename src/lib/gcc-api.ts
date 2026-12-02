@@ -3,6 +3,7 @@ import type { AccessSession } from '../../shared/auth.ts';
 
 export type PublicConfig = { url: string; key: string };
 export type ApplicationReceipt = { id: string; user_id: string; program_slug: ProgramSlug; form_version: 1; submitted_at: string };
+export type SavedApplication = ApplicationReceipt & { answers: Answers };
 export type ApplicationAutofill = { sourceProgram: ProgramSlug; answers: Record<string, string> };
 const autofillKeys = new Set(['name', 'contactType', 'contact', 'university', 'program', 'semester', 'city']);
 export class ApiError extends Error {
@@ -48,6 +49,18 @@ export function createGccApi(config: PublicConfig, transport: typeof fetch = fet
     if (!Array.isArray(rows) || rows.length > 1) throw new ApiError('Konfirmasi pengajuan tidak valid.');
     return rows.length ? receipt(rows[0], slug, session) : null;
   }
+  // The signed-in user's own submissions (RLS limits rows to them), newest first, so they can re-read what they sent.
+  async function listApplications(session: AccessSession): Promise<SavedApplication[]> {
+    const rows = await request(`program_applications?select=${receiptFields},answers&order=submitted_at.desc`, session);
+    if (!Array.isArray(rows)) throw new ApiError('Daftar pengajuan tidak valid.');
+    return rows.map((value) => {
+      const row = value as SavedApplication;
+      if (!isProgramSlug(row?.program_slug)) throw new ApiError('Daftar pengajuan tidak valid.');
+      const base = receipt(row, row.program_slug, session);
+      if (!row.answers || typeof row.answers !== 'object' || Array.isArray(row.answers)) throw new ApiError('Daftar pengajuan tidak valid.');
+      return { ...base, answers: row.answers };
+    });
+  }
   // Read-only suggestion from the user's latest submission to another program. Anything unexpected becomes null.
   async function getAutofill(target: ProgramSlug, session: AccessSession): Promise<ApplicationAutofill | null> {
     if (!isProgramSlug(target)) throw new ApiError('Program tidak dikenal.');
@@ -63,6 +76,7 @@ export function createGccApi(config: PublicConfig, transport: typeof fetch = fet
   return {
     request,
     getApplication,
+    listApplications,
     getAutofill,
     async submitApplication(slug: ProgramSlug, input: Answers, session: AccessSession): Promise<ApplicationReceipt> {
       if (Object.keys(validateAnswers(slug, input)).length) throw new ApiError('Periksa kelengkapan dan format jawaban.', 'validation');

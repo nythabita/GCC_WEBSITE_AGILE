@@ -38,6 +38,7 @@ const sectionLabels: NavChild[] = [
   ...secondaryNavigation,
   { label: "Apply", path: "/programs" },
   { label: "Pilih Program", path: "/assessment" },
+  { label: "Profil", path: "/profil" },
 ];
 
 export function isPathActive(pathname: string, path: string) {

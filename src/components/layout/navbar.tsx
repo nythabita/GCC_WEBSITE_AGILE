@@ -62,6 +62,7 @@ export default function Navbar() {
             ))}
           </ul>
           <ul className="flex items-center gap-5">
+            {session && <li><NavLink to="/profil" className={desktopLinkClass}>Profil</NavLink></li>}
             {secondaryNavigation.map((item) => (
               <li key={item.path}>
                 {item.path === '/login' && session ? logoutButton : <NavLink to={item.path} className={desktopLinkClass}>{item.label}</NavLink>}
@@ -152,6 +153,7 @@ export default function Navbar() {
             <p className="mt-4 text-xs leading-snug text-nav-ink/70">Pilih halaman atau tutup menu untuk melanjutkan.</p>
 
             <ul className="mt-5 flex flex-col">
+              {session && <li><Link to="/profil" onClick={close} className="flex min-h-11 items-center text-sm font-semibold text-teal-deep">Profil</Link></li>}
               {secondaryNavigation.map((item) => (
                 <li key={item.path}>
                   {item.path === '/login' && session ? logoutButton : <Link to={item.path} onClick={close} className="flex min-h-11 items-center text-sm font-semibold text-teal-deep">{item.label}</Link>}

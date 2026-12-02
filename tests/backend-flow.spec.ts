@@ -203,3 +203,64 @@ test('signed-in user can sign out from navigation', async({page})=> {
   await page.getByRole('button',{name:'Logout',exact:true}).click();
   await page.goto('/apply/growthclient/form'); await expect(page).toHaveURL(/\/login\?next=/);
 });
+
+test('form pre-fills name and email from the Google account and keeps them editable', async ({ page }) => {
+  await signInFixture(page);
+  await page.route('**/rest/v1/program_applications*', (route) => route.fulfill({ json: [] }));
+  await page.route('**/rest/v1/rpc/get_application_autofill', (route) => route.fulfill({ json: [] }));
+  for (const path of ['/apply/growthclient/form', '/learn/growthcamp/form']) {
+    await page.goto(path);
+    await expect(page.locator('input[name=name]')).toHaveValue('Test Student');
+    await expect(page.locator('input[name=contact]')).toHaveValue('tester@example.com');
+    await expect(page.getByText('Kami mengisi nama dan email dari akun Google Anda.')).toBeVisible();
+    await page.locator('input[name=name]').fill('Nama Lain');
+    await expect(page.locator('input[name=name]')).toHaveValue('Nama Lain');
+  }
+});
+
+test('Pengajuan Saya lists what the user already submitted', async ({ page }) => {
+  await signInFixture(page);
+  await page.route('**/rest/v1/program_applications*', (route) => route.fulfill({ json: [{
+    id: savedId, user_id: owner, program_slug: 'growthconnect', form_version: 1, submitted_at: '2026-11-20T03:00:00Z',
+    answers: { name: 'Budi Santoso', contactType: 'email', contact: 'budi@example.com' },
+  }] }));
+  await page.goto('/pengajuan');
+  await expect(page.getByRole('heading', { name: 'Pengajuan Saya' })).toBeVisible();
+  await page.getByText('Lihat jawaban saya').click();
+  await expect(page.getByText('Budi Santoso')).toBeVisible();
+  await expect(page.getByText('budi@example.com')).toBeVisible();
+  await expect(page.getByText(savedId)).toBeVisible();
+});
+
+test('Pengajuan Saya requires sign-in', async ({ page }) => {
+  await page.goto('/pengajuan');
+  await expect(page).toHaveURL(/\/login\?next=%2Fpengajuan/);
+});
+
+test('Profil shows the account, saves a new name and lists submission status', async ({ page }) => {
+  await signInFixture(page);
+  let saved = '';
+  await page.route('**/rest/v1/profiles*', async (route) => {
+    if (route.request().method() === 'PATCH') { saved = route.request().postDataJSON().full_name; return route.fulfill({ json: [{ id: owner }] }); }
+    return route.fulfill({ json: [{ id: owner, full_name: 'Test Student' }] });
+  });
+  await page.route('**/auth/v1/user*', (route) => route.fulfill({ json: { ...sessionFixture().user, user_metadata: { full_name: 'Nama Baru' } } }));
+  await page.route('**/rest/v1/program_applications*', (route) => route.fulfill({ json: [{
+    id: savedId, user_id: owner, program_slug: 'growthcamp', form_version: 1, submitted_at: '2026-11-20T03:00:00Z',
+    answers: { name: 'Test Student', contactType: 'email', contact: 'tester@example.com' },
+  }] }));
+  await page.goto('/profil');
+  await expect(page.getByRole('heading', { name: 'Profil Saya' })).toBeVisible();
+  await expect(page.getByText('tester@example.com').first()).toBeVisible();
+  await expect(page.getByText(/^Terkirim /)).toBeVisible();
+  await expect(page.getByText('Belum diisi')).toBeVisible();
+  await page.locator('#profil-name').fill('Nama Baru');
+  await page.getByRole('button', { name: 'Simpan perubahan' }).click();
+  await expect(page.getByText('Tersimpan')).toBeVisible();
+  expect(saved).toBe('Nama Baru');
+});
+
+test('Profil requires sign-in', async ({ page }) => {
+  await page.goto('/profil');
+  await expect(page).toHaveURL(/\/login\?next=%2Fprofil/);
+});

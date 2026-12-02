@@ -141,7 +141,7 @@ export default function LoginPage() {
             ) : (
               <>
                 <p className="mt-5 text-sm font-medium leading-6">
-                  Masuk dengan akun Google untuk mengirim pengajuan program GCC. Akun GCC Anda dibuat otomatis saat pertama kali masuk.
+                  Masuk dengan akun Google untuk mengirim pengajuan program GCC. Nama dan email Anda akan terisi otomatis di formulir, dan jawaban yang sudah dikirim dapat Anda lihat kembali kapan saja.
                 </p>
                 <button type="button" className={`${google} mt-8`} disabled={busy || !services || !googleEnabled} onClick={() => void signIn()}>
                   <GoogleMark />

@@ -5,6 +5,7 @@ import { buttonStyles } from "../UI/button-styles";
 import { BackLink, Eyebrow, PageContainer } from "../content/blocks";
 import type { Answers, CheckboxesField, Field, FormConfig, FormStep, MatrixField, TextareaField, TextField } from "./types";
 import { useAuth } from "../../auth/AuthContext";
+import { googleIdentity } from "../../auth/google-identity";
 import { formConfigs, isProgramSlug, validateAnswers, validateStep, normalizeAnswers } from "../../../shared/forms";
 import type { ApplicationAutofill, ApplicationReceipt } from "../../lib/gcc-api";
 
@@ -328,11 +329,22 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
     }).catch(() => undefined);
   }, [checking, saved, session, services, config.slug]);
   const [stage, setStage] = useState(0); // 0..steps-1 fields, steps = review, steps+1 = done
-  const [answers, setAnswers] = useState<Answers>(() => {
+  // Name and email come from the Google account so users type less. They are ordinary answers: untouched by `touched`, fully editable.
+  const [prefill] = useState(() => {
     const initial: Answers = {};
-    for (const step of config.steps) for (const field of flatten(step.fields)) if (field.type === "radio" && field.defaultValue) initial[field.id] = field.defaultValue;
-    return initial;
+    const ids = new Set<string>();
+    for (const step of config.steps) for (const field of flatten(step.fields)) {
+      ids.add(field.id);
+      if (field.type === "radio" && field.defaultValue) initial[field.id] = field.defaultValue;
+    }
+    const google = googleIdentity(session);
+    const filled: string[] = [];
+    if (google.name && ids.has("name")) { initial.name = google.name; filled.push("nama"); }
+    // Email only fits the contact field while "Email" is the chosen contact type (the default).
+    if (google.email && ids.has("contact") && initial.contactType === "email") { initial.contact = google.email; filled.push("email"); }
+    return { initial, filled };
   });
+  const [answers, setAnswers] = useState<Answers>(prefill.initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -428,7 +440,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
   };
   if (!session || !services || !isProgramSlug(config.slug)) return <main className="page-container py-16"><p role="alert">Layanan pengajuan belum tersedia.</p></main>;
   if (checking) return <main className="page-container py-16"><p role="status">Memeriksa pengajuan…</p></main>;
-  if (saved) return <main className="page-container py-16 text-forest"><h1 className="font-display text-4xl">Pengajuan {config.programName} tersimpan</h1><p className="mt-5">Jawaban Anda sudah tersimpan. Konfirmasi ini merupakan bukti pengajuan, bukan keputusan penerimaan peserta atau persetujuan proyek.</p><dl className="mt-6 break-words"><dt>Nomor pengajuan</dt><dd>{saved.id}</dd><dt className="mt-3">Diterima sistem</dt><dd>{new Date(saved.submitted_at).toLocaleString('id-ID')}</dd></dl><Link to={config.backTo} className={`${outlineButton} mt-8`}>{config.backLabel}</Link></main>;
+  if (saved) return <main className="page-container py-16 text-forest"><h1 className="font-display text-4xl">Pengajuan {config.programName} tersimpan</h1><p className="mt-5">Jawaban Anda sudah tersimpan. Konfirmasi ini merupakan bukti pengajuan, bukan keputusan penerimaan peserta atau persetujuan proyek.</p><dl className="mt-6 break-words"><dt>Nomor pengajuan</dt><dd>{saved.id}</dd><dt className="mt-3">Diterima sistem</dt><dd>{new Date(saved.submitted_at).toLocaleString('id-ID')}</dd></dl><Link to="/pengajuan" className={`${buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-[15px]" })} mt-8`}>Lihat jawaban saya</Link><Link to={config.backTo} className={`${outlineButton} mt-3`}>{config.backLabel}</Link></main>;
   if (requestError && stage === 0) return <main className="page-container py-16"><h1 className="font-display text-3xl">Pengajuan {config.programName}</h1><p role="alert" className="mt-4">{requestError}</p><button type="button" onClick={() => {setChecking(true);setRequestError('');setRetry(x => x + 1);}} className={`${outlineButton} mt-5`}>Coba lagi</button></main>;
 
   return (
@@ -455,6 +467,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
         {stage < reviewIndex && (
           <form noValidate onSubmit={(event) => { event.preventDefault(); goNext(); }}>
             {errors._form && <p role="alert" className="mt-5 text-sm text-berry">{errors._form}</p>}
+            {stage === 0 && prefill.filled.length > 0 && <p className="mt-5 text-[13px] font-semibold leading-5 text-forest/80">Kami mengisi {prefill.filled.join(" dan ")} dari akun Google Anda. Silakan ubah jika perlu.</p>}
             {stage === 0 && suggestion && <AutofillOffer source={formConfigs[suggestion.sourceProgram].programName} withStudy={"university" in suggestion.answers} onUse={applySuggestion} onDismiss={() => setSuggestion(null)} />}
             {stepAt(stage)!.fields.map((field) => <FieldView key={field.id} field={field} answers={answers} set={set} errors={errors} />)}
             <div className="mt-10 flex flex-col gap-3">

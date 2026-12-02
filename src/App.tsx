@@ -15,6 +15,8 @@ import GrowthWorkApplyPage from "./pages/GrowthWorkApplyPage";
 import GrowthClientPage from "./pages/GrowthClientPage";
 import GrowthCampPage from "./pages/GrowthCampPage";
 import LoginPage from "./pages/LoginPage";
+import MyApplicationsPage from "./pages/MyApplicationsPage";
+import ProfilePage from "./pages/ProfilePage";
 import ProgramForm from "./components/form/ProgramForm";
 import { growthconnectForm } from "./data/forms/growthconnect-form";
 import { growthcampForm } from "./data/forms/growthcamp-form";
@@ -63,6 +65,8 @@ export default function App() {
         <Route path="/apply/growthx/form" element={<Navigate to="/apply/growthwork" replace />} />
         <Route path="/apply/growthconnect" element={<Navigate to="/apply/growthclient" replace />} />
         <Route path="/apply/growthconnect/form" element={<Navigate to="/apply/growthclient/form" replace />} />
+        <Route path="/profil" element={<RequireAuth><ProfilePage /></RequireAuth>} />
+        <Route path="/pengajuan" element={<RequireAuth><MyApplicationsPage /></RequireAuth>} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="*" element={<DiscoverPage />} />
       </Routes>

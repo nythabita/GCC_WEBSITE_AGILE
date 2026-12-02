@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router";
 import { ArrowRight, FileText, X } from "lucide-react";
 import { BackLink, JobNotFound } from "../components/growthwork/parts";
 import { buttonStyles } from "../components/UI/button-styles";
+import { useAuth } from "../auth/AuthContext";
+import { googleIdentity } from "../auth/google-identity";
 import { findJob, growthWorkCopy as copy } from "../data/growthwork-jobs";
 
 // GrowthWork application (/apply/growthwork/:jobId/lamar, login required), from the second
@@ -60,7 +62,9 @@ export default function GrowthWorkApplyPage() {
   const job = findJob(useParams().jobId);
   const fileInput = useRef<HTMLInputElement>(null);
   const [cv, setCv] = useState<File | null>(null);
-  const [name, setName] = useState("");
+  const { session } = useAuth();
+  // Pre-filled from the Google account; still editable.
+  const [name, setName] = useState(() => googleIdentity(session).name);
   const [birth, setBirth] = useState("");
   const [experience, setExperience] = useState("");
   const [errors, setErrors] = useState<Errors>({});
