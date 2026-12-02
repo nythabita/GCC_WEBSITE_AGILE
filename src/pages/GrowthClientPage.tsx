@@ -74,9 +74,13 @@ export default function GrowthClientPage() {
         </PageContainer>
       </section>
 
-      <FaqSection id="gc-faq" title="Good to Know" items={connectFaq} label="Pertanyaan umum GrowthClient">
-        <BerryClosing id="gc-closing" title={connectClosing.title} description={connectClosing.description} cta={connectClosing.cta} />
-      </FaqSection>
+      <FaqSection
+        id="gc-faq"
+        title="Good to Know"
+        items={connectFaq}
+        label="Pertanyaan umum GrowthClient"
+        aside={<BerryClosing inline id="gc-closing" title={connectClosing.title} description={connectClosing.description} cta={connectClosing.cta} />}
+      />
     </main>
   );
 }

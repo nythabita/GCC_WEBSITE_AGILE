@@ -87,9 +87,13 @@ export default function GrowthCampPage() {
         </PageContainer>
       </section>
 
-      <FaqSection id="gcamp-faq" title="Good to Know" items={campFaq} label="Pertanyaan umum GrowthCamp">
-        <BerryClosing id="gcamp-closing" title={campClosing.title} description={campClosing.description} cta={campClosing.cta} />
-      </FaqSection>
+      <FaqSection
+        id="gcamp-faq"
+        title="Good to Know"
+        items={campFaq}
+        label="Pertanyaan umum GrowthCamp"
+        aside={<BerryClosing inline id="gcamp-closing" title={campClosing.title} description={campClosing.description} cta={campClosing.cta} />}
+      />
     </main>
   );
 }

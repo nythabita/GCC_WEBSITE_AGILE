@@ -213,7 +213,7 @@ export function FaqSection({ id, title, items, label, children, eyebrow = "Perta
           {eyebrow && <Eyebrow className={`!text-white ${center ? "md:text-center" : ""}`}>{eyebrow}</Eyebrow>}
           <h2 id={id} className={`${eyebrow ? "mt-5" : ""} tracking-normal font-display text-[37px] font-bold italic leading-[1.15] text-white md:text-[42px] lg:text-[54px] ${center ? "md:text-center" : ""}`}>{title}</h2>
           {aside ? (
-            <div className="mt-6 flex flex-col gap-12 md:grid md:grid-cols-[7fr_5fr] md:items-start md:gap-12">
+            <div className="mt-6 flex flex-col gap-14 md:grid md:grid-cols-[7fr_5fr] md:items-start md:gap-12">
               <FaqList label={label} items={items} tone="glass" />
               {aside}
             </div>
