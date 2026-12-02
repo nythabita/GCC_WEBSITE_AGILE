@@ -1,10 +1,10 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { ArrowRight, FileText, X } from "lucide-react";
 import { BackLink, JobNotFound } from "../components/growthwork/parts";
-import { buttonStyles } from "../components/UI/button-styles";
 import { useAuth } from "../auth/AuthContext";
 import { googleIdentity } from "../auth/google-identity";
+import CtaLink from "../components/UI/cta-link";
 import { findJob, growthWorkCopy as copy } from "../data/growthwork-jobs";
 
 // GrowthWork application (/apply/growthwork/:jobId/lamar, login required), from the second
@@ -47,11 +47,11 @@ function Done() {
         <h1 className="mt-4 font-display text-[39px] font-bold italic leading-tight text-forest">{done.title}</h1>
         <p role="status" className="mt-2 text-base font-bold text-[#35574e]">{done.description}</p>
         <div className="mt-8 flex flex-col gap-3 md:flex-row">
-          <Link to={done.primary.to} className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "min-h-[52px] text-[15px] font-bold md:w-auto" })}>{done.primary.label}</Link>
-          <Link to={done.secondary.to} className={buttonStyles({ variant: "white", size: "lg", fullWidth: true, className: "min-h-[52px] !border-teal-deep text-[15px] font-bold text-forest md:w-auto" })}>
+          <CtaLink to={done.primary.to} variant="berry" size="lg" fullWidth className="min-h-[52px] text-[15px] font-bold md:w-auto">{done.primary.label}</CtaLink>
+          <CtaLink to={done.secondary.to} variant="white" size="lg" fullWidth className="min-h-[52px] !border-teal-deep text-[15px] font-bold text-forest md:w-auto">
             {done.secondary.label}
             <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+          </CtaLink>
         </div>
       </div>
     </main>
@@ -120,7 +120,7 @@ export default function GrowthWorkApplyPage() {
                   <p className="truncate text-[13px] font-semibold text-[#35574e]">{cv.name}</p>
                   <p className="text-[11px] text-[#667870]">{(cv.size / 1024 / 1024).toFixed(2)} MB</p>
                 </div>
-                <button type="button" id="cv-button" onClick={() => fileInput.current?.click()} className="min-h-11 px-1 text-xs font-semibold text-teal-deep underline underline-offset-2">Ganti</button>
+                <button type="button" id="cv-button" onClick={() => fileInput.current?.click()} className="btn-glow min-h-11 rounded-md px-1 text-xs font-semibold text-teal-deep underline underline-offset-2">Ganti</button>
                 <button type="button" onClick={clearCv} aria-label="Hapus file CV" className="flex size-11 items-center justify-center text-[#667870]"><X size={16} aria-hidden="true" /></button>
               </div>
             ) : (
@@ -159,7 +159,7 @@ export default function GrowthWorkApplyPage() {
         </div>
         <div className="bg-white">
           <div className="mx-auto w-full max-w-3xl px-4 py-4 md:px-8">
-            <button type="submit" className="flex min-h-[46px] w-full items-center justify-center rounded-[10px] bg-brand-green text-[15px] font-semibold text-nav-ink transition-colors duration-150 hover:bg-teal-active">
+            <button type="submit" className="btn-glow flex min-h-[46px] w-full items-center justify-center rounded-[10px] bg-brand-green text-[15px] font-semibold text-nav-ink hover:bg-teal-active">
               {f.submit}
             </button>
           </div>

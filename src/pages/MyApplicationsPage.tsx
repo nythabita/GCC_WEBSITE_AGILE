@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import { BackLink, Eyebrow, PageContainer } from "../components/content/blocks";
 import { buttonStyles } from "../components/UI/button-styles";
 import { formConfigs } from "../../shared/forms";
 import { describeAnswers } from "../lib/application-view";
 import type { SavedApplication } from "../lib/gcc-api";
+import CtaLink from "../components/UI/cta-link";
 
 // "Pengajuan Saya": read-only view of everything the signed-in user has submitted, so a submission is not a one-time black box.
 // Submissions are immutable in the backend (one per program, no edit), so this page only shows them.
@@ -85,9 +85,9 @@ export default function MyApplicationsPage() {
             {items.length === 0 && <p className="rounded-2xl bg-white p-5 text-[15px] font-semibold leading-6">Belum ada pengajuan. Pilih program untuk mulai mengisi formulir; nama dan email Anda terisi otomatis dari akun Google.</p>}
             {items.map((item) => <Submission key={item.id} item={item} />)}
             {pending.map((slug) => slug === "growthx" ? null : (
-              <Link key={slug} to={formLink[slug]} className={buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-[15px]" })}>
+              <CtaLink key={slug} to={formLink[slug]} variant="outline" size="lg" fullWidth className="text-[15px]">
                 Isi formulir {formConfigs[slug].programName}
-              </Link>
+              </CtaLink>
             ))}
           </div>
         )}

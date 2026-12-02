@@ -155,7 +155,7 @@
   @media (min-width: 1024px) { .page-container { padding-inline: 32px; } }
 }
 
-/* Discover hero buttons ("Jelajahi Program", "About GCC"): warm glow + thin white ring on desktop hover, keyboard focus and tap/press.
+/* Regular buttons (and the Discover hero buttons): warm glow + thin white ring on desktop hover, keyboard focus and tap/press.
    Kept outside @layer so its transition wins over the button utilities.
    Touch: instant on, slightly slower off. `data-pressed` comes from components/motion/useTapEffect.ts. */
 .btn-glow {
@@ -179,3 +179,38 @@
   /* Fade-out speed. */
   .btn-glow { transition: background-color 150ms, border-color 150ms, box-shadow 300ms ease-out; }
 }
+
+/* CTA links: a circle sweeps in from the left and the text swaps colour, like DetailButton.
+   Set by buttonStyles({ effect: "sweep" }) / CtaLink. Mouse hover, keyboard focus, and finger
+   taps through `data-pressed` (useTapEffect). Dark buttons fill light; light buttons fill berry. */
+.btn-sweep {
+  --sweep-bg: var(--color-berry);
+  --sweep-fg: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 300ms, background-color 150ms, border-color 150ms;
+}
+.btn-sweep.sweep-light { --sweep-bg: var(--color-gray-50, #f9fafb); --sweep-fg: var(--color-gray-800, #1f2937); }
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  left: -100%;
+  top: 50%;
+  z-index: -1;
+  aspect-ratio: 1;
+  width: 100%;
+  translate: 0 -50%;
+  border-radius: 9999px;
+  background: var(--sweep-bg);
+  transition: left 700ms, scale 700ms;
+}
+@media (hover: hover) {
+  .btn-sweep:hover { color: var(--sweep-fg); }
+  .btn-sweep:hover::before { left: 0; scale: 1.5; }
+}
+.btn-sweep[data-pressed],
+.btn-sweep:focus-visible { color: var(--sweep-fg); }
+.btn-sweep[data-pressed]::before,
+.btn-sweep:focus-visible::before { left: 0; scale: 1.5; }
+.btn-sweep[data-pressed]::before { transition-duration: 300ms; }

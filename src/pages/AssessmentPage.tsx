@@ -4,6 +4,7 @@ import { puzzleRed } from "../assets/discover";
 import { heroPitchingDay } from "../assets/home";
 import { assessmentAllPrograms, assessmentHero, assessmentOptions } from "../data/discover-content";
 import { revealRef } from "../components/motion/reveal";
+import CtaLink from "../components/UI/cta-link";
 
 const optionTones = {
   berry: { card: "bg-berry border-berry", badge: "bg-white text-black", title: "text-white", link: "text-white" },
@@ -40,7 +41,7 @@ export default function AssessmentPage() {
                     {option.question.map((line) => <span key={line} className="block">{line}</span>)}
                   </h2>
                 </div>
-                <Link to={option.link.to} className={`mt-auto flex min-h-11 items-center justify-between gap-4 pl-[60px] pt-3 text-base font-bold ${tone.link}`}>
+                <Link to={option.link.to} className={`btn-glow mt-auto flex min-h-11 items-center justify-between gap-4 rounded-md pl-[60px] pt-3 text-base font-bold ${tone.link}`}>
                   {option.link.label}
                   <ArrowRight size={18} aria-hidden="true" className="mr-1" />
                 </Link>
@@ -49,10 +50,10 @@ export default function AssessmentPage() {
           })}
         </ol>
 
-        <Link to={assessmentAllPrograms.to} className="mt-6 flex min-h-[50px] items-center justify-between rounded-xl bg-white px-4 text-[15px] font-bold text-forest md:mx-auto md:max-w-xl">
+        <CtaLink plain to={assessmentAllPrograms.to} className="mt-6 flex min-h-[50px] items-center justify-between rounded-xl bg-white px-4 text-[15px] font-bold text-forest md:mx-auto md:max-w-xl">
           {assessmentAllPrograms.label}
           <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        </CtaLink>
       </div>
     </main>
   );

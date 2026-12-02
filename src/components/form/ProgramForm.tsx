@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { Link } from "react-router";
 import { ArrowRight, Info } from "lucide-react";
 import { buttonStyles } from "../UI/button-styles";
+import CtaLink from "../UI/cta-link";
 import { BackLink, Eyebrow, PageContainer } from "../content/blocks";
 import type { Answers, CheckboxesField, Field, FormConfig, FormStep, MatrixField, TextareaField, TextField } from "./types";
 import { useAuth } from "../../auth/AuthContext";
@@ -440,7 +441,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
   };
   if (!session || !services || !isProgramSlug(config.slug)) return <main className="page-container py-16"><p role="alert">Layanan pengajuan belum tersedia.</p></main>;
   if (checking) return <main className="page-container py-16"><p role="status">Memeriksa pengajuan…</p></main>;
-  if (saved) return <main className="page-container py-16 text-forest"><h1 className="font-display text-4xl">Pengajuan {config.programName} tersimpan</h1><p className="mt-5">Jawaban Anda sudah tersimpan. Konfirmasi ini merupakan bukti pengajuan, bukan keputusan penerimaan peserta atau persetujuan proyek.</p><dl className="mt-6 break-words"><dt>Nomor pengajuan</dt><dd>{saved.id}</dd><dt className="mt-3">Diterima sistem</dt><dd>{new Date(saved.submitted_at).toLocaleString('id-ID')}</dd></dl><Link to="/pengajuan" className={`${buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-[15px]" })} mt-8`}>Lihat jawaban saya</Link><Link to={config.backTo} className={`${outlineButton} mt-3`}>{config.backLabel}</Link></main>;
+  if (saved) return <main className="page-container py-16 text-forest"><h1 className="font-display text-4xl">Pengajuan {config.programName} tersimpan</h1><p className="mt-5">Jawaban Anda sudah tersimpan. Konfirmasi ini merupakan bukti pengajuan, bukan keputusan penerimaan peserta atau persetujuan proyek.</p><dl className="mt-6 break-words"><dt>Nomor pengajuan</dt><dd>{saved.id}</dd><dt className="mt-3">Diterima sistem</dt><dd>{new Date(saved.submitted_at).toLocaleString('id-ID')}</dd></dl><CtaLink to="/pengajuan" variant="berry" size="lg" fullWidth className="mt-8 text-[15px]">Lihat jawaban saya</CtaLink><Link to={config.backTo} className={`${outlineButton} mt-3`}>{config.backLabel}</Link></main>;
   if (requestError && stage === 0) return <main className="page-container py-16"><h1 className="font-display text-3xl">Pengajuan {config.programName}</h1><p role="alert" className="mt-4">{requestError}</p><button type="button" onClick={() => {setChecking(true);setRequestError('');setRetry(x => x + 1);}} className={`${outlineButton} mt-5`}>Coba lagi</button></main>;
 
   return (
@@ -503,7 +504,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
                       </li>
                     ))}
                   </ul>
-                  <button type="button" onClick={() => setStage(section.step)} className="mt-5 text-sm font-bold text-teal-deep underline-offset-2 hover:underline">
+                  <button type="button" onClick={() => setStage(section.step)} className="btn-glow mt-5 rounded-md px-1 text-sm font-bold text-teal-deep underline-offset-2 hover:underline">
                     Ubah jawaban<span className="sr-only"> {section.title}</span>
                   </button>
                 </section>
@@ -516,7 +517,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
                 disabled={missing || sending}
                 aria-disabled={missing || sending}
                 onClick={() => { void submit(); }}
-                className={buttonStyles({ variant: missing ? "outline" : "berry", size: "lg", fullWidth: true, className: `text-[15px] ${missing ? "!cursor-not-allowed !border-transparent !bg-mist !text-forest/70" : ""}` })}
+                className={buttonStyles({ variant: missing ? "outline" : "berry", size: "lg", fullWidth: true, effect: missing ? "none" : "glow", className: `text-[15px] ${missing ? "!cursor-not-allowed !border-transparent !bg-mist !text-forest/70" : ""}` })}
               >
                 {sending ? "Mengirim pengajuan…" : "Kirim Pengajuan"}
               </button>

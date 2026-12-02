@@ -7,6 +7,7 @@ import { BackLink, Eyebrow, PageContainer } from "../components/content/blocks";
 import { buttonStyles } from "../components/UI/button-styles";
 import { formConfigs, type ProgramSlug } from "../../shared/forms";
 import type { SavedApplication } from "../lib/gcc-api";
+import CtaLink from "../components/UI/cta-link";
 
 // Profil (/profil, login required): who is signed in, the editable display name, submission status per program, sign out.
 // Same look as the program forms: pale mint page, white rounded-2xl cards, Garamond italic title, Budget 2012 program names.
@@ -161,9 +162,9 @@ export default function ProfilePage() {
                           </p>
                         </div>
                         {sent ? (
-                          <Link to="/pengajuan" className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-teal-deep underline-offset-2 hover:underline">Lihat jawaban<span className="sr-only"> {formConfigs[slug].programName}</span></Link>
+                          <Link to="/pengajuan" className="btn-glow inline-flex min-h-11 shrink-0 items-center rounded-md px-1 text-sm font-bold text-teal-deep underline-offset-2 hover:underline">Lihat jawaban<span className="sr-only"> {formConfigs[slug].programName}</span></Link>
                         ) : (
-                          <Link to={formLink[slug]} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-bold text-teal-deep underline-offset-2 hover:underline">Isi formulir<span className="sr-only"> {formConfigs[slug].programName}</span><ArrowRight size={14} aria-hidden="true" /></Link>
+                          <Link to={formLink[slug]} className="btn-glow inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md px-1 text-sm font-bold text-teal-deep underline-offset-2 hover:underline">Isi formulir<span className="sr-only"> {formConfigs[slug].programName}</span><ArrowRight size={14} aria-hidden="true" /></Link>
                         )}
                       </li>
                     );
@@ -171,10 +172,10 @@ export default function ProfilePage() {
                 </ul>
               )}
               {items && items.length > 0 && (
-                <Link to="/pengajuan" className={`${buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-[15px] md:w-auto" })} mt-6`}>
+                <CtaLink to="/pengajuan" variant="berry" size="lg" fullWidth className="mt-6 text-[15px] md:w-auto">
                   Lihat semua jawaban
                   <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+                </CtaLink>
               )}
             </section>
           </div>

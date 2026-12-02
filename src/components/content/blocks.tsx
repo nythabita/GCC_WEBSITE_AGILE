@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Camera, ChevronLeft, Minus, Plus } from "lucide-react";
-import { buttonStyles, type ButtonStyleOptions } from "../UI/button-styles";
+import { type ButtonStyleOptions } from "../UI/button-styles";
+import CtaLink from "../UI/cta-link";
 import { revealRef } from "../motion/reveal";
 
 // Shared building blocks for the inner pages (Learn, Apply, Grow, Tentang, Assessment, program detail).
@@ -21,7 +22,7 @@ export function DisplayTitle({ children, as: Tag = "h2", className = "" }: { chi
 
 export function BackLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-teal-deep">
+    <Link to={to} className="btn-glow inline-flex min-h-11 items-center gap-1 rounded-md pr-1 text-sm font-semibold text-teal-deep">
       <ChevronLeft size={16} aria-hidden="true" className="text-brand-blue" />
       {children}
     </Link>
@@ -30,10 +31,10 @@ export function BackLink({ to, children }: { to: string; children: ReactNode }) 
 
 export function ArrowLink({ to, children, variant = "rose", size = "lg", className = "", fullWidth = true }: { to: string; children: ReactNode; className?: string } & Pick<ButtonStyleOptions, "variant" | "size" | "fullWidth">) {
   return (
-    <Link to={to} className={buttonStyles({ variant, size, fullWidth, className: `text-[15px] ${className}` })}>
+    <CtaLink to={to} variant={variant} size={size} fullWidth={fullWidth} className={`text-[15px] ${className}`}>
       {children}
       <ArrowRight size={16} aria-hidden="true" />
-    </Link>
+    </CtaLink>
   );
 }
 
@@ -41,10 +42,10 @@ export function ArrowLink({ to, children, variant = "rose", size = "lg", classNa
 export function ActionRow({ to, children, tone = "rose" }: { to: string; children: ReactNode; tone?: "rose" | "mint" }) {
   const tones = { rose: "bg-rose text-white hover:bg-rose-hover", mint: "bg-mint text-forest hover:bg-sage" };
   return (
-    <Link to={to} className={`flex min-h-[52px] items-center justify-between rounded-xl px-4 text-[15px] font-semibold transition-colors duration-150 ${tones[tone]}`}>
+    <CtaLink plain fill={tone === "rose" ? "light" : "berry"} to={to} className={`flex min-h-[52px] items-center justify-between rounded-xl px-4 text-[15px] font-semibold ${tones[tone]}`}>
       <span>{children}</span>
       <ArrowRight size={18} aria-hidden="true" />
-    </Link>
+    </CtaLink>
   );
 }
 

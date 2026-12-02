@@ -1,8 +1,7 @@
 import { ArrowRight, BookOpen, Goal, Info, MessageSquareText } from "lucide-react";
-import { Link } from "react-router";
 import { growEnvelope } from "../assets/discover";
 import { FaqList, StepBadge } from "../components/content/blocks";
-import { buttonStyles } from "../components/UI/button-styles";
+import CtaLink from "../components/UI/cta-link";
 import { growClosing, growFaq, growHero, keepMoving, nextStep, reflection, whatComesNext } from "../data/grow-content";
 import { revealRef } from "../components/motion/reveal";
 
@@ -26,10 +25,10 @@ export default function GrowPage() {
                 {growHero.title.map((line) => <span key={line} className="block">{line}</span>)}
               </h1>
               <p className="mt-5 text-base leading-snug text-black md:text-lg">{growHero.description}</p>
-              <Link to={growHero.cta.to} className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "mt-7 text-[15px] md:w-auto" })}>
+              <CtaLink to={growHero.cta.to} variant="berry" size="lg" fullWidth className="mt-7 text-[15px] md:w-auto">
                 {growHero.cta.label}
                 <ArrowRight size={18} aria-hidden="true" />
-              </Link>
+              </CtaLink>
             </div>
             <figure className="mx-auto mt-9 max-w-[218px] md:mt-0">
               <img src={growEnvelope} alt="Foto tim GrowthWork dalam amplop" className="block h-auto w-full" />
@@ -45,10 +44,10 @@ export default function GrowPage() {
               <p className="mt-9 font-brand text-2xl leading-tight">
                 {whatComesNext.card.title.map((line) => <span key={line} className="block">{line}</span>)}
               </p>
-              <Link to={whatComesNext.card.cta.to} className="mt-10 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-brand-blue bg-white px-4 font-brand text-base text-forest">
+              <CtaLink plain to={whatComesNext.card.cta.to} className="mt-10 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-brand-blue bg-white px-4 font-brand text-base text-forest">
                 {whatComesNext.card.cta.label}
                 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </CtaLink>
             </div>
           </section>
         </div>
@@ -104,10 +103,10 @@ export default function GrowPage() {
                 <div ref={revealRef} key={card.title} className={`rounded-2xl p-5 ${card.tone === "sun" ? "bg-sun" : "bg-mint-wash"}`}>
                   <h3 className={`font-brand text-[32px] leading-tight ${card.tone === "sun" ? "text-black" : "text-navy"}`}>{card.title}</h3>
                   <p className="mt-3 text-base leading-snug text-black">{card.description}</p>
-                  <Link to={card.cta.to} className={buttonStyles({ variant: card.tone === "sun" ? "white" : "sun", size: "md", fullWidth: true, className: "mt-5 text-[15px]" })}>
+                  <CtaLink to={card.cta.to} variant={card.tone === "sun" ? "white" : "sun"} size="md" fullWidth className="mt-5 text-[15px]">
                     {card.cta.label}
                     <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
+                  </CtaLink>
                 </div>
               ))}
             </div>
@@ -124,10 +123,10 @@ export default function GrowPage() {
 
       <section aria-label="Temukan jalurmu" className="bg-rose px-6 py-12 text-center md:py-20">
         <h2 className="font-brand text-[27px] leading-tight text-white md:text-4xl">{growClosing.title}</h2>
-        <Link to={growClosing.cta.to} className={buttonStyles({ variant: "white", size: "lg", fullWidth: true, className: "mx-auto mt-10 max-w-[302px] text-[15px] md:w-auto" })}>
+        <CtaLink to={growClosing.cta.to} variant="white" size="lg" fullWidth className="mx-auto mt-10 max-w-[302px] text-[15px] md:w-auto">
           {growClosing.cta.label}
           <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        </CtaLink>
       </section>
     </main>
   );

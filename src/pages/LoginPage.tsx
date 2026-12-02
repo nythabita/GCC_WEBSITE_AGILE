@@ -115,7 +115,7 @@ export default function LoginPage() {
     <>
       <AuthBackdrop className="min-h-dvh pb-24">
         <div className="px-4 pt-4">
-          <Link to="/" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-forest">Kembali ke beranda</Link>
+          <Link to="/" className="btn-glow inline-flex min-h-11 items-center rounded-md px-1 text-[15px] font-semibold text-forest">Kembali ke beranda</Link>
         </div>
         <img src={logoGccColor} alt="Growth Consulting Club" className="mx-auto mt-[58px] w-[268px] max-w-[calc(100%-48px)]" />
 
@@ -134,7 +134,7 @@ export default function LoginPage() {
                 <p className="mt-6 text-sm font-medium leading-6">Masuk sebagai</p>
                 <p className="mt-1 break-words text-sm font-semibold text-teal-deep">{session.user.email}</p>
                 <button type="button" className={`${primary} mt-8`} onClick={proceed}>Lanjutkan</button>
-                <button type="button" disabled={busy} className="mt-3 min-h-11 w-full text-sm font-semibold text-teal-deep disabled:opacity-60" onClick={() => void signOut()}>
+                <button type="button" disabled={busy} className="btn-glow mt-3 min-h-11 w-full rounded-md text-sm font-semibold text-teal-deep disabled:opacity-60" onClick={() => void signOut()}>
                   Keluar
                 </button>
               </>

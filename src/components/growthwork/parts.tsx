@@ -5,7 +5,7 @@ import { ChevronLeft } from "lucide-react";
 
 export function BackLink({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-teal-deep">
+    <Link to={to} className="btn-glow inline-flex min-h-11 items-center gap-1 rounded-md pr-1 text-sm font-bold text-teal-deep">
       <ChevronLeft size={18} aria-hidden="true" />
       {label}
     </Link>

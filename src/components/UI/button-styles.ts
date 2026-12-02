@@ -6,6 +6,8 @@ export type ButtonStyleOptions = {
   size?: ButtonSize;
   fullWidth?: boolean;
   className?: string;
+  // sweep: CTA links (circle fills in from the left, see .btn-sweep). glow: every other button (.btn-glow).
+  effect?: "sweep" | "glow" | "none";
 };
 
 const legacyFont = "font-brand font-medium";
@@ -32,10 +34,15 @@ const sizes: Record<ButtonSize, string> = {
   xl: "min-h-13 px-8 py-3 text-xl",
 };
 
+// Sweep fill per variant: dark buttons fill light, light buttons fill berry (same pair as DetailButton).
+const darkVariants: ButtonVariant[] = ["primary", "rose", "berry"];
+
 // Share presentation with Link/anchor while preserving native navigation semantics.
-export function buttonStyles({ variant = "primary", size = "md", fullWidth = false, className = "" }: ButtonStyleOptions = {}) {
+export function buttonStyles({ variant = "primary", size = "md", fullWidth = false, effect = "glow", className = "" }: ButtonStyleOptions = {}) {
   return [
     "inline-flex min-w-11 items-center justify-center gap-2 rounded-lg border text-center leading-[1.4] transition-colors duration-150 disabled:pointer-events-none disabled:border-line disabled:bg-line disabled:text-muted disabled:cursor-not-allowed",
-    variants[variant], sizes[size], fullWidth ? "w-full" : "", className,
+    variants[variant], sizes[size], fullWidth ? "w-full" : "",
+    effect === "sweep" ? `btn-sweep ${darkVariants.includes(variant) ? "sweep-light" : ""}` : effect === "glow" ? "btn-glow" : "",
+    className,
   ].filter(Boolean).join(" ");
 }

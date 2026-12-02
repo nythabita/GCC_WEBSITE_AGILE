@@ -1,8 +1,7 @@
-import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight, Check, Users } from "lucide-react";
 import { aboutHero as aboutHeroPhoto, aboutPeople as aboutPeoplePhoto } from "../assets/about";
 import { winnerKanarazukatsu, winnerValexa } from "../assets/home";
-import { buttonStyles } from "../components/UI/button-styles";
+import CtaLink from "../components/UI/cta-link";
 import { aboutClosing, aboutHero, ourImpact, ourJourney, ourPeople, ourPurpose, ourValues, whoWeAre } from "../data/about-content";
 import CountUp from "../components/motion/CountUp";
 import { revealRef } from "../components/motion/reveal";
@@ -262,13 +261,13 @@ function Closing() {
         <Title id="closing-title" lines={aboutClosing.title} />
         <p className={`mt-6 max-w-[342px] text-base leading-[1.56] md:max-w-2xl md:text-lg ${ink}`}>{aboutClosing.description}</p>
         <div className="mt-8 flex flex-col gap-3 md:flex-row md:gap-4">
-          <Link to={aboutClosing.actions[0].to} className={buttonStyles({ variant: "rose", size: "lg", fullWidth: true, className: "min-h-[52px] !border-crimson !bg-crimson text-[15px] font-bold hover:!border-crimson-hover hover:!bg-crimson-hover md:w-auto" })}>
+          <CtaLink to={aboutClosing.actions[0].to} variant="rose" size="lg" fullWidth className="min-h-[52px] !border-crimson !bg-crimson text-[15px] font-bold hover:!border-crimson-hover hover:!bg-crimson-hover md:w-auto">
             {aboutClosing.actions[0].label}
             <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link to={aboutClosing.actions[1].to} className={buttonStyles({ variant: "white", size: "lg", fullWidth: true, className: `min-h-[52px] !border-brand-green text-[15px] font-bold md:w-auto ${ink}` })}>
+          </CtaLink>
+          <CtaLink to={aboutClosing.actions[1].to} variant="white" size="lg" fullWidth className={`min-h-[52px] !border-brand-green text-[15px] font-bold md:w-auto ${ink}`}>
             {aboutClosing.actions[1].label}
-          </Link>
+          </CtaLink>
         </div>
       </div>
     </section>

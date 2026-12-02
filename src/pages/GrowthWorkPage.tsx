@@ -94,7 +94,7 @@ export default function GrowthWorkPage() {
   return (
     <main className="bg-[linear-gradient(to_bottom,#fff_0%,var(--color-brand-green)_78%,#fff_93%)]">
       <div className="mx-auto w-full max-w-3xl px-6 pb-7 pt-[50px] md:px-8 md:pt-14">
-        <Link to={copy.back.to} className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-teal-deep">
+        <Link to={copy.back.to} className="btn-glow inline-flex min-h-11 items-center gap-1 rounded-md pr-1 text-sm font-bold text-teal-deep">
           <ChevronLeft size={18} aria-hidden="true" />
           {copy.back.label}
         </Link>

@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { ArrowRight, Check, ChevronDown, Menu, X } from "lucide-react";
 import { getSectionLabel, isPathActive, navigation, secondaryNavigation } from "../../data/navigation";
 import { logoGccColor } from "../../assets/brand";
-import { buttonStyles } from "../UI/button-styles";
+import CtaLink from "../UI/cta-link";
 import { useAuth } from "../../auth/AuthContext";
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -27,7 +27,7 @@ export default function Navbar() {
     if(error)setLogoutError("Logout belum berhasil. Coba lagi.");else close();
     setSigningOut(false);
   };
-  const logoutButton = <button type="button" disabled={signingOut} onClick={() => void logout()} className="min-h-11 text-sm font-semibold text-teal-deep">{signingOut ? "Keluar…" : "Logout"}</button>;
+  const logoutButton = <button type="button" disabled={signingOut} onClick={() => void logout()} className="btn-glow min-h-11 rounded-md px-1 text-sm font-semibold text-teal-deep">{signingOut ? "Keluar…" : "Logout"}</button>;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -69,7 +69,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Link to="/programs" className={buttonStyles({ variant: "rose", size: "sm" })}>Pilih Program</Link>
+          <CtaLink to="/programs" variant="rose" size="sm">Pilih Program</CtaLink>
         </div>
 
         {/* Mobile: current section + menu button */}
@@ -140,14 +140,14 @@ export default function Navbar() {
             </ul>
 
             <div className="mt-6 flex flex-col gap-3">
-              <Link to="/programs" onClick={close} className={buttonStyles({ variant: "rose", size: "md", fullWidth: true, className: "text-sm" })}>
+              <CtaLink to="/programs" onClick={close} variant="rose" size="md" fullWidth className="text-sm">
                 <span className="flex-1 text-center">Pilih Program</span>
                 <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <Link to="/assessment" onClick={close} className={buttonStyles({ variant: "outline", size: "md", fullWidth: true, className: "border-teal-deep text-sm" })}>
+              </CtaLink>
+              <CtaLink to="/assessment" onClick={close} variant="outline" size="md" fullWidth className="border-teal-deep text-sm">
                 <span className="flex-1 text-center">Temukan Jalurmu</span>
                 <ArrowRight size={18} aria-hidden="true" />
-              </Link>
+              </CtaLink>
             </div>
 
             <p className="mt-4 text-xs leading-snug text-nav-ink/70">Pilih halaman atau tutup menu untuk melanjutkan.</p>

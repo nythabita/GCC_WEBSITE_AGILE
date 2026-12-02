@@ -1,6 +1,7 @@
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { BackLink, JobNotFound } from "../components/growthwork/parts";
 import { findJob, growthWorkCopy as copy } from "../data/growthwork-jobs";
+import CtaLink from "../components/UI/cta-link";
 
 // GrowthWork listing detail (/apply/growthwork/:jobId), from the first "GrowthX — Form" frame in Figma.
 
@@ -46,9 +47,9 @@ export default function GrowthWorkJobPage() {
       </div>
       <div className="bg-white">
         <div className="mx-auto w-full max-w-3xl px-4 py-4 md:px-8">
-          <Link to={`/apply/growthwork/${job.id}/lamar`} className="flex min-h-[46px] w-full items-center justify-center rounded-[10px] bg-brand-green text-[15px] font-bold text-nav-ink transition-colors duration-150 hover:bg-teal-active">
+          <CtaLink plain to={`/apply/growthwork/${job.id}/lamar`} className="flex min-h-[46px] w-full items-center justify-center rounded-[10px] bg-brand-green text-[15px] font-bold text-nav-ink hover:bg-teal-active">
             {copy.applyCta}
-          </Link>
+          </CtaLink>
         </div>
       </div>
     </main>

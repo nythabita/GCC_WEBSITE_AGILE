@@ -1,9 +1,8 @@
 import { ArrowRight, BookOpen, Goal, MessageSquareText } from "lucide-react";
-import { Link } from "react-router";
 import { applyCampPhoto } from "../assets/discover";
 import { logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { FaqList, StepBadge } from "../components/content/blocks";
-import { buttonStyles } from "../components/UI/button-styles";
+import CtaLink from "../components/UI/cta-link";
 import { applyClosing, applyFaq, applyHero, choosePath, collaborate, contribute, expectations, pathCards } from "../data/apply-content";
 import { revealRef } from "../components/motion/reveal";
 
@@ -38,10 +37,10 @@ export default function ApplyPage() {
                 {applyHero.title.map((line) => <span key={line} className="block">{line}</span>)}
               </h1>
               <p className="mt-5 text-base font-bold leading-snug text-forest md:text-lg">{applyHero.description}</p>
-              <Link to={applyHero.cta.to} className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "mt-7 text-[15px] md:w-auto" })}>
+              <CtaLink to={applyHero.cta.to} variant="berry" size="lg" fullWidth className="mt-7 text-[15px] md:w-auto">
                 {applyHero.cta.label}
                 <ArrowRight size={18} aria-hidden="true" />
-              </Link>
+              </CtaLink>
             </div>
             <div className="mt-12 md:mt-0">
               <Polaroid src={applyCampPhoto} alt="Peserta GrowthCamp 2025 berfoto bersama" caption={applyHero.photoCaption} tilt={-2} />
@@ -77,10 +76,10 @@ export default function ApplyPage() {
                         </div>
                       ))}
                     </dl>
-                    <Link to={card.cta.to} className={buttonStyles({ variant: dark ? "white" : "berry", size: "lg", fullWidth: true, className: "mt-3 text-[15px]" })}>
+                    <CtaLink to={card.cta.to} variant={dark ? "white" : "berry"} size="lg" fullWidth className="mt-3 text-[15px]">
                       {card.cta.label}
                       <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
+                    </CtaLink>
                   </article>
                 );
               })}
@@ -124,10 +123,10 @@ export default function ApplyPage() {
             ))}
           </ul>
           <p className="mt-6 text-sm leading-snug text-white">{contribute.note}</p>
-          <Link to={contribute.cta.to} className={buttonStyles({ variant: "white", size: "lg", fullWidth: true, className: "mt-4 border-teal-deep text-[15px] md:w-auto" })}>
+          <CtaLink to={contribute.cta.to} variant="white" size="lg" fullWidth className="mt-4 border-teal-deep text-[15px] md:w-auto">
             {contribute.cta.label}
             <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          </CtaLink>
         </div>
       </section>
 
@@ -157,10 +156,10 @@ export default function ApplyPage() {
                   {applyClosing.title.map((line) => <span key={line} className="block">{line}</span>)}
                 </h2>
                 <p className="mt-4 text-base leading-snug text-white">{applyClosing.description}</p>
-                <Link to={applyClosing.cta.to} className={buttonStyles({ variant: "white", size: "lg", fullWidth: true, className: "mt-6 text-[15px]" })}>
+                <CtaLink to={applyClosing.cta.to} variant="white" size="lg" fullWidth className="mt-6 text-[15px]">
                   {applyClosing.cta.label}
                   <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+                </CtaLink>
               </section>
             </div>
           </div>

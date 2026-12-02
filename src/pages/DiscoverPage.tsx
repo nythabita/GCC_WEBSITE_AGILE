@@ -69,7 +69,7 @@ function Hero() {
                   variant: index === 0 ? "rose" : "white",
                   size: "lg",
                   fullWidth: true,
-                  className: `min-h-[52px] text-[15px] font-bold md:w-auto btn-glow ${index === 0 ? "md:order-2" : "!border-brand-green md:order-1"}`,
+                  className: `min-h-[52px] text-[15px] font-bold md:w-auto ${index === 0 ? "md:order-2" : "!border-brand-green md:order-1"}`,
                 })}
               >
                 {action.label}
@@ -245,7 +245,7 @@ function Impact() {
         <div className="mx-auto md:mt-8 md:max-w-2xl">
           <h3 className="mt-[50px] font-display text-[22px] font-bold italic leading-[1.3] text-[#24272b] md:text-3xl">{discoverImpact.practiceTitle}</h3>
           <p className="mt-3 text-[15px] leading-[1.53] text-[#24272b] md:text-lg">{discoverImpact.practiceDescription}</p>
-          <Link to={discoverImpact.storyLink.to} className="mt-5 inline-flex min-h-11 items-center border-b-2 border-brand-green text-sm font-bold text-[#24272b]">
+          <Link to={discoverImpact.storyLink.to} className="btn-glow mt-5 inline-flex min-h-11 items-center rounded-t-md border-b-2 border-brand-green px-1 text-sm font-bold text-[#24272b]">
             {discoverImpact.storyLink.label}
           </Link>
         </div>

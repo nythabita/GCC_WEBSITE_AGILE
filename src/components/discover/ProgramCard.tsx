@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
-import { Link } from "react-router";
 import { iconCheck, programCardBackground } from "../../assets/home";
 import type { Program } from "../../data/site-content";
-import { buttonStyles } from "../UI/button-styles";
+import CtaLink from "../UI/cta-link";
 import { revealRef } from "../motion/reveal";
 
 // Program card from the latest Figma card design: green for the student programs,
@@ -33,9 +32,9 @@ export default function ProgramCard({ program }: { program: Program }) {
           </ul>
         </div>
       </div>
-      <Link to={program.href} className={buttonStyles({ variant: "rose", size: "xl", fullWidth: true, className: "mt-3" })}>
+      <CtaLink to={program.href} variant="rose" size="xl" fullWidth className="mt-3">
         {program.cta}
-      </Link>
+      </CtaLink>
     </article>
   );
 }
