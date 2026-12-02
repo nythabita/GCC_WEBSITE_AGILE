@@ -1,10 +1,10 @@
 import { ArrowRight, BookOpen, Goal, MessageSquareText } from "lucide-react";
 import { Link } from "react-router";
-import { applyCampPhoto, iconStore } from "../assets/discover";
+import { applyCampPhoto } from "../assets/discover";
 import { logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { FaqList, StepBadge } from "../components/content/blocks";
 import { buttonStyles } from "../components/UI/button-styles";
-import { applyClosing, applyFaq, applyHero, businessCase, choosePath, collaborate, contribute, expectations, pathCards } from "../data/apply-content";
+import { applyClosing, applyFaq, applyHero, choosePath, collaborate, contribute, expectations, pathCards } from "../data/apply-content";
 import { revealRef } from "../components/motion/reveal";
 
 const contributeIcons = {
@@ -107,35 +107,6 @@ export default function ApplyPage() {
           </ol>
         </div>
       </section>
-
-      <div className="bg-[linear-gradient(to_bottom,#62d8ba,#40d0ac)] py-12 md:py-20">
-        <section aria-labelledby="case-title" className={container}>
-          <h2 id="case-title" className="font-display text-[38px] font-bold italic leading-tight text-white md:text-5xl">{businessCase.title}</h2>
-          <p className="mt-4 text-base font-bold leading-snug text-white md:text-lg">{businessCase.description}</p>
-          <div ref={revealRef} className="mt-8 rounded-3xl bg-white p-5 md:max-w-2xl">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <span className="inline-block rounded-md bg-sun px-2.5 py-1 text-[11px] font-bold uppercase text-black">{businessCase.badge}</span>
-                <h3 className="mt-4 font-display text-[26px] font-bold italic text-forest">{businessCase.name}</h3>
-              </div>
-              <img src={iconStore} alt="" aria-hidden="true" className="w-[69px] shrink-0" />
-            </div>
-            <p className="mt-4 text-[15px] leading-snug text-black">{businessCase.intro}</p>
-            <dl className="mt-6 flex flex-col gap-5">
-              {businessCase.details.map((detail) => (
-                <div key={detail.title}>
-                  <dt className="font-display text-[22px] font-bold text-black">{detail.title}</dt>
-                  <dd className="mt-1 text-[15px] leading-snug text-black">{detail.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link to={businessCase.cta.to} className={buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "mt-7 text-[15px]" })}>
-              {businessCase.cta.label}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
-      </div>
 
       <section aria-labelledby="contribute-title" className="bg-berry py-12 md:py-20">
         <div className={container}>
