@@ -219,7 +219,7 @@ function Impact() {
       <ul className="mt-6 flex flex-col gap-10 md:grid md:grid-cols-2 md:gap-8">
         {ourImpact.achievements.map((item) => (
           <li ref={revealRef} key={item.title}>
-            <Photo {...achievementPhotos[item.photo]} aspect="aspect-[10/7]" fit="object-contain" />
+            <Photo {...achievementPhotos[item.photo]} aspect="aspect-[4/3] md:aspect-[16/9]" fit="object-contain" />
             <h4 className={`mt-6 font-sub text-[22px] font-bold ${ink}`}>{item.title}</h4>
             <p className={`mt-3 text-base leading-[1.56] ${ink}`}>{item.description}</p>
           </li>
