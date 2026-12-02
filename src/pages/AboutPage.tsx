@@ -106,8 +106,8 @@ function Journey() {
       <p className={`mt-6 max-w-[342px] text-base leading-[1.56] md:max-w-2xl md:text-lg ${ink}`}>{ourJourney.description}</p>
       <ol className="relative mt-8 flex flex-col gap-6 md:grid md:max-w-5xl md:grid-cols-3 md:gap-8">
         {ourJourney.milestones.map((item) => (
-          <li key={item.year} className="relative pl-[54px] before:absolute before:left-[15px] before:top-0 before:h-1/2 before:w-px before:bg-[#ded8cc] after:absolute after:-bottom-6 after:left-[15px] after:top-1/2 after:w-px after:bg-[#ded8cc] first-of-type:before:hidden last:after:hidden md:pl-0 md:before:hidden md:after:hidden">
-            <span aria-hidden="true" className="absolute left-[10px] top-1/2 z-10 size-[11px] -translate-y-1/2 rounded-full bg-teal-active md:static md:mb-3 md:block md:translate-y-0" />
+          <li key={item.year} className="relative pl-[54px] before:absolute before:left-[15px] before:top-0 before:h-[15.5px] before:w-px before:bg-[#ded8cc] after:absolute after:-bottom-6 after:left-[15px] after:top-[15.5px] after:w-px after:bg-[#ded8cc] first-of-type:before:hidden last:after:hidden md:pl-0 md:before:hidden md:after:hidden">
+            <span aria-hidden="true" className="absolute left-[10px] top-[10px] z-10 size-[11px] rounded-full bg-teal-active md:static md:mb-3 md:block" />
             <p className="font-sub text-[25px] font-bold leading-tight text-crimson">{item.year}</p>
             <h3 className={`mt-3 font-sub text-[19px] font-bold leading-[1.35] ${ink}`}>{item.title}</h3>
             <p className={`mt-3 text-[15px] leading-[1.6] ${ink}`}>{item.description}</p>
