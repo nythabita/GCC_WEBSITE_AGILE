@@ -97,7 +97,7 @@ export default function LearnPage() {
       <section aria-labelledby="learn-practice" className="bg-[linear-gradient(to_bottom,#b9eddf,#e7f8f2_30%,#ffffff_60%)] pb-8 pt-10 md:py-24">
         <PageContainer>
           <SectionHead id="learn-practice" title={practice.title} description={practice.description} />
-          <div className="mt-8"><Timeline bright steps={practice.steps} /></div>
+          <div className="mt-8"><Timeline bright horizontalOnDesktop steps={practice.steps} /></div>
           <ArrowLink to={practice.cta.to} variant="outline" className="mt-8 md:w-auto">{practice.cta.label}</ArrowLink>
         </PageContainer>
       </section>

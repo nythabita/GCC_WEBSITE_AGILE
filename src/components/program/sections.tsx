@@ -153,16 +153,17 @@ export function CheckList({ items, className = "", tone = "dark" }: { items: (st
   );
 }
 
-export function Timeline({ steps, bright = false }: { steps: Step[]; bright?: boolean }) {
+export function Timeline({ steps, bright = false, horizontalOnDesktop = false }: { steps: Step[]; bright?: boolean; horizontalOnDesktop?: boolean }) {
+  const h = horizontalOnDesktop;
   return (
-    <ol className="relative flex max-w-xl flex-col gap-7">
-      <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-px bg-sage" />
+    <ol className={`relative flex max-w-xl flex-col gap-7 ${h ? "md:grid md:max-w-none md:gap-8" : ""}`} style={h ? { gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` } : undefined}>
+      <span aria-hidden="true" className={`absolute bottom-6 left-5 top-6 w-px bg-sage ${h ? "md:bottom-auto md:right-[calc((100%-(var(--n)-1)*2rem)/var(--n)-1.25rem)] md:top-5 md:h-px md:w-auto" : ""}`} style={h ? ({ "--n": steps.length } as React.CSSProperties) : undefined} />
       {steps.map((step) => (
-        <li key={step.title} className="relative flex min-h-[85px] items-start gap-4">
+        <li key={step.title} className={`relative flex min-h-[85px] items-start gap-4 ${h ? "md:min-h-0 md:flex-col md:gap-0" : ""}`}>
           <StepBadge number={step.number} tone={step.tone === "rose" ? "rose" : "teal"} className={step.tone === "rose" ? "" : bright ? "" : "!bg-teal-deep"} />
-          <div className="pt-0.5">
+          <div className={`pt-0.5 ${h ? "md:pt-5" : ""}`}>
             <h3 className="font-ui text-[17px] font-bold leading-tight text-forest">{step.title}</h3>
-            <p className="mt-2 text-[15px] font-semibold leading-6 text-forest/80">{step.description}</p>
+            <p className={`mt-2 text-[15px] font-semibold leading-6 text-forest/80 ${h ? "md:max-w-[280px]" : ""}`}>{step.description}</p>
           </div>
         </li>
       ))}
