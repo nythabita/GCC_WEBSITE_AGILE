@@ -37,7 +37,7 @@ export default function LearnPage() {
                   </Link>
                 </div>
               </div>
-              <Polaroid wide src={hero.photo.src} alt={hero.photo.alt} caption={hero.photo.caption} />
+              <Polaroid wide size="md:max-w-[380px]" src={hero.photo.src} alt={hero.photo.alt} caption={hero.photo.caption} />
             </div>
           </PageContainer>
         </section>
