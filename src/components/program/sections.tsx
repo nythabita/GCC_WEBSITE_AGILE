@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Check } from "lucide-react";
 import { ArrowLink, BackLink, Eyebrow, FaqList, PageContainer, StepBadge, type FaqItem, type Step } from "../content/blocks";
 import { revealRef } from "../motion/reveal";
@@ -57,9 +57,9 @@ export function ProgramHero({ eyebrow, name, logo, logoAlt, logoWidth = 91, titl
         <div className={`${eyebrow ? "mt-6" : "mt-10"} md:grid md:grid-cols-2 md:items-center md:gap-12 lg:gap-20`}>
           <div>
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <div className={`${eyebrow ? "mt-4" : ""} flex flex-wrap items-start justify-between gap-x-3 gap-y-2`}>
+            <div className={`${eyebrow ? "mt-4" : ""} flex flex-wrap items-center justify-between gap-x-3 gap-y-2`}>
               <p className="tracking-normal font-brand text-[30px] leading-none text-forest">{name}</p>
-              {logo && <span className="block h-9 shrink-0"><img src={logo} alt={logoAlt ?? ""} style={{ width: logoWidth }} className="block max-w-none" /></span>}
+              {logo && <img src={logo} alt={logoAlt ?? ""} style={{ "--logo-w": `${logoWidth}px`, "--logo-w-sm": `${Math.round(logoWidth * 0.75)}px` } as CSSProperties} className="block h-auto w-[var(--logo-w-sm)] max-w-none shrink-0 md:w-[var(--logo-w)]" />}
             </div>
             <h1 id="program-title" className="mt-4 tracking-normal font-display font-bold italic text-forest">
               <span className="block text-[31px] leading-[1.25] md:text-4xl lg:text-5xl">{title[0]}</span>

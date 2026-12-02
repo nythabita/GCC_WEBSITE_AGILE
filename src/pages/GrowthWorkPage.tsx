@@ -101,7 +101,7 @@ export default function GrowthWorkPage() {
         <p className="mt-1 text-base font-bold text-[#35574e]">{copy.lead}</p>
         <div className="mt-2 flex items-center justify-between gap-4">
           <h1 className="font-brand text-[29px] leading-none text-forest md:text-4xl">{copy.name}</h1>
-          <img src={logoGrowthWork} alt="Logo GrowthWork" className="w-[130px] min-w-0 max-w-[40%] md:w-[150px]" />
+          <img src={logoGrowthWork} alt="Logo GrowthWork" className="w-[96px] min-w-0 max-w-[40%] md:w-[150px]" />
         </div>
 
         <form role="search" onSubmit={onSearch} className="mt-5 flex gap-2.5">

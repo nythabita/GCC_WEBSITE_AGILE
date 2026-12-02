@@ -62,7 +62,9 @@ export default function LearnPage() {
                   {camp.tagline.map((line) => <span key={line} className="block">{line}</span>)}
                 </p>
               </div>
-              <img src={logoGrowthCamp} alt="" aria-hidden="true" className="h-auto w-[112px] shrink-0 md:col-start-2 md:row-start-1 md:w-[150px] md:justify-self-end" />
+              <span className="flex h-[30px] shrink-0 items-center md:contents">
+                <img src={logoGrowthCamp} alt="" aria-hidden="true" className="h-auto w-[84px] shrink-0 md:col-start-2 md:row-start-1 md:w-[150px] md:justify-self-end" />
+              </span>
             </div>
             <p className="-mr-2.5 mt-6 text-base font-bold leading-6 text-forest md:col-start-1 md:row-start-2 md:mr-0 md:max-w-xl md:text-lg md:leading-7">{camp.description}</p>
             <div className="md:col-start-2 md:row-span-4 md:row-start-2 md:self-center">
