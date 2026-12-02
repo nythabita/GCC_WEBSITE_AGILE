@@ -1,7 +1,7 @@
 import { logoGrowthClient } from "../assets/brand";
 import { PageContainer } from "../components/content/blocks";
-import { BerryClosing, CardStack, CaseCard, FaqSection, LabeledList, Note, ProgramHero, SectionHead, Timeline } from "../components/program/sections";
-import { connectAbout, connectAreas, connectCase, connectClosing, connectExpect, connectFaq, connectFlow, connectHero, connectPlan, connectPrepare, connectProblem } from "../data/growthclient-content";
+import { BerryClosing, CardStack, FaqSection, LabeledList, Note, ProgramHero, SectionHead, Timeline } from "../components/program/sections";
+import { connectAbout, connectAreas, connectClosing, connectExpect, connectFaq, connectFlow, connectHero, connectPlan, connectPrepare, connectProblem } from "../data/growthclient-content";
 
 // "4. PAGE APPLY - GROWTHCLIENT" — program landing at /apply/growthclient.
 export default function GrowthClientPage() {
@@ -60,14 +60,7 @@ export default function GrowthClientPage() {
         </section>
       </div>
 
-      <section aria-labelledby="gc-case" className="bg-brand-green pb-6 pt-8 md:py-20">
-        <PageContainer>
-          <SectionHead id="gc-case" tone="light" eyebrow={connectCase.eyebrow} title={connectCase.title} description={connectCase.description} />
-          <CaseCard data={connectCase.data} soft />
-        </PageContainer>
-      </section>
-
-      <section aria-labelledby="gc-plan" className="bg-brand-green pb-8 md:py-20">
+      <section aria-labelledby="gc-plan" className="bg-brand-green pb-8 pt-8 md:py-20">
         <PageContainer>
           <SectionHead id="gc-plan" tone="light" eyebrow={connectPlan.eyebrow} title={connectPlan.title} description={connectPlan.description} />
           <CardStack compact items={connectPlan.items} className="mt-8 md:!grid-cols-2" />

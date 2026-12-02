@@ -1,5 +1,5 @@
 import type { Step } from "../components/content/blocks";
-import type { CardItem, CaseData, TitleLines } from "../components/program/sections";
+import type { CardItem, TitleLines } from "../components/program/sections";
 
 // GrowthClient program page, from the "4. PAGE APPLY - GROWTHCLIENT" Figma export. Static until the backend is connected.
 const formTo = "/apply/growthclient/form";
@@ -83,20 +83,6 @@ export const connectPrepare = {
     { title: "Ketersediaan informasi", text: "Gambaran data yang tersedia untuk mendukung analisis. Penggunaan data dibahas sesuai kebutuhan dan persetujuan." },
   ] as CardItem[],
   note: "Mulai dengan ringkasan usaha. Detail kebutuhan data dan kerahasiaan dibahas sebelum pelaksanaan proyek.",
-};
-
-export const connectCase = {
-  eyebrow: "Contoh perumusan kasus",
-  title: "See a Business Case",
-  description: "Contoh berikut membantu menggambarkan bentuk pertanyaan bisnis yang dapat diajukan.",
-  data: {
-    badge: "Kasus simulasi",
-    name: "Kedai Jatinangor",
-    question: "Bagaimana menyusun pendekatan pemasaran yang sesuai dengan pelanggan dan kapasitas sebuah kedai lokal?",
-    focus: "Contoh fokus: memahami pelanggan, mengevaluasi saluran promosi, dan menentukan prioritas langkah awal.",
-    disclaimer: "Ilustrasi pembelajaran, bukan profil mitra atau bukti hasil proyek GCC.",
-    cta: { label: "Lihat contoh kasus", to: "/apply" },
-  } as CaseData,
 };
 
 export const connectPlan = {

@@ -182,26 +182,6 @@ export function Polaroid({ src, alt, caption, wide = false, frame = "bg-white", 
   );
 }
 
-export type CaseData = { badge: string; name: string; question: string; focus: string; disclaimer: string; cta: Cta };
-
-export function CaseCard({ data, icon, soft = false }: { data: CaseData; icon?: string; soft?: boolean }) {
-  return (
-    <div ref={revealRef} className="mt-6 rounded-3xl bg-white p-5 md:max-w-2xl">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <span className={`inline-block rounded-md px-2.5 py-1 text-[11px] font-bold uppercase ${soft ? "bg-[#fdebd0] text-berry" : "bg-sun text-black"}`}>{data.badge}</span>
-          <h3 className="mt-4 tracking-normal font-display text-[22px] font-bold text-forest">{data.name}</h3>
-        </div>
-        {icon && <img src={icon} alt="" aria-hidden="true" className="w-[69px] shrink-0" />}
-      </div>
-      <p className="mt-4 text-base font-bold leading-6 text-forest">{data.question}</p>
-      <p className="mt-4 text-[15px] font-bold leading-6 text-forest">{data.focus}</p>
-      <p className="mt-4 text-[13px] font-semibold leading-5 text-forest">{data.disclaimer}</p>
-      <ArrowLink to={data.cta.to} variant="outline" className="mt-6">{data.cta.label}</ArrowLink>
-    </div>
-  );
-}
-
 // FAQ on the mint gradient; the closing card (children) sits on the lighter end of the same gradient.
 export function FaqSection({ id, title, items, label, children, eyebrow = "Pertanyaan umum", centered = false, aside }: { id: string; title: string; items: FaqItem[]; label: string; children?: ReactNode; eyebrow?: string; centered?: boolean; aside?: ReactNode }) {
   // With `aside`, the FAQ and the aside card sit side by side from md up (stacked on mobile); the title is then left-aligned.
