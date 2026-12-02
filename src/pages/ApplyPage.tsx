@@ -93,14 +93,14 @@ export default function ApplyPage() {
         <div className={container}>
           <h2 id="collab-title" className="font-display text-[38px] font-bold italic leading-tight text-black md:text-5xl">{collaborate.title}</h2>
           <p className="mt-4 text-base leading-snug text-black md:text-lg">{collaborate.description}</p>
-          <ol className="relative mt-8 flex max-w-xl flex-col gap-8">
-            <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-0.5 bg-sage" />
+          <ol className="relative mt-8 flex max-w-xl flex-col gap-8 md:mt-12 md:grid md:max-w-none md:grid-cols-4 md:gap-8">
+            <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-0.5 bg-sage md:bottom-auto md:left-5 md:right-[calc(25%-1.25rem+0.5rem)] md:top-5 md:h-0.5 md:w-auto" />
             {collaborate.steps.map((step) => (
-              <li key={step.title} className="relative flex items-start gap-4">
-                <StepBadge number={step.number} tone={step.tone} />
-                <div className="pt-0.5">
+              <li key={step.title} className="relative flex items-start gap-4 md:flex-col md:gap-0">
+                <StepBadge number={step.number} tone={step.tone} className="md:shadow-[0_0_0_8px_white]" />
+                <div className="pt-0.5 md:pt-5">
                   <h3 className="font-brand text-base leading-tight text-black">{step.title}</h3>
-                  <p className="mt-3 text-[15px] leading-snug text-black">{step.description}</p>
+                  <p className="mt-3 text-[15px] leading-snug text-black md:max-w-[260px]">{step.description}</p>
                 </div>
               </li>
             ))}
