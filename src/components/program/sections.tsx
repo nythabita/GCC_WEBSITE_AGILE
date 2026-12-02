@@ -203,14 +203,23 @@ export function CaseCard({ data, icon, soft = false }: { data: CaseData; icon?: 
 }
 
 // FAQ on the mint gradient; the closing card (children) sits on the lighter end of the same gradient.
-export function FaqSection({ id, title, items, label, children, eyebrow = "Pertanyaan umum", centered = false }: { id: string; title: string; items: FaqItem[]; label: string; children?: ReactNode; eyebrow?: string; centered?: boolean }) {
+export function FaqSection({ id, title, items, label, children, eyebrow = "Pertanyaan umum", centered = false, aside }: { id: string; title: string; items: FaqItem[]; label: string; children?: ReactNode; eyebrow?: string; centered?: boolean; aside?: ReactNode }) {
+  // With `aside`, the FAQ and the aside card sit side by side from md up (stacked on mobile); the title is then left-aligned.
+  const center = centered && !aside;
   return (
     <div className="bg-[linear-gradient(to_bottom,#62d8ba,#a7e9d8_55%,#f3fcfa_80%)]">
       <section aria-labelledby={id} className="pb-14 pt-10 md:pb-20">
         <PageContainer>
-          {eyebrow && <Eyebrow className={`!text-white ${centered ? "md:text-center" : ""}`}>{eyebrow}</Eyebrow>}
-          <h2 id={id} className={`${eyebrow ? "mt-5" : ""} tracking-normal font-display text-[37px] font-bold italic leading-[1.15] text-white md:text-[42px] lg:text-[54px] ${centered ? "md:text-center" : ""}`}>{title}</h2>
-          <div className={`mt-6 md:max-w-2xl lg:max-w-3xl ${centered ? "md:mx-auto" : ""}`}><FaqList label={label} items={items} tone="glass" /></div>
+          {eyebrow && <Eyebrow className={`!text-white ${center ? "md:text-center" : ""}`}>{eyebrow}</Eyebrow>}
+          <h2 id={id} className={`${eyebrow ? "mt-5" : ""} tracking-normal font-display text-[37px] font-bold italic leading-[1.15] text-white md:text-[42px] lg:text-[54px] ${center ? "md:text-center" : ""}`}>{title}</h2>
+          {aside ? (
+            <div className="mt-6 flex flex-col gap-12 md:grid md:grid-cols-[7fr_5fr] md:items-start md:gap-12">
+              <FaqList label={label} items={items} tone="glass" />
+              {aside}
+            </div>
+          ) : (
+            <div className={`mt-6 md:max-w-2xl lg:max-w-3xl ${centered ? "md:mx-auto" : ""}`}><FaqList label={label} items={items} tone="glass" /></div>
+          )}
         </PageContainer>
       </section>
       {children}
@@ -218,17 +227,17 @@ export function FaqSection({ id, title, items, label, children, eyebrow = "Perta
   );
 }
 
-export function BerryClosing({ id, title, description, cta }: { id: string; title: TitleLines; description: string; cta: Cta }) {
-  return (
-    <section aria-labelledby={id} className="px-6 pb-14 md:px-8 md:pb-24">
-      <div ref={revealRef} className="mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10 lg:max-w-4xl lg:p-14">
-        <h2 id={id} className="tracking-normal font-display font-bold italic text-white">
-          <span className="block text-[27px] leading-[1.3] lg:text-4xl">{title[0]}</span>
-          <span className="block text-[34px] leading-[1.15] lg:text-5xl">{title[1]}</span>
-        </h2>
-        <p className="mt-4 text-base font-semibold leading-6 text-white lg:text-lg lg:leading-8">{description}</p>
-        <ArrowLink to={cta.to} variant="white" className="mt-6">{cta.label}</ArrowLink>
-      </div>
-    </section>
+export function BerryClosing({ id, title, description, cta, inline = false }: { id: string; title: TitleLines; description: string; cta: Cta; inline?: boolean }) {
+  const card = (
+    <div ref={revealRef} className={inline ? "rounded-3xl bg-berry p-5 md:p-10" : "mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10 lg:max-w-4xl lg:p-14"}>
+      <h2 id={id} className="tracking-normal font-display font-bold italic text-white">
+        <span className={`block text-[27px] leading-[1.3] ${inline ? "" : "lg:text-4xl"}`}>{title[0]}</span>
+        <span className={`block text-[34px] leading-[1.15] ${inline ? "" : "lg:text-5xl"}`}>{title[1]}</span>
+      </h2>
+      <p className={`mt-4 text-base font-semibold leading-6 text-white ${inline ? "" : "lg:text-lg lg:leading-8"}`}>{description}</p>
+      <ArrowLink to={cta.to} variant="white" className="mt-6">{cta.label}</ArrowLink>
+    </div>
   );
+  if (inline) return <section aria-labelledby={id}>{card}</section>;
+  return <section aria-labelledby={id} className="px-6 pb-14 md:px-8 md:pb-24">{card}</section>;
 }

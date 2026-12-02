@@ -102,9 +102,15 @@ export default function LearnPage() {
         </PageContainer>
       </section>
 
-      <FaqSection id="learn-faq" eyebrow="" centered title={learnFaq.title} items={learnFaq.items} label="Pertanyaan umum Learn">
-        <BerryClosing id="learn-closing" title={learnClosing.title} description={learnClosing.description} cta={learnClosing.cta} />
-      </FaqSection>
+      <FaqSection
+        id="learn-faq"
+        eyebrow=""
+        centered
+        title={learnFaq.title}
+        items={learnFaq.items}
+        label="Pertanyaan umum Learn"
+        aside={<BerryClosing inline id="learn-closing" title={learnClosing.title} description={learnClosing.description} cta={learnClosing.cta} />}
+      />
     </main>
   );
 }
