@@ -58,14 +58,14 @@ export default function GrowPage() {
         <div className={container}>
           <h2 id="moving-title" className="font-display text-[31px] font-bold italic leading-tight text-black md:text-5xl">{keepMoving.title}</h2>
           <p className="mt-4 text-base leading-snug text-black md:text-lg">{keepMoving.description}</p>
-          <ol className="relative mt-8 flex max-w-xl flex-col gap-8">
-            <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-0.5 bg-black" />
+          <ol className="relative mt-8 flex max-w-xl flex-col gap-8 md:mt-12 md:grid md:max-w-none md:grid-cols-3 md:gap-8">
+            <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-0.5 bg-black md:bottom-auto md:right-[calc((100%-4rem)/3-1.25rem)] md:top-5 md:h-0.5 md:w-auto" />
             {keepMoving.steps.map((step) => (
-              <li key={step.title} className="relative flex items-start gap-4">
-                <StepBadge number={step.number} tone={step.tone === "blue" ? "blue" : step.tone === "teal" ? "teal" : "rose"} />
-                <div className="pt-1">
+              <li key={step.title} className="relative flex items-start gap-4 md:flex-col md:gap-0">
+                <StepBadge number={step.number} tone={step.tone === "blue" ? "blue" : step.tone === "teal" ? "teal" : "rose"} className="md:shadow-[0_0_0_8px_white]" />
+                <div className="pt-1 md:pt-5">
                   <h3 className="font-brand text-[17px] leading-tight text-black">{step.title}</h3>
-                  <p className="mt-2 text-[15px] leading-snug text-black">{step.description}</p>
+                  <p className="mt-2 text-[15px] leading-snug text-black md:max-w-[280px]">{step.description}</p>
                 </div>
               </li>
             ))}
