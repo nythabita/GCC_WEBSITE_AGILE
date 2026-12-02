@@ -10,7 +10,7 @@ import type { ApplicationAutofill, ApplicationReceipt } from "../../lib/gcc-api"
 
 // Config-driven multi-step form (see ./types.ts). Mobile-first, one column; desktop keeps a centred 2xl column.
 
-const inputBase = "block w-full rounded-xl border border-line/70 bg-white px-4 text-sm font-semibold text-forest placeholder:text-forest focus:border-brand-blue disabled:opacity-60";
+const inputBase = "block w-full rounded-xl border border-line/70 bg-white px-4 text-sm font-semibold text-forest placeholder:font-normal placeholder:text-[#767f7b] focus:border-brand-blue disabled:opacity-60";
 const optionClass = "flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border border-line/70 bg-white px-4 py-3 text-[15px] font-semibold leading-[23px] text-forest has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
 const numberWords: Record<number, string> = { 1: "satu", 2: "dua", 3: "tiga", 4: "empat" };
 
