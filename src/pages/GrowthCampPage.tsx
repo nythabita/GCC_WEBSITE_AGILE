@@ -82,7 +82,7 @@ export default function GrowthCampPage() {
       <section aria-labelledby="gcamp-journey" className="bg-white pb-2 pt-8 md:py-20">
         <PageContainer>
           <SectionHead id="gcamp-journey" eyebrow={campJourney.eyebrow} title={campJourney.title} description={campJourney.description} />
-          <div className="mt-8"><Timeline steps={campJourney.steps} /></div>
+          <div className="mt-8"><Timeline horizontalOnDesktop steps={campJourney.steps} /></div>
           <Note className="mt-8">{campJourney.note}</Note>
         </PageContainer>
       </section>

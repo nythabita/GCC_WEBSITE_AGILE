@@ -38,7 +38,7 @@ export default function GrowthClientPage() {
       <section aria-labelledby="gc-flow" className="bg-white pb-2 pt-6 md:py-20">
         <PageContainer>
           <SectionHead id="gc-flow" eyebrow={connectFlow.eyebrow} title={connectFlow.title} description={connectFlow.description} />
-          <div className="mt-8"><Timeline steps={connectFlow.steps} /></div>
+          <div className="mt-8"><Timeline horizontalOnDesktop steps={connectFlow.steps} /></div>
           <Note className="mt-10">{connectFlow.note}</Note>
         </PageContainer>
       </section>
