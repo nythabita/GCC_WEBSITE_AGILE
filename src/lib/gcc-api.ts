@@ -3,6 +3,8 @@ import type { AccessSession } from '../../shared/auth.ts';
 
 export type PublicConfig = { url: string; key: string };
 export type ApplicationReceipt = { id: string; user_id: string; program_slug: ProgramSlug; form_version: 1; submitted_at: string };
+export type ApplicationAutofill = { sourceProgram: ProgramSlug; answers: Record<string, string> };
+const autofillKeys = new Set(['name', 'contactType', 'contact', 'university', 'program', 'semester', 'city']);
 export class ApiError extends Error {
   code: string;
   constructor(message: string, code = 'request_failed') { super(message); this.name = 'ApiError'; this.code = code; }
@@ -46,9 +48,22 @@ export function createGccApi(config: PublicConfig, transport: typeof fetch = fet
     if (!Array.isArray(rows) || rows.length > 1) throw new ApiError('Konfirmasi pengajuan tidak valid.');
     return rows.length ? receipt(rows[0], slug, session) : null;
   }
+  // Read-only suggestion from the user's latest submission to another program. Anything unexpected becomes null.
+  async function getAutofill(target: ProgramSlug, session: AccessSession): Promise<ApplicationAutofill | null> {
+    if (!isProgramSlug(target)) throw new ApiError('Program tidak dikenal.');
+    const rows = await request('rpc/get_application_autofill', session, 'POST', { target_program: target });
+    if (!Array.isArray(rows) || rows.length !== 1) return null;
+    const row = rows[0] as { source_program?: unknown; answers?: unknown };
+    if (typeof row?.source_program !== 'string' || !isProgramSlug(row.source_program) || row.source_program === target) return null;
+    if (!row.answers || typeof row.answers !== 'object' || Array.isArray(row.answers)) return null;
+    const answers: Record<string, string> = {};
+    for (const [key, value] of Object.entries(row.answers)) if (autofillKeys.has(key) && typeof value === 'string' && value.trim()) answers[key] = value;
+    return Object.keys(answers).length ? { sourceProgram: row.source_program, answers } : null;
+  }
   return {
     request,
     getApplication,
+    getAutofill,
     async submitApplication(slug: ProgramSlug, input: Answers, session: AccessSession): Promise<ApplicationReceipt> {
       if (Object.keys(validateAnswers(slug, input)).length) throw new ApiError('Periksa kelengkapan dan format jawaban.', 'validation');
       const answers = normalizeAnswers(slug, input);

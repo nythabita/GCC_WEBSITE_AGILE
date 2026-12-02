@@ -167,6 +167,35 @@ for(const [slug,path] of [['growthcamp','/learn/growthcamp/form'],['growthconnec
     await expect(page.getByRole('button',{name:'Kirim Pengajuan',exact:true})).toHaveCount(0);
   });
 }
+test('autofill offers earlier GrowthCamp contact data and never overwrites touched fields', async ({ page }) => {
+  await signInFixture(page);
+  await page.route('**/rest/v1/program_applications*', (route) => route.fulfill({ json: [] }));
+  await page.route('**/rest/v1/rpc/get_application_autofill', async (route) => {
+    expect(route.request().postDataJSON()).toEqual({ target_program: 'growthconnect' });
+    await route.fulfill({ json: [{ source_program: 'growthcamp', answers: { name: 'Nama Lama', contactType: 'whatsapp', contact: '081234567890' } }] });
+  });
+  await page.goto('/apply/growthclient/form');
+  await expect(page.getByText('Pakai data dari pengajuan GrowthCamp?')).toBeVisible();
+  await page.locator('input[name=name]').fill('Nama Baru');
+  await page.getByRole('button', { name: 'Pakai data ini' }).click();
+  await expect(page.locator('input[name=name]')).toHaveValue('Nama Baru');
+  await expect(page.locator('input[name=contact]')).toHaveValue('081234567890');
+  await expect(page.locator('input[name=contactType][value=whatsapp]')).toBeChecked();
+  await expect(page.getByText('Pakai data dari pengajuan GrowthCamp?')).toHaveCount(0);
+});
+
+test('autofill failure leaves the form usable without an error', async ({ page }) => {
+  await signInFixture(page);
+  await page.route('**/rest/v1/program_applications*', (route) => route.fulfill({ json: [] }));
+  await page.route('**/rest/v1/rpc/get_application_autofill', (route) => route.fulfill({ status: 503, body: 'down' }));
+  await page.goto('/apply/growthclient/form');
+  await expect(page.locator('form')).toBeVisible();
+  await expect(page.getByText('Pakai data dari pengajuan')).toHaveCount(0);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.locator('input[name=name]').fill('Manual');
+  await expect(page.locator('input[name=name]')).toHaveValue('Manual');
+});
+
 test('signed-in user can sign out from navigation', async({page})=> {
   await signInFixture(page);
   await page.route('**/auth/v1/logout*',route=>route.fulfill({status:204}));
