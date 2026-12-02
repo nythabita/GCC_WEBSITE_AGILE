@@ -319,6 +319,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
     if (offered.current === `${owner}:${config.slug}`) return; // token refreshes must not bring back a used or dismissed offer
     const key = `${owner}:${config.slug}`;
     offered.current = key;
+    setSuggestion(null); // never show another account's suggestion while this one loads
     void services.api.getAutofill(config.slug, { userId: owner, accessToken: session.access_token }).then(found => {
       if (offered.current === key && currentOwner.current === owner) setSuggestion(found);
     }).catch(() => undefined);
