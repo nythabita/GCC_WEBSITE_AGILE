@@ -38,7 +38,8 @@ Untuk menyiapkan environment lain, terapkan sebagai pengelola dengan urutan:
 1. `backend/schema.sql`: homepage v1/v2, mempertahankan record lama.
 2. `backend/forms.generated.sql`: metadata validasi tiga form.
 3. `backend/accounts.sql`: profil, pengajuan, trigger dan RLS.
-4. Publikasikan `backend/homepage.v2.json` lewat perintah konten tepercaya atau SQL Editor. Konten ditandai `example`, menunggu persetujuan PO.
+4. `backend/autofill.sql`: RPC baca terbatas untuk autofill antarprogram.
+5. Publikasikan `backend/homepage.v2.json` lewat perintah konten tepercaya atau SQL Editor. Konten ditandai `example`, menunggu persetujuan PO.
 
 Simpan setiap penerapan dalam migration history Supabase. Pada deployment melalui MCP, nama migration dicatat dalam `backend/DEPLOYMENT.md`. File schema dapat dijalankan ulang dan tidak menghapus/mengganti pengajuan.
 
@@ -55,6 +56,7 @@ Semua URL berada di `https://xeuvlchtvbepatktxwet.supabase.co/rest/v1`.
 | Ubah nama sendiri | `PATCH /profiles?id=eq.<own-id>` dengan `{ "full_name": "..." }` | Login, kolom nama saja |
 | Pengajuan sendiri | `GET /program_applications?program_slug=eq.growthcamp&select=id,user_id,program_slug,form_version,submitted_at` | Login, RLS sendiri |
 | Kirim pengajuan | `POST /program_applications` dengan `{ "program_slug": "growthcamp", "answers": { ... } }` | Login, insert kolom tersebut saja |
+| Autofill form | `POST /rpc/get_application_autofill` dengan `{ "target_program": "growthx" }` | Login, field yang diizinkan dari pengajuan sendiri |
 
 Gunakan header `apikey: <publishable-key>`; operasi login juga membutuhkan `Authorization: Bearer <access-token-user>`. Pengiriman memakai `Prefer: return=representation`. Jangan mengirim `user_id`, ID pengajuan, `form_version`, atau timestamp dari browser: database menetapkan semuanya.
 

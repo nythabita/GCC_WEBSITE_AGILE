@@ -46,3 +46,22 @@ test('failed/expired/malformed responses never become successful receipts or exp
     await assert.rejects(api.submitApplication('growthcamp',fixtures.growthcamp,session), error=> error instanceof Error && !/private detail|secret/.test(error.message));
   }
 });
+
+test('autofill suggestion keeps only allowed string fields and ignores malformed responses', async () => {
+  const seen: { url: string; body: unknown }[] = [];
+  const respond = (body: unknown, status = 200): typeof fetch => async (url, options) => {
+    seen.push({ url: String(url), body: JSON.parse(String(options?.body)) });
+    return new Response(JSON.stringify(body), { status });
+  };
+  const config = { url: 'https://project.supabase.co', key: 'sb_publishable_test' };
+  const good = [{ source_program: 'growthcamp', answers: { name: 'Test Student', contactType: 'email', contact: 'a@b.co', city: 'Bandung', role: 'owner', semester: 5, program: '  ' } }];
+  assert.deepEqual(await createGccApi(config, respond(good)).getAutofill('growthx', session), {
+    sourceProgram: 'growthcamp', answers: { name: 'Test Student', contactType: 'email', contact: 'a@b.co', city: 'Bandung' },
+  });
+  assert.equal(seen[0].url, 'https://project.supabase.co/rest/v1/rpc/get_application_autofill');
+  assert.deepEqual(seen[0].body, { target_program: 'growthx' });
+  for (const body of [[], {}, [good[0], good[0]], [{ source_program: 'growthx', answers: { name: 'x' } }], [{ source_program: 'unknown', answers: { name: 'x' } }], [{ source_program: 'growthcamp', answers: ['x'] }], [{ source_program: 'growthcamp', answers: { role: 'x' } }]]) {
+    assert.equal(await createGccApi(config, respond(body)).getAutofill('growthx', session), null);
+  }
+  await assert.rejects(createGccApi(config, respond({ message: 'private' }, 401)).getAutofill('growthx', session), (error: Error & { code?: string }) => error.code === 'auth');
+});

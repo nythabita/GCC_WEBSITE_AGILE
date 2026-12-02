@@ -5,8 +5,8 @@ import { buttonStyles } from "../UI/button-styles";
 import { BackLink, Eyebrow, PageContainer } from "../content/blocks";
 import type { Answers, CheckboxesField, Field, FormConfig, FormStep, MatrixField, TextareaField, TextField } from "./types";
 import { useAuth } from "../../auth/AuthContext";
-import { isProgramSlug, validateAnswers, validateStep, normalizeAnswers } from "../../../shared/forms";
-import type { ApplicationReceipt } from "../../lib/gcc-api";
+import { formConfigs, isProgramSlug, validateAnswers, validateStep, normalizeAnswers } from "../../../shared/forms";
+import type { ApplicationAutofill, ApplicationReceipt } from "../../lib/gcc-api";
 
 // Config-driven multi-step form (see ./types.ts). Mobile-first, one column; desktop keeps a centred 2xl column.
 
@@ -257,6 +257,21 @@ function FieldView({ field, answers, set, errors, sub = false }: { field: Field;
   }
 }
 
+const allFieldsOf = (config: FormConfig) => config.steps.flatMap((step) => flatten(step.fields));
+
+function AutofillOffer({ source, withStudy, onUse, onDismiss }: { source: string; withStudy: boolean; onUse: () => void; onDismiss: () => void }) {
+  return (
+    <div role="region" aria-label="Saran pengisian otomatis" className="mt-8 rounded-2xl bg-white p-5 text-forest">
+      <p className="text-[13px] font-bold">Pakai data dari pengajuan {source}?</p>
+      <p className="mt-2 text-[13px] font-semibold leading-5">Kami dapat mengisi data kontak{withStudy ? " dan data studi" : ""} yang belum kamu isi. Kamu tetap bisa mengubahnya.</p>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <button type="button" onClick={onUse} className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-[15px]" })}>Pakai data ini</button>
+        <button type="button" onClick={onDismiss} className={buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-[15px]" })}>Isi manual</button>
+      </div>
+    </div>
+  );
+}
+
 function Progress({ labels, current }: { labels: string[]; current: number }) {
   return (
     <div className="mt-6">
@@ -294,6 +309,20 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
       .finally(() => { if (alive) setChecking(false); });
     return () => { alive = false; };
   }, [session, services, config.slug, retry]);
+  const [suggestion, setSuggestion] = useState<ApplicationAutofill | null>(null);
+  const touched = useRef(new Set<string>());
+  const offered = useRef("");
+  // Autofill is only a convenience: any failure leaves the manual form untouched and shows no error.
+  useEffect(() => {
+    if (checking || saved || !session || !services || !isProgramSlug(config.slug)) return;
+    const owner = session.user.id;
+    if (offered.current === `${owner}:${config.slug}`) return; // token refreshes must not bring back a used or dismissed offer
+    const key = `${owner}:${config.slug}`;
+    offered.current = key;
+    void services.api.getAutofill(config.slug, { userId: owner, accessToken: session.access_token }).then(found => {
+      if (offered.current === key && currentOwner.current === owner) setSuggestion(found);
+    }).catch(() => undefined);
+  }, [checking, saved, session, services, config.slug]);
   const [stage, setStage] = useState(0); // 0..steps-1 fields, steps = review, steps+1 = done
   const [answers, setAnswers] = useState<Answers>(() => {
     const initial: Answers = {};
@@ -313,6 +342,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
   }, [stage]);
 
   const set: SetValue = (id, value) => {
+    touched.current.add(id);
     setAnswers((prev) => {
       const next = { ...prev, [id]: value };
       // Keep per-selection answers aligned with the chosen options.
@@ -332,6 +362,21 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
       for (const key of keys) delete next[key];
       return next;
     });
+  };
+
+  // Fill only fields the user has not touched. Contact type and contact value always move as one pair.
+  const applySuggestion = () => {
+    if (!suggestion) return;
+    const known = new Set(allFieldsOf(config).map((field) => field.id));
+    const incoming = suggestion.answers;
+    const fill: Answers = {};
+    for (const [key, value] of Object.entries(incoming)) if (key !== "contactType" && key !== "contact" && known.has(key) && !touched.current.has(key)) fill[key] = value;
+    const pairOk = incoming.contactType && incoming.contact && (incoming.contactType === "email" || incoming.contactType === "whatsapp")
+      && known.has("contactType") && known.has("contact") && !touched.current.has("contactType") && !touched.current.has("contact");
+    if (pairOk) { fill.contactType = incoming.contactType; fill.contact = incoming.contact; }
+    setAnswers((prev) => ({ ...prev, ...fill }));
+    setErrors((prev) => Object.fromEntries(Object.entries(prev).filter(([key]) => !(key in fill))));
+    setSuggestion(null);
   };
 
   const stepAt = (index: number): FormStep | undefined => config.steps[index];
@@ -406,6 +451,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
         {stage < reviewIndex && (
           <form noValidate onSubmit={(event) => { event.preventDefault(); goNext(); }}>
             {errors._form && <p role="alert" className="mt-5 text-sm text-berry">{errors._form}</p>}
+            {stage === 0 && suggestion && <AutofillOffer source={formConfigs[suggestion.sourceProgram].programName} withStudy={"university" in suggestion.answers} onUse={applySuggestion} onDismiss={() => setSuggestion(null)} />}
             {stepAt(stage)!.fields.map((field) => <FieldView key={field.id} field={field} answers={answers} set={set} errors={errors} />)}
             <div className="mt-10 flex flex-col gap-3">
               <button type="submit" className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-[15px]" })}>
