@@ -1,7 +1,7 @@
 import {
-  heroFirstMeet,
-  heroInternalTraining,
-  heroPitchingDay,
+  heroFirstMeetSmall,
+  heroInternalTrainingSmall,
+  heroPitchingDaySmall,
 } from "../assets/home";
 import { logoGrowthCamp, logoGrowthClient, logoGrowthWork } from "../assets/brand";
 
@@ -9,12 +9,12 @@ import { logoGrowthCamp, logoGrowthClient, logoGrowthWork } from "../assets/bran
 // (latest card design from the former homepage frame), and the achievement photos used on About.
 
 export const heroPhotos = [
-  { src: heroPitchingDay, alt: "Peserta Growthcamp Pitching Day berfoto bersama" },
-  { src: heroFirstMeet, alt: "Peserta Growthcamp 2025 First Meet di dalam ruangan" },
-  { src: heroInternalTraining, alt: "Tim GrowthWork dalam Internal Training" },
+  { src: heroPitchingDaySmall, alt: "Peserta GrowthCamp Pitching Day berfoto bersama" },
+  { src: heroFirstMeetSmall, alt: "Peserta GrowthCamp 2025 First Meet di dalam ruangan" },
+  { src: heroInternalTrainingSmall, alt: "Tim GrowthWork dalam Internal Training" },
 ];
 
-export const heroCaptions = ["Growthcamp Pitching Day", "Growthcamp 2025 First Meet", "GrowthWork Internal Training"];
+export const heroCaptions = ["GrowthCamp Pitching Day", "GrowthCamp 2025 First Meet", "GrowthWork Internal Training"];
 
 export type Program = {
   slug: string;
@@ -33,7 +33,7 @@ export type Program = {
 export const programs: Program[] = [
   {
     slug: "growthcamp",
-    name: "Growthcamp",
+    name: "GrowthCamp",
     href: "/learn/growthcamp",
     cta: "Explore GrowthCamp",
     badge: "What will you learn?",

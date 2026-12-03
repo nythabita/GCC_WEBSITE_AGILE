@@ -43,12 +43,6 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Masuk — Growth Consulting";
-    return () => { document.title = previous; };
-  }, []);
-
   // Coming back from Google with the Back button can restore this page from the browser cache with the busy state still set.
   useEffect(() => {
     const reset = (event: PageTransitionEvent) => {

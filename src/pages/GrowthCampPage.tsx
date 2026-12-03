@@ -65,7 +65,7 @@ export default function GrowthCampPage() {
             />
           </div>
           <div className="md:hidden">
-            <Polaroid wide src={growthcampSession3} alt="Peserta GrowthCamp sesi ke-3 berfoto bersama di ruang kelas" caption={campProcess.photoCaption} />
+            <Polaroid wide lazy src={growthcampSession3} alt="Peserta GrowthCamp sesi ke-3 berfoto bersama di ruang kelas" caption={campProcess.photoCaption} />
           </div>
         </PageContainer>
       </section>

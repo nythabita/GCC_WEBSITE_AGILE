@@ -47,7 +47,7 @@ function Callout({ children }: { children: string }) {
 function Photo({ src, alt, aspect = "aspect-[332/175]", fit = "object-cover" }: { src: string; alt: string; aspect?: string; fit?: string }) {
   return (
     <div className="rounded-xl border border-[#ded8cc] bg-white p-[5px]">
-      <img src={src} alt={alt} className={`block ${aspect} w-full rounded-lg ${fit}`} />
+      <img src={src} alt={alt} loading="lazy" decoding="async" className={`block ${aspect} w-full rounded-lg ${fit}`} />
     </div>
   );
 }

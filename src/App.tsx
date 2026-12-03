@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router";
 import Navbar from "./components/layout/navbar";
 import Footer from "./components/layout/footer";
+import Seo from "./components/layout/Seo";
+import NotFoundPage from "./pages/NotFoundPage";
 import LearnPage from "./pages/LearnPage";
 import ApplyPage from "./pages/ApplyPage";
 import GrowPage from "./pages/GrowPage";
@@ -35,12 +37,33 @@ function ScrollToHash() {
   return null;
 }
 
+// First stop for keyboard users: jumps past the navbar to the page's <main>.
+function SkipLink() {
+  return (
+    <a
+      href="#main"
+      onClick={(event) => {
+        const main = document.querySelector("main");
+        if (!main) return;
+        event.preventDefault();
+        main.tabIndex = -1;
+        main.focus();
+      }}
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-forest focus:shadow-lg"
+    >
+      Langsung ke konten
+    </a>
+  );
+}
+
 export default function App() {
   // The login flow is a full-screen experience (own back link, no site navbar/footer), as in the Figma export.
   const bare = useLocation().pathname === "/login";
   return (
     <>
       <ScrollToHash />
+      <Seo />
+      {!bare && <SkipLink />}
       {!bare && <Navbar />}
       <Routes>
         {/* Discover is the landing page; there is no separate Home page any more. */}
@@ -68,7 +91,7 @@ export default function App() {
         <Route path="/profil" element={<RequireAuth><ProfilePage /></RequireAuth>} />
         <Route path="/pengajuan" element={<RequireAuth><MyApplicationsPage /></RequireAuth>} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="*" element={<DiscoverPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       {!bare && <Footer />}
     </>

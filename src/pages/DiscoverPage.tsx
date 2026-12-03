@@ -118,10 +118,10 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
   const titleId = `discover-program-${program.slug}`;
   return (
     <article ref={revealRef} aria-labelledby={titleId} className="relative isolate flex flex-col overflow-hidden rounded-[15px] border border-white bg-brand-green px-[17px] pb-7 pt-5 text-white md:mx-auto md:w-full md:max-w-xl md:px-7 md:pt-7 lg:row-span-6 lg:mx-0 lg:grid lg:max-w-none lg:grid-rows-subgrid">
-      <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-10" />
+      <img src={programCardBackground} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-10" />
       <div className="flex items-center justify-between gap-3 lg:row-start-1">
         <h3 id={titleId} className="font-brand text-[26px] leading-none">{program.name}</h3>
-        <img src={logo.src} alt={logo.alt} className={`h-auto min-w-0 shrink object-contain ${logo.className}`} />
+        <img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" className={`h-auto min-w-0 shrink object-contain ${logo.className}`} />
       </div>
       {program.status && (
         <p className="mt-4 w-fit rounded-full border border-[#f0d070] bg-[#f0d070] px-3 py-0.5 text-[13px] font-bold text-[#24272b] lg:row-start-2">{program.status}</p>
@@ -139,7 +139,7 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
           <li key={tag} className="rounded-full bg-sun px-2 py-0.5 text-xs font-semibold leading-[21px] text-[#24272b]">{tag}</li>
         ))}
       </ul>
-      {/* Below lg the button is the berry-to-white sweep pill (same as "Explore Growthcamp"); from lg it is white-to-berry. */}
+      {/* Below lg the button is the berry-to-white sweep pill (same as "Explore GrowthCamp"); from lg it is white-to-berry. */}
       <div className="mt-7 lg:hidden">
         <DetailButton tone="berry" to={program.cta.to} label={program.cta.label} className="w-full" />
       </div>
@@ -177,7 +177,7 @@ function Mentors() {
         {discoverMentors.items.map((mentor) => (
           <li ref={revealRef} key={mentor.name} className="rounded-xl border border-black/50 bg-white px-[21px] pb-6 pt-[21px] md:px-7 md:pt-7">
             <div className="grid grid-cols-[82px_1fr] gap-x-5">
-              <img src={mentorPhotos[mentor.name]} alt={`Foto ${mentor.name}`} width={82} height={96} className="block h-24 w-[82px] bg-black object-cover" />
+              <img src={mentorPhotos[mentor.name]} alt={`Foto ${mentor.name}`} width={82} height={96} loading="lazy" decoding="async" className="block h-24 w-[82px] bg-black object-cover" />
               <div>
                 <h3 className="font-sub text-xl font-bold leading-[1.3] text-[#24272b]">{mentor.name}</h3>
                 <p className="mt-2 text-[13px] font-bold text-[#24272b]">{mentor.role}</p>

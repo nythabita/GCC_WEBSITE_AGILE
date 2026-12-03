@@ -7,11 +7,11 @@ import { learnWorkshopPhoto } from "../assets/learn";
 
 export const learnHero = {
   eyebrow: "Learn with GCC",
-  title: ["Build Your", "Consulting Foundation"] as TitleLines,
+  title: ["Start Your", "Consulting Journey"] as TitleLines,
   description: "Bangun cara berpikir terstruktur, pelajari problem solving, dan latih komunikasi melalui proses belajar bersama GCC.",
   cta: { label: "Lihat GrowthCamp", to: "/learn/growthcamp" },
   secondary: { label: "Belum yakin? Temukan jalurmu", to: "/assessment" },
-  photo: { src: heroPitchingDay, alt: "Peserta Growthcamp Pitching Day berfoto bersama", caption: "Growthcamp Pitching Day" },
+  photo: { src: heroPitchingDay, alt: "Peserta GrowthCamp Pitching Day berfoto bersama", caption: "GrowthCamp Pitching Day" },
 };
 
 export const competencies = {

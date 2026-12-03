@@ -40,7 +40,7 @@ export type DiscoverProgram = {
 export const discoverPrograms: DiscoverProgram[] = [
   {
     slug: "growthcamp",
-    name: "Growthcamp",
+    name: "GrowthCamp",
     tagline: ["Build Your Consulting", "Foundation."],
     paragraphs: [
       "Bootcamp yang membantu peserta membangun fondasi consulting melalui pembelajaran terstruktur, latihan business case, dan pengembangan kemampuan analytical thinking serta problem-solving.",
@@ -103,7 +103,7 @@ export const discoverJourney = {
     { number: "02", title: "Develop", description: "Kembangkan kemampuan melalui latihan kasus, feedback, mentoring, dan evaluasi berkelanjutan.", tone: "azure" },
     { number: "03", title: "Explore", description: "Kenali peluang kompetisi, kolaborasi, dan pengalaman praktis yang sesuai dengan kesiapan yang telah dibangun.", tone: "rose" },
   ] as const,
-  cta: { label: "Explore Growthcamp", to: "/learn/growthcamp" },
+  cta: { label: "Explore GrowthCamp", to: "/learn/growthcamp" },
 };
 
 export const discoverImpact = {

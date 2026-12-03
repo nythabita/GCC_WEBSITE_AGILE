@@ -45,12 +45,6 @@ export default function MyApplicationsPage() {
   const token = session?.access_token;
 
   useEffect(() => {
-    const previous = document.title;
-    document.title = "Pengajuan Saya — Growth Consulting";
-    return () => { document.title = previous; };
-  }, []);
-
-  useEffect(() => {
     let alive = true;
     if (!userId || !token || !services) return;
     void services.api.listApplications({ userId, accessToken: token })
