@@ -362,6 +362,9 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
     touched.current.add(id);
     setAnswers((prev) => {
       const next = { ...prev, [id]: value };
+      // A field whose kind follows this answer (e.g. contact follows contactType) is cleared when the answer changes,
+      // so an email never stays in a WhatsApp field or the other way round.
+      if (prev[id] !== value) for (const step of config.steps) for (const field of flatten(step.fields)) if (field.dynamic?.by === id) next[field.id] = "";
       // Keep per-selection answers aligned with the chosen options.
       if (Array.isArray(value)) for (const step of config.steps) for (const field of flatten(step.fields)) if (field.type === "perSelection" && field.from === id) {
         const before = asList(prev[id]);
@@ -373,7 +376,9 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
       return next;
     });
     setErrors((prev) => {
-      const keys = Object.keys(prev).filter((key) => key === id || key.startsWith(`${id}.`) || id.startsWith(`${key}.`));
+      const dependents = new Set<string>();
+      for (const step of config.steps) for (const field of flatten(step.fields)) if (field.dynamic?.by === id) dependents.add(field.id);
+      const keys = Object.keys(prev).filter((key) => key === id || key.startsWith(`${id}.`) || id.startsWith(`${key}.`) || dependents.has(key));
       if (keys.length === 0) return prev;
       const next = { ...prev };
       for (const key of keys) delete next[key];
