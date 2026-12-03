@@ -90,9 +90,9 @@ export const campJourney = {
   steps: [
     { number: "01", title: "Isi profil dasar", description: "Lengkapi nama, kontak, dan informasi pendidikan yang diminta.", tone: "teal" },
     { number: "02", title: "Ceritakan tujuan belajar", description: "Sampaikan minat, motivasi, gambaran kemampuan awal, dan komitmen waktu.", tone: "teal" },
-    { number: "03", title: "Tinjau kembali isian", description: "Periksa jawaban dan ubah informasi yang perlu diperbaiki sebelum menyelesaikan simulasi.", tone: "rose" },
+    { number: "03", title: "Tinjau kembali isian", description: "Periksa jawaban dan ubah informasi yang perlu diperbaiki sebelum mengirim pengajuan.", tone: "rose" },
   ] as Step[],
-  note: "Pengisian berfokus pada minat dan kesiapan belajar. Pada prototype, formulir hanya simulasi; belum ada pengiriman atau keputusan penerimaan.",
+  note: "Pengisian berfokus pada minat dan kesiapan belajar.",
 };
 
 // TODO(review): Figma shows only the first answer in full; the other three answers are drafted from the page's own wording.

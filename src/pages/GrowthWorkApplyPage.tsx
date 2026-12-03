@@ -8,7 +8,7 @@ import CtaLink from "../components/UI/cta-link";
 import { findJob, growthWorkCopy as copy } from "../data/growthwork-jobs";
 
 // GrowthWork application (/apply/growthwork/:jobId/lamar, login required), from the second
-// "GrowthX — Form" frame and "GrowthX — Form / Konfirmasi Simulasi" in Figma.
+// "GrowthX — Form" frame and "GrowthX — Form / Konfirmasi" in Figma.
 // Not connected to the backend yet: nothing is uploaded or stored; submitting shows the confirmation.
 // The design's automatic bits (name filled from the CV, certificate detected from GrowthCamp) are left
 // out for now, as agreed with the owner.

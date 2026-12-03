@@ -103,7 +103,7 @@ export const growthcampForm: FormConfig = {
   review: {
     title: "Review Your Answers",
     description: "Periksa dan ubah jawaban sebelum mengirim pengajuan. Ringkasan ini mengikuti isian pada langkah sebelumnya.",
-    finishLabel: "Selesaikan Simulasi",
+    finishLabel: "Kirim Pengajuan",
     sections: [
       {
         title: "Profil dan kontak",
@@ -145,9 +145,9 @@ export const growthcampForm: FormConfig = {
     ],
   },
   done: {
-    title: "Simulasi Selesai",
-    description: "Jawaban tidak dikirim atau disimpan.",
-    card: { title: "Terima kasih sudah mencoba alur pendaftaran GrowthCamp.", text: "Ini adalah konfirmasi simulasi, bukan bukti pendaftaran atau keputusan penerimaan peserta." },
+    title: "Pengajuan Terkirim",
+    description: "Jawaban Anda sudah tersimpan.",
+    card: { title: "Terima kasih sudah mendaftar GrowthCamp.", text: "Konfirmasi ini merupakan bukti pengajuan, bukan keputusan penerimaan peserta." },
     backLabel: "Kembali ke GrowthCamp",
     exploreLabel: "Jelajahi Learn",
     exploreTo: "/learn",

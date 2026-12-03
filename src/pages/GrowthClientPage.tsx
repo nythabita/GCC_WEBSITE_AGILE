@@ -39,7 +39,6 @@ export default function GrowthClientPage() {
         <PageContainer>
           <SectionHead id="gc-flow" eyebrow={connectFlow.eyebrow} title={connectFlow.title} description={connectFlow.description} />
           <div className="mt-8"><Timeline horizontalOnDesktop steps={connectFlow.steps} /></div>
-          <Note className="mt-10">{connectFlow.note}</Note>
         </PageContainer>
       </section>
 

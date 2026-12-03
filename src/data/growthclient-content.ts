@@ -59,7 +59,6 @@ export const connectFlow = {
     { number: "03", title: "Sepakati lingkup", description: "Bahas tujuan, bentuk keluaran, akses data, durasi, dan ketentuan kerja sama.", tone: "rose" },
     { number: "04", title: "Tinjau rekomendasi", description: "Jika proyek disepakati, tim melakukan analisis dan memaparkan rekomendasi untuk ditinjau bersama.", tone: "teal" },
   ] as Step[],
-  note: "Pada prototype, proses ini ditampilkan sebagai gambaran. Belum ada pengiriman data, peninjauan otomatis, atau persetujuan proyek melalui website.",
 };
 
 export const connectExpect = {
@@ -93,14 +92,14 @@ export const connectPlan = {
     { title: "Area pengajuan", text: "Fokus awal Jatinangor dan Bandung; cakupan pelaksanaan mengikuti konfirmasi GCC." },
     { title: "Kesesuaian pengajuan", text: "Ditinjau berdasarkan kebutuhan, ketersediaan informasi, dan kapasitas tim." },
     { title: "Durasi dan jadwal", text: "Dibahas setelah konteks dan lingkup proyek dipahami." },
-    { title: "Biaya dan ketentuan", text: "Belum ditetapkan pada prototype. Dibahas sesuai lingkup dan kesepakatan proyek." },
+    { title: "Biaya dan ketentuan", text: "Dibahas sesuai lingkup dan kesepakatan proyek." },
   ] as CardItem[],
 };
 
 // TODO(review): Figma shows only the first answer in full; the other three answers are drafted from the page's own wording.
 export const connectFaq = [
   { question: "Apakah semua pengajuan akan diterima?", answer: "Setiap pengajuan ditinjau berdasarkan kesesuaian kebutuhan dan kapasitas GCC. Pengajuan belum menjamin dimulainya proyek." },
-  { question: "Bagaimana biaya dan durasi ditentukan?", answer: "Dibahas setelah konteks dan lingkup proyek dipahami. Biaya dan ketentuan belum ditetapkan pada prototype." },
+  { question: "Bagaimana biaya dan durasi ditentukan?", answer: "Dibahas setelah konteks dan lingkup proyek dipahami." },
   { question: "Data apa yang perlu disiapkan?", answer: "Mulai dengan ringkasan usaha. Detail kebutuhan data dan kerahasiaan dibahas sebelum pelaksanaan proyek." },
   { question: "Apakah masalah harus sudah dirumuskan dengan jelas?", answer: "Tidak perlu. Mulai dengan menceritakan situasi yang sedang dihadapi; GCC membantu memahami kebutuhannya." },
 ];

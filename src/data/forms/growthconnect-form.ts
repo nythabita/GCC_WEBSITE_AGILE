@@ -138,7 +138,7 @@ export const growthconnectForm: FormConfig = {
   review: {
     title: "Review Your Submission",
     description: "Periksa dan ubah jawaban sebelum mengirim pengajuan tantangan bisnis.",
-    finishLabel: "Selesaikan Simulasi",
+    finishLabel: "Kirim Pengajuan",
     sections: [
       {
         title: "Kontak dan lokasi",
@@ -186,8 +186,8 @@ export const growthconnectForm: FormConfig = {
     ],
   },
   done: {
-    title: "Simulasi Selesai",
-    description: "Jawaban tidak dikirim atau disimpan.",
+    title: "Pengajuan Terkirim",
+    description: "Jawaban Anda sudah tersimpan.",
     backLabel: "Kembali ke GrowthClient",
     exploreLabel: "Jelajahi Apply",
     exploreTo: "/apply",

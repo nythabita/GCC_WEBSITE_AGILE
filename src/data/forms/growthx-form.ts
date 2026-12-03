@@ -129,7 +129,7 @@ export const growthxForm: FormConfig = {
   review: {
     title: "Review Your Answers",
     description: "Periksa dan ubah jawaban sebelum mengirim pengajuan awal.",
-    finishLabel: "Selesaikan Simulasi",
+    finishLabel: "Kirim Pengajuan",
     sections: [
       {
         title: "Profil dan kontak",
@@ -173,8 +173,8 @@ export const growthxForm: FormConfig = {
     ],
   },
   done: {
-    title: "Simulasi Selesai",
-    description: "Jawaban tidak dikirim atau disimpan.",
+    title: "Pengajuan Terkirim",
+    description: "Jawaban Anda sudah tersimpan.",
     backLabel: "Kembali ke GrowthX",
     exploreLabel: "Jelajahi Apply",
     exploreTo: "/apply",
