@@ -172,11 +172,12 @@ export function Timeline({ steps, bright = false, horizontalOnDesktop = false }:
   );
 }
 
-export function Polaroid({ src, alt, caption, wide = false, frame = "bg-white", size = "md:max-w-[320px]" }: { src: string; alt: string; caption: string; wide?: boolean; frame?: string; size?: string }) {
+// lazy: for photos below the first screen; leave it off for hero photos so they load straight away.
+export function Polaroid({ src, alt, caption, wide = false, frame = "bg-white", size = "md:max-w-[320px]", lazy = false }: { src: string; alt: string; caption: string; wide?: boolean; frame?: string; size?: string; lazy?: boolean }) {
   return (
     <figure className={`mx-auto mt-6 ${size} ${wide ? "max-w-[342px]" : "max-w-[246px]"}`}>
       <div className={wide ? `px-6 pb-3 pt-3 ${frame}` : ""}>
-        <img src={src} alt={alt} className={`block w-full object-cover ${wide ? "aspect-video" : "aspect-[4/3]"}`} />
+        <img src={src} alt={alt} loading={lazy ? "lazy" : undefined} decoding="async" className={`block w-full object-cover ${wide ? "aspect-video" : "aspect-[4/3]"}`} />
       </div>
       <figcaption className="mt-3 text-center font-display text-xl font-bold tracking-normal text-black">{caption}</figcaption>
     </figure>

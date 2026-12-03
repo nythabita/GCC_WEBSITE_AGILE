@@ -68,7 +68,7 @@ export default function LearnPage() {
             </div>
             <p className="-mr-2.5 mt-6 text-base font-bold leading-6 text-forest md:col-start-1 md:row-start-2 md:mr-0 md:max-w-xl md:text-lg md:leading-7">{camp.description}</p>
             <div className="md:col-start-2 md:row-span-4 md:row-start-2 md:self-center">
-              <Polaroid wide size="md:max-w-[520px]" frame="bg-[#fbf6ee]" src={camp.photo.src} alt={camp.photo.alt} caption={camp.photo.caption} />
+              <Polaroid wide lazy size="md:max-w-[520px]" frame="bg-[#fbf6ee]" src={camp.photo.src} alt={camp.photo.alt} caption={camp.photo.caption} />
             </div>
             <dl className="mt-6 flex flex-col gap-3 md:col-start-1 md:row-start-3 md:mt-8 md:grid md:grid-cols-2 md:gap-4">
               {camp.facts.map((fact) => (

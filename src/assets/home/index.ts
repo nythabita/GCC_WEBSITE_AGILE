@@ -4,6 +4,10 @@ export { default as heroCircles } from "./hero-circles.svg";
 export { default as heroPitchingDay } from "./hero-pitching-day.webp";
 export { default as heroFirstMeet } from "./hero-first-meet.webp";
 export { default as heroInternalTraining } from "./hero-internal-training.webp";
+// 480px copies for the Discover collage, where each photo is at most ~232 CSS px wide (464px on 2x screens).
+export { default as heroPitchingDaySmall } from "./hero-pitching-day-480.webp";
+export { default as heroFirstMeetSmall } from "./hero-first-meet-480.webp";
+export { default as heroInternalTrainingSmall } from "./hero-internal-training-480.webp";
 
 export { default as divider } from "./divider.svg";
 export { default as iconCheck } from "./icon-check.png";

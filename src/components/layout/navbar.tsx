@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { ArrowRight, Check, ChevronDown, Menu, X } from "lucide-react";
 import { getSectionLabel, isPathActive, navigation, secondaryNavigation } from "../../data/navigation";
@@ -16,6 +16,8 @@ export default function Navbar() {
   const [logoutError, setLogoutError] = useState("");
   const [signingOut, setSigningOut] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const { pathname } = useLocation();
   const sectionLabel = getSectionLabel(pathname);
@@ -24,10 +26,20 @@ export default function Navbar() {
     if (!services || signingOut) return;
     setSigningOut(true);setLogoutError("");
     const {error} = await services.client.auth.signOut({scope:'local'});
-    if(error)setLogoutError("Logout belum berhasil. Coba lagi.");else close();
+    if(error)setLogoutError("Logout belum berhasil. Coba lagi.");else {close();setAccountOpen(false);}
     setSigningOut(false);
   };
   const logoutButton = <button type="button" disabled={signingOut} onClick={() => void logout()} className="btn-glow min-h-11 rounded-md px-1 text-sm font-semibold text-teal-deep">{signingOut ? "Keluar…" : "Logout"}</button>;
+
+  // Desktop account menu: close on outside click, Escape, or choosing an item.
+  useEffect(() => {
+    if (!accountOpen) return;
+    const onPointer = (event: PointerEvent) => { if (!accountRef.current?.contains(event.target as Node)) setAccountOpen(false); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setAccountOpen(false); };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onPointer); document.removeEventListener("keydown", onKey); };
+  }, [accountOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -62,14 +74,33 @@ export default function Navbar() {
             ))}
           </ul>
           <ul className="flex items-center gap-5">
-            {session && <li><NavLink to="/profil" className={desktopLinkClass}>Profil</NavLink></li>}
-            {secondaryNavigation.map((item) => (
+            {secondaryNavigation.filter((item) => !(session && item.path === "/login")).map((item) => (
               <li key={item.path}>
-                {item.path === '/login' && session ? logoutButton : <NavLink to={item.path} className={desktopLinkClass}>{item.label}</NavLink>}
+                <NavLink to={item.path} className={desktopLinkClass}>{item.label}</NavLink>
               </li>
             ))}
           </ul>
           <CtaLink to="/programs" variant="rose" size="sm">Pilih Program</CtaLink>
+          {session && (
+            <div ref={accountRef} className="relative">
+              <button
+                type="button"
+                className="flex size-11 items-center justify-center rounded-xl border border-nav-line bg-paper-soft text-nav-ink transition-colors duration-150 hover:bg-mint"
+                aria-label="Menu akun"
+                aria-expanded={accountOpen}
+                aria-controls="account-menu"
+                onClick={() => setAccountOpen((open) => !open)}
+              >
+                {accountOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+              </button>
+              {accountOpen && (
+                <ul id="account-menu" className="absolute right-0 top-[calc(100%+8px)] z-50 w-48 overflow-hidden rounded-2xl border border-nav-line bg-paper-soft p-2 shadow-sm">
+                  <li><Link to="/profil" onClick={() => setAccountOpen(false)} className="flex min-h-11 items-center rounded-xl px-3 text-[15px] font-semibold text-nav-ink hover:bg-mint">Profil</Link></li>
+                  <li><button type="button" disabled={signingOut} onClick={() => void logout()} className="flex min-h-11 w-full items-center rounded-xl px-3 text-left text-[15px] font-semibold text-teal-deep hover:bg-mint disabled:opacity-60">{signingOut ? "Keluar…" : "Logout"}</button></li>
+                </ul>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Mobile: current section + menu button */}

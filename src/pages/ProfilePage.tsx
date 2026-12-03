@@ -49,12 +49,6 @@ export default function ProfilePage() {
   const userId = user?.id;
   const token = session?.access_token;
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Profil — Growth Consulting";
-    return () => { document.title = previous; };
-  }, []);
-
   // The saved profile name wins over the Google name once it exists.
   useEffect(() => {
     let alive = true;

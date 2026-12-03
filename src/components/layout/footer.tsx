@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="mx-auto grid w-full max-w-7xl gap-5 px-6 pb-0 pt-6 md:grid-cols-[1.4fr_1fr_1.2fr] md:gap-12 md:px-8 md:pt-12">
         <div>
           <Link to="/" aria-label="Growth Consulting — Discover" className="inline-block">
-            <img src={logoGccWhite} alt="Growth Consulting" width={146} height={51} className="block h-auto w-[146px]" />
+            <img src={logoGccWhite} alt="Growth Consulting" width={146} height={51} loading="lazy" decoding="async" className="block h-auto w-[146px]" />
           </Link>
           <p className="mt-3 max-w-[342px] text-sm leading-snug">
             Komunitas pengembangan profesional bagi mahasiswa yang ingin mengenal dan mengeksplorasi industri consulting.
@@ -23,9 +23,9 @@ export default function Footer() {
 
         <div>
           <h2 className="text-sm font-semibold text-sage">Kontak</h2>
-          <ul className="mt-3 flex flex-col gap-2 text-[13px]">
-            <li><a href={`mailto:${contact.email}`} className="underline-offset-4 hover:underline">{contact.email}</a></li>
-            <li><a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{contact.instagramHandle}</a></li>
+          <ul className="mt-1 flex flex-col text-[13px]">
+            <li><a href={`mailto:${contact.email}`} className="inline-flex min-h-[42px] items-center underline-offset-4 hover:underline">{contact.email}</a></li>
+            <li><a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[42px] items-center underline-offset-4 hover:underline">{contact.instagramHandle}</a></li>
           </ul>
         </div>
 
