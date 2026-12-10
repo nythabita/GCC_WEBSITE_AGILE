@@ -88,15 +88,15 @@ function WhoWeAre() {
         <h2 id="who-title" className={`font-display text-[54px] font-bold leading-none md:text-[80px] ${ink}`}>{whoWeAre.title}</h2>
         <p className={`mt-2 pl-2 font-brand text-base md:pl-1 md:text-2xl ${ink}`}>{whoWeAre.subtitle}</p>
 
-        <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-hidden md:mr-0 md:pt-0 md:mt-12 md:grid md:grid-cols-[7fr_5fr] md:items-end md:gap-10">
-          <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-[10px] pb-4 pt-3 text-base leading-[1.3] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
+        <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-12 md:grid md:grid-cols-[7fr_5fr] md:items-end md:gap-10">
+          <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-[15px] leading-[1.45] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
             {whoWeAre.paragraph}
           </p>
           <img
             src={whoPresenter}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[48px] left-0 w-[150%] max-w-none opacity-50 md:static md:w-full md:max-w-[460px] md:justify-self-center md:opacity-90"
+            className="pointer-events-none absolute -top-10 left-0 w-[150%] max-w-none opacity-50 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_92%)] md:static md:[mask-image:none] md:w-full md:max-w-[460px] md:justify-self-center md:opacity-90"
           />
         </div>
 
