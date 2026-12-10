@@ -69,7 +69,7 @@ export function PhotoFrame({ src, alt, caption, className = "" }: { src?: string
 
 export type FaqItem = { question: string; answer: string };
 
-export function FaqList({ items, label, tone = "mint" }: { items: FaqItem[]; label: string; tone?: "mint" | "glass" }) {
+export function FaqList({ items, label, tone = "mint" }: { items: FaqItem[]; label: string; tone?: "mint" | "glass" | "white" }) {
   const [open, setOpen] = useState(0);
   return (
     <ul aria-label={label} className="flex flex-col gap-4">
@@ -77,20 +77,20 @@ export function FaqList({ items, label, tone = "mint" }: { items: FaqItem[]; lab
         const expanded = open === index;
         const panelId = `faq-panel-${index}`;
         return (
-          <li key={item.question} className={`rounded-2xl border ${tone === "glass" ? (expanded ? "border-transparent bg-white" : "border-white/40 bg-white/70") : expanded ? "border-transparent bg-mint" : "border-line/60 bg-white"}`}>
+          <li key={item.question} className={`rounded-2xl border ${tone === "white" ? "border-black/5 bg-white" : tone === "glass" ? (expanded ? "border-transparent bg-white" : "border-white/40 bg-white/70") : expanded ? "border-transparent bg-mint" : "border-line/60 bg-white"}`}>
             <h3>
               <button
                 type="button"
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onClick={() => setOpen(expanded ? -1 : index)}
-                className="flex w-full items-start justify-between gap-4 px-4 py-5 text-left text-base font-semibold leading-snug text-forest"
+                className={`flex w-full items-start justify-between gap-4 px-4 py-5 text-left text-base leading-snug ${tone === "white" ? "font-bold text-black" : "font-semibold text-forest"}`}
               >
                 {item.question}
                 {expanded ? <Minus size={16} aria-hidden="true" className="mt-1 shrink-0" /> : <Plus size={16} aria-hidden="true" className="mt-1 shrink-0" />}
               </button>
             </h3>
-            {expanded && <p id={panelId} className="px-4 pb-5 text-[15px] leading-snug text-forest/80">{item.answer}</p>}
+            {expanded && <p id={panelId} className={`px-4 pb-5 text-[15px] leading-snug ${tone === "white" ? "text-black" : "text-forest/80"}`}>{item.answer}</p>}
           </li>
         );
       })}

@@ -11,13 +11,16 @@ const icons = {
   goal: <Goal size={22} aria-hidden="true" className="text-black" />,
 };
 
+// Badge colours in the design: blue, dark teal, crimson.
+const badgeColors = { blue: "", teal: "!bg-teal-deep", red: "!bg-crimson" } as const;
+
 const container = "mx-auto w-full max-w-7xl px-6 md:px-8";
 
 // "Grow — Mobile" (1. DISCOVER).
 export default function GrowPage() {
   return (
     <main>
-      <div className="bg-[linear-gradient(to_bottom,#fbfefd,#aaeada_75%,#fff)] pb-20 pt-[68px]">
+      <div className="bg-[linear-gradient(to_bottom,#fbfefd,#aaeada_70%,#6cdabf)] pb-11 pt-[68px] md:bg-[linear-gradient(to_bottom,#fbfefd,#aaeada_75%,#fff)] md:pb-20">
         <div className={container}>
           <section aria-labelledby="grow-title" className="md:grid md:grid-cols-2 md:items-center md:gap-12">
             <div>
@@ -30,21 +33,32 @@ export default function GrowPage() {
                 <ArrowRight size={18} aria-hidden="true" />
               </CtaLink>
             </div>
-            <figure className="mx-auto mt-9 max-w-[218px] md:mt-0">
+            <figure className="mx-auto mt-9 max-w-[226px] md:mt-0 md:max-w-[340px]">
               <img src={growEnvelope} alt="Foto tim GrowthWork dalam amplop" className="block h-auto w-full" />
-              <figcaption className="-mt-2 -rotate-3 text-center font-display text-[22px] font-bold text-black">{growHero.photoCaption}</figcaption>
+              <figcaption className="-mt-2 -rotate-3 whitespace-nowrap text-center font-display text-[22px] font-bold text-black md:text-[28px]">{growHero.photoCaption}</figcaption>
             </figure>
           </section>
 
-          <section id="kesempatan" aria-labelledby="next-title" className="mt-16 scroll-mt-24 md:mt-24 md:max-w-xl">
-            <h2 id="next-title" className="font-display text-[40px] font-bold italic leading-none text-black">{whatComesNext.title}</h2>
-            <p className="mt-4 text-base font-bold leading-snug text-black">{whatComesNext.description}</p>
-            <div ref={revealRef} className="mt-8 rounded-2xl bg-brand-green p-5 text-white">
-              <span className="flex size-11 items-center justify-center rounded-lg bg-white"><Info size={22} aria-hidden="true" className="text-brand-blue" /></span>
-              <p className="mt-9 font-brand text-2xl leading-tight">
-                {whatComesNext.card.title.map((line) => <span key={line} className="block">{line}</span>)}
-              </p>
-              <CtaLink plain to={whatComesNext.card.cta.to} className="mt-10 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-brand-blue bg-white px-4 font-brand text-base text-forest">
+          <section id="kesempatan" aria-labelledby="next-title" className="mt-16 scroll-mt-24 md:mt-28">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-teal-deep md:text-sm">{whatComesNext.eyebrow}</p>
+            <h2 id="next-title" className="mt-2 font-display text-[40px] font-bold italic leading-none text-black md:text-6xl">{whatComesNext.title}</h2>
+            <div ref={revealRef} className="-mx-6 mt-5 rounded-[40px] bg-brand-green px-6 pb-8 pt-6 text-white md:mx-0 md:mt-10 md:rounded-[32px] md:p-12">
+              <div className="px-5 md:flex md:items-center md:gap-6 md:px-0">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white"><Info size={22} aria-hidden="true" className="text-brand-blue" /></span>
+                <p className="mt-7 font-brand text-[22px] leading-tight md:mt-0 md:text-4xl">
+                  {whatComesNext.card.title.map((line) => <span key={line} className="block md:inline md:after:content-['_']">{line}</span>)}
+                </p>
+              </div>
+              <ul className="mt-7 flex flex-col gap-3 md:mt-10 md:grid md:grid-cols-2 md:gap-5">
+                {whatComesNext.opportunities.map((item) => (
+                  <li key={item.title} className="rounded-2xl border border-[#e2ebe7] bg-white px-4 pb-4 pt-4 md:px-7 md:pb-7 md:pt-6">
+                    <span className="inline-block rounded-md bg-brand-green px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white">{item.tag}</span>
+                    <h3 className="mt-2 text-[17px] font-semibold leading-snug text-forest md:text-xl">{item.title}</h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#34564d] md:text-base">{item.description}</p>
+                  </li>
+                ))}
+              </ul>
+              <CtaLink plain to={whatComesNext.card.cta.to} className="mx-auto mt-8 flex min-h-12 max-w-[302px] items-center justify-center gap-2 rounded-xl border border-brand-blue bg-white px-6 font-plain text-base font-black text-navy md:mt-10">
                 {whatComesNext.card.cta.label}
                 <ArrowRight size={16} aria-hidden="true" />
               </CtaLink>
@@ -60,9 +74,9 @@ export default function GrowPage() {
           <ol className="relative mt-8 flex max-w-xl flex-col gap-8 md:mt-12 md:grid md:max-w-none md:grid-cols-3 md:gap-8">
             <span aria-hidden="true" className="absolute hidden bottom-6 left-5 top-6 w-0.5 bg-black md:block md:bottom-auto md:right-[calc((100%-4rem)/3-1.25rem)] md:top-5 md:h-0.5 md:w-auto" />
             {keepMoving.steps.map((step) => (
-              <li key={step.title} className="relative flex items-center gap-4 before:absolute before:left-[19px] before:top-0 before:h-1/2 before:w-0.5 before:bg-black after:absolute after:left-[19px] after:top-1/2 after:-bottom-8 after:w-0.5 after:bg-black first-of-type:before:hidden last:after:hidden md:before:hidden md:after:hidden md:flex-col md:items-start md:gap-0">
-                <StepBadge number={step.number} tone={step.tone === "blue" ? "blue" : step.tone === "teal" ? "teal" : "rose"} className="relative z-10 md:shadow-[0_0_0_8px_white]" />
-                <div className="md:pt-5">
+              <li key={step.title} className="relative flex items-start gap-4 after:absolute after:-bottom-7 after:left-[19px] after:top-[46px] after:w-0.5 after:bg-black last:after:hidden md:after:hidden md:flex-col md:gap-0">
+                <StepBadge number={step.number} tone={step.tone === "blue" ? "blue" : step.tone === "teal" ? "teal" : "rose"} className={`relative z-10 h-9 w-11 md:size-10 md:shadow-[0_0_0_8px_white] ${badgeColors[step.tone]}`} />
+                <div className="pt-1.5 md:pt-5">
                   <h3 className="font-brand text-[17px] leading-tight text-black">{step.title}</h3>
                   <p className="mt-2 text-[15px] leading-snug text-black md:max-w-[280px]">{step.description}</p>
                 </div>
@@ -116,7 +130,7 @@ export default function GrowPage() {
         <section aria-labelledby="faq-title" className="pb-16 md:pb-24">
           <div className={container}>
             <h2 id="faq-title" className="font-display text-[40px] font-bold italic leading-none text-white md:text-5xl">{growFaq.title}</h2>
-            <div className="mt-6 md:max-w-2xl"><FaqList label="Pertanyaan umum Grow" items={growFaq.items} tone="glass" /></div>
+            <div className="mt-6 md:max-w-2xl"><FaqList label="Pertanyaan umum Grow" items={growFaq.items} tone="white" /></div>
           </div>
         </section>
       </div>

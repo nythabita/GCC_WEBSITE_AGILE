@@ -1,31 +1,24 @@
-// Copy from the Figma frame "GCC_About Revisi" (1. DISCOVER). Static until the backend covers it.
+// Copy from the design "GCC_About Revisi" (mobile PDF, Dec 2026). Static until the backend covers it.
 
 export const aboutHero = {
-  eyebrow: "Get to Know GCC",
   title: ["More Than a", "Community."],
   accent: "A Place to Grow.",
   description:
-    "Growth Consulting Club adalah komunitas pengembangan profesional yang berfokus pada pembentukan kemampuan consulting, problem-solving, dan kesiapan menghadapi dunia profesional melalui pembelajaran, praktik, serta kolaborasi.",
+    "Growth Consulting Club adalah komunitas pengembangan profesional yang berfokus pada pembentukan kemampuan consulting, problem solving, dan kesiapan menghadapi dunia profesional melalui pembelajaran, praktik, serta kolaborasi.",
   tagline: "Think Structurally. Solve Strategically.",
   taglineAccent: "Grow Together.",
 };
 
 export const whoWeAre = {
-  eyebrow: "Who We Are",
-  title: ["Building Future", "Consultants, Together."],
-  paragraphs: [
-    "GCC hadir sebagai ruang pengembangan bagi mahasiswa dan aspiring consultants yang ingin membangun kemampuan berpikir analitis, menyelesaikan masalah, dan memahami pendekatan consulting secara lebih terstruktur.",
-    "Melalui bootcamp, mentoring, latihan kasus, dan kegiatan pengembangan kapabilitas, GCC berupaya menghubungkan pengetahuan dengan keterampilan yang relevan untuk menghadapi berbagai persoalan bisnis.",
-    "Kami percaya bahwa proses belajar tidak berhenti pada pemahaman teori. Kemampuan berkembang ketika seseorang berkesempatan untuk mencoba, menerima feedback, memperbaiki pendekatan, dan terus belajar dari pengalaman.",
-  ],
+  title: "Who are we?",
+  subtitle: "Building Future Consultants, Together.",
+  paragraph:
+    "GCC hadir sebagai ruang bagi mahasiswa dan aspiring consultants untuk mengembangkan kemampuan berpikir analitis, problem-solving, dan memahami dunia consulting melalui bootcamp, mentoring, serta latihan kasus. Kami percaya bahwa pembelajaran terbaik tidak hanya berasal dari teori, tetapi juga dari keberanian untuk mencoba, menerima feedback, dan terus berkembang melalui pengalaman nyata.",
   quote: "We believe growth begins when learning turns into capability.",
 };
 
 export const ourJourney = {
-  eyebrow: "Our Journey",
-  title: ["Every Growth Has a", "Story."],
-  description:
-    "Perjalanan GCC dibentuk melalui proses pembelajaran, pengembangan komunitas, dan upaya menciptakan pengalaman yang semakin relevan dengan dunia consulting.",
+  title: ["Every Growth", "Has a story."],
   milestones: [
     {
       year: "2024",
@@ -43,16 +36,14 @@ export const ourJourney = {
       description: "GCC memperkuat pengembangan kapabilitas internal, kesiapan kompetisi, dan pendekatan pengembangan talenta melalui pembelajaran terstruktur serta peluang pengalaman praktis.",
     },
   ],
-  closing: "Different chapters. One commitment to continuous growth.",
+  photoCaption: "Growthcamp 2026",
 };
 
 export const ourPurpose = {
-  eyebrow: "Our Purpose",
-  title: ["Driven by Purpose. Built", "for Growth."],
+  title: ["Driven by Purpose.", "Built for Growth."],
   visionLabel: "Our Vision",
   vision: "Menjadi komunitas consulting terdepan yang membantu membentuk calon konsultan melalui pembelajaran terstruktur dan lingkungan pengembangan yang suportif.",
-  missionTitle: "Our Mission",
-  missionIntro: "Untuk mewujudkan visi tersebut, GCC membangun pendekatan pengembangan yang menghubungkan pengetahuan, keterampilan, pengalaman, dan kolaborasi.",
+  missionLabel: "Our Mission",
   missions: [
     { title: "Build Essential Consulting Skills", description: "Membekali anggota dengan kemampuan consulting melalui pembelajaran yang terstruktur dan relevan." },
     { title: "Bridge Learning and Practice", description: "Mendorong penerapan kemampuan melalui latihan kasus, kompetisi, dan pengalaman praktis yang sesuai dengan kesiapan peserta." },
@@ -63,21 +54,20 @@ export const ourPurpose = {
 };
 
 export const ourValues = {
-  eyebrow: "What We Believe In",
-  title: ["The Values That Shape", "Us."],
+  title: ["The Values That", "Shape Us."],
   description:
     "Komunitas yang kuat dibangun melalui pengetahuan, sikap, serta cara setiap anggotanya belajar dan berkontribusi. Tiga nilai ini menjadi fondasi GCC dalam bertumbuh bersama.",
   values: [
-    { icon: "growth", title: "Growth Mindset", tone: "mint", description: "Kami memandang setiap tantangan, kesalahan, dan feedback sebagai kesempatan untuk belajar serta mengembangkan kemampuan menjadi lebih baik." },
-    { icon: "collaboration", title: "Collaboration", tone: "sky", description: "Kami percaya bahwa keterbukaan, pertukaran perspektif, dan kerja sama dapat menghasilkan pemahaman serta solusi yang lebih kuat." },
-    { icon: "integrity", title: "Integrity", tone: "sand", description: "Kami menjunjung kejujuran, tanggung jawab, dan komitmen dalam setiap proses pembelajaran, kolaborasi, serta kontribusi terhadap komunitas." },
+    { title: "Growth Mindset", tone: "green", description: "Kami memandang setiap tantangan, kesalahan, dan feedback sebagai kesempatan untuk belajar serta mengembangkan kemampuan menjadi lebih baik." },
+    { title: "Collaboration", tone: "rose", description: "Kami percaya bahwa keterbukaan, pertukaran perspektif, dan kerja sama dapat menghasilkan pemahaman serta solusi yang lebih kuat." },
+    { title: "Integrity", tone: "sun", description: "Kami menjunjung kejujuran, tanggung jawab, dan komitmen dalam setiap proses pembelajaran, kolaborasi, serta kontribusi terhadap komunitas." },
   ] as const,
   closing: "Growth is how we learn. Collaboration is how we progress. Integrity is how we build trust.",
 };
 
 export const ourImpact = {
-  eyebrow: "Our Impact",
-  title: ["Progress Built Through", "People."],
+  title: "Progress Built Through",
+  accent: "People.",
   description:
     "Dampak GCC tidak hanya tercermin melalui angka, tetapi juga melalui pengalaman belajar, keterlibatan peserta, dan pencapaian yang lahir dari proses pengembangan bersama.",
   mentorship: {
@@ -85,46 +75,45 @@ export const ourImpact = {
     year: "2025",
     stats: [
       { value: "70+", label: "Mentees" },
-      { value: "15", label: "Teams Empowered" },
       { value: "9", label: "Mentors" },
+      { value: "15", label: "Teams Empowered" },
     ],
-    note: "Capaian komunitas yang terdokumentasi dalam portofolio GCC tahun 2025.",
   },
   team: {
     title: "A Team Built to Grow",
     year: "2026",
     description: "Pada tahun 2026, GCC mengembangkan struktur tim pengelola untuk mendukung penguatan kapabilitas, pelaksanaan program, dan pengembangan kolaborasi.",
     stats: [
-      { value: "23", label: "Management Team Members" },
-      { value: "6", label: "Management Divisions" },
+      { value: "23", label: "Management Team" },
+      { value: "6", label: "Management Division" },
     ],
   },
-  achievementsTitle: "Turning Learning into Achievements.",
-  achievements: [
-    { title: "Z Marketing Champion", description: "Delegasi GCC, termasuk Valexa, mencatat pencapaian dalam kompetisi marketing yang menuntut kemampuan analisis dan pemikiran strategis.", photo: "valexa" },
-    { title: "SxC 15th Grand Summit", description: "Tim KanarazuKatsu mencatat pencapaian dalam kompetisi business case yang menguji kemampuan problem-solving dan kolaborasi.", photo: "kanarazukatsu" },
+};
+
+export const ourWinners = {
+  title: ["Turning Learning into", "Achievements."],
+  heading: "Meet Our Winners",
+  winners: [
+    { name: "Valexa", award: "Special Mention: Most Promising Storytelling", event: "Z Marketing Champion", photo: "valexa" },
+    { name: "Tim Kanarazukatsu", award: "Best Solution Award & 3rd Runner Up", event: "SxC 15th Grand Summit BCC", photo: "kanarazukatsu" },
+    { name: "Tim Google Calendar FC", award: "1st Place", event: "Bizionary BCC", photo: "googleCalendarFc" },
   ] as const,
   closing: "Behind every achievement is a journey of learning, effort, and collaboration.",
 };
 
 export const ourPeople = {
-  eyebrow: "The People Behind GCC",
-  title: ["Different Roles. One", "Shared Purpose."],
-  description:
-    "Di balik setiap program dan aktivitas GCC, terdapat tim yang bekerja lintas fungsi untuk membangun pengalaman belajar dan pengembangan komunitas yang terarah.",
+  title: "The People Behind GCC",
   divisions: [
-    { title: "Human Capital", description: "Membangun lingkungan internal yang suportif dan mendukung pengembangan anggota." },
-    { title: "Growth & Curriculum", description: "Merancang pembelajaran, latihan kasus, dan evaluasi untuk mendukung peningkatan kemampuan." },
-    { title: "Marketing & Brand", description: "Mengembangkan identitas, komunikasi, serta awareness GCC melalui strategi dan konten yang relevan." },
-    { title: "External Relations", description: "Membangun jejaring, hubungan strategis, dan kesempatan kolaborasi eksternal." },
-    { title: "Product & Revenue", description: "Mendukung keberlanjutan komunitas melalui pengelolaan sumber daya dan pengembangan peluang." },
-    { title: "Program Execution", description: "Memastikan aktivitas dan program terlaksana secara terencana serta terkoordinasi." },
-  ],
-  closing: "One community. Many contributions. Shared growth.",
+    { title: "Human Capital", photo: "humanCapital", description: "Membangun lingkungan internal yang suportif dan mendukung pengembangan anggota." },
+    { title: "Growth & Curriculum", photo: "curriculum", description: "Merancang pembelajaran, latihan kasus, dan evaluasi untuk mendukung peningkatan kemampuan." },
+    { title: "Marketing & Brand", photo: "marketing", description: "Mengembangkan identitas, komunikasi, serta awareness GCC melalui strategi dan konten yang relevan." },
+    { title: "External Relations", photo: "external", description: "Membangun jejaring, hubungan strategis, dan kesempatan kolaborasi eksternal." },
+    { title: "Product & Revenue", photo: "product", description: "Mendukung keberlanjutan komunitas melalui pengelolaan sumber daya dan pengembangan peluang." },
+    { title: "Program Execution", photo: "execution", description: "Memastikan aktivitas dan program terlaksana secara terencana serta terkoordinasi." },
+  ] as const,
 };
 
 export const aboutClosing = {
-  eyebrow: "The Journey Continues",
   title: ["Be Part of Our Growth", "Journey."],
   description: "GCC terus berkembang bersama orang-orang yang ingin belajar, berkontribusi, dan mengembangkan kemampuan untuk menghadapi tantangan baru.",
   actions: [

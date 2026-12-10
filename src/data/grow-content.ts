@@ -1,6 +1,6 @@
 import type { FaqItem } from "../components/content/blocks";
 
-// Copy from the Figma frame "Grow — Mobile" (1. DISCOVER).
+// Copy from the design "Grow — Mobile" (PDF revision, Dec 2026).
 
 export const growHero = {
   title: ["Your Next Step", "Starts Here"],
@@ -10,9 +10,15 @@ export const growHero = {
 };
 
 export const whatComesNext = {
+  eyebrow: "Upcoming Opportunities",
   title: "What Comes Next?",
-  description: "Informasi kesempatan akan ditampilkan setelah terkonfirmasi oleh GCC.",
   card: { title: ["Kesempatan baru", "akan diumumkan"], cta: { label: "Jelajahi program GCC", to: "/programs" } },
+  opportunities: [
+    { tag: "Kompetisi", title: "Business Case Competition", description: "Asah analisis dan presentasi dengan menyelesaikan studi kasus bersama tim." },
+    { tag: "Mentoring", title: "Nongkrong Consultant", description: "Ngobrol santai soal pengalaman kerja, studi kasus, dan jalur karier di consulting." },
+    { tag: "Kepengurusan", title: "Oprec Kepengurusan GCC", description: "Ikut menjalankan kegiatan GCC dan belajar bekerja bareng tim lintas divisi." },
+    { tag: "Kolaborasi", title: "Proyek UMKM", description: "Bantu memetakan tantangan bisnis dan susun rekomendasi bersama tim GCC." },
+  ],
 };
 
 export const keepMoving = {
