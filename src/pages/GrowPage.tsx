@@ -20,7 +20,7 @@ const container = "mx-auto w-full max-w-7xl px-6 md:px-8";
 export default function GrowPage() {
   return (
     <main>
-      <div className="bg-[linear-gradient(to_bottom,#fbfefd,#aaeada_70%,#6cdabf)] pb-11 pt-[68px] md:bg-[linear-gradient(to_bottom,#fbfefd,#aaeada_75%,#fff)] md:pb-20">
+      <div className="bg-[linear-gradient(to_bottom,#fbfefd,#aaeada_70%,#6cdabf)] pb-11 pt-[68px] md:bg-[linear-gradient(to_bottom,#fbfefd,#aaeada_75%,#fff)] md:pb-10">
         <div className={container}>
           <section aria-labelledby="grow-title" className="md:grid md:grid-cols-2 md:items-center md:gap-12">
             <div>
@@ -67,14 +67,14 @@ export default function GrowPage() {
         </div>
       </div>
 
-      <section aria-labelledby="moving-title" className="bg-white py-12 md:py-20">
+      <section aria-labelledby="moving-title" className="bg-white py-12 md:pb-20 md:pt-8">
         <div className={container}>
           <h2 id="moving-title" className="font-display text-[31px] font-bold italic leading-tight text-black md:text-5xl">{keepMoving.title}</h2>
           <p className="mt-4 text-base leading-snug text-black md:text-lg">{keepMoving.description}</p>
           <ol className="relative mt-8 flex max-w-xl flex-col gap-8 md:mt-12 md:grid md:max-w-none md:grid-cols-3 md:gap-8">
-            <span aria-hidden="true" className="absolute hidden bottom-6 left-5 top-6 w-0.5 bg-black md:block md:bottom-auto md:right-[calc((100%-4rem)/3-1.25rem)] md:top-5 md:h-0.5 md:w-auto" />
+            <span aria-hidden="true" className="absolute hidden bottom-6 left-5 top-6 w-0.5 bg-black md:block md:bottom-auto md:right-5 md:top-5 md:h-0.5 md:w-auto" />
             {keepMoving.steps.map((step) => (
-              <li key={step.title} className="relative flex items-start gap-4 after:absolute after:-bottom-7 after:left-[19px] after:top-[46px] after:w-0.5 after:bg-black last:after:hidden md:after:hidden md:flex-col md:gap-0">
+              <li key={step.title} className="relative flex items-start gap-4 after:absolute after:-bottom-7 after:left-[19px] after:top-[46px] after:w-0.5 after:bg-black last:after:hidden md:after:hidden md:flex-col md:gap-0 md:[&:nth-child(3)]:items-center md:[&:nth-child(3)]:text-center md:[&:nth-child(4)]:items-end md:[&:nth-child(4)]:text-right">
                 <StepBadge number={step.number} tone={step.tone === "blue" ? "blue" : step.tone === "teal" ? "teal" : "rose"} className={`relative z-10 h-9 w-11 md:size-10 md:shadow-[0_0_0_8px_white] ${badgeColors[step.tone]}`} />
                 <div className="pt-1.5 md:pt-5">
                   <h3 className="font-brand text-[17px] leading-tight text-black">{step.title}</h3>
