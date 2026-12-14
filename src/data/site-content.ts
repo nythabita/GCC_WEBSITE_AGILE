@@ -34,7 +34,7 @@ export const programs: Program[] = [
   {
     slug: "growthcamp",
     name: "GrowthCamp",
-    href: "/learn/growthcamp",
+    href: "/learn",
     cta: "Explore GrowthCamp",
     badge: "What will you learn?",
     tone: "green",

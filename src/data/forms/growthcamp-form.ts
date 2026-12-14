@@ -8,7 +8,7 @@ export const growthcampForm: FormConfig = {
   slug: "growthcamp",
   programName: "GrowthCamp",
   eyebrow: "Pendaftaran & kesiapan belajar",
-  backTo: "/learn/growthcamp",
+  backTo: "/learn",
   backLabel: "Kembali ke GrowthCamp",
   startBackLabel: "Kembali ke program",
   steps: [
