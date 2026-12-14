@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { PageContainer } from "../content/blocks";
 import CtaLink from "../UI/cta-link";
-import { archiveBatches } from "../../data/learn-community-content";
+import { archiveBatches, sampleReviews } from "../../data/learn-community-content";
 import { Stars } from "./community";
 import FreeClass from "./FreeClass";
 import { formatAverage, ratingStats, readReviews, visible } from "./store";
@@ -9,18 +9,17 @@ import { formatAverage, ratingStats, readReviews, visible } from "./store";
 // Bagian baru halaman Learn: ringkasan rating alumni, kelas gratis, dan arsip GrowthCamp.
 
 // AC 1: rata-rata bintang + jumlah ulasan dari semua batch. Ulasan tersembunyi tidak dihitung.
+// Selama belum ada ulasan asli, tampil rating dari ulasan contoh dengan label "Contoh" (AC 4).
 export function AlumniRating({ className = "" }: { className?: string }) {
-  const { count, average } = ratingStats(archiveBatches.flatMap((batch) => visible(readReviews(batch.id))));
+  const real = ratingStats(archiveBatches.flatMap((batch) => visible(readReviews(batch.id))));
+  const sample = !real.count;
+  const { count, average } = sample ? ratingStats(sampleReviews) : real;
   return (
     <div className={className}>
       <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold text-forest">
-        {count ? (
-          <>
-            <span className="font-display text-[26px] font-bold italic leading-none tracking-normal">{formatAverage(average)}</span>
-            <Stars value={average} />
-            <span>dari {count} ulasan alumni</span>
-          </>
-        ) : <span>Belum ada ulasan alumni</span>}
+        <span className="font-display text-[26px] font-bold italic leading-none tracking-normal">{formatAverage(average)}</span>
+        <Stars value={average} />
+        <span>dari {count} ulasan {sample ? "contoh" : "alumni"}</span>
       </p>
       <Link to="#arsip" className="mt-1.5 inline-block text-sm font-semibold text-teal-deep underline underline-offset-[3px]">Baca ulasan alumni</Link>
     </div>

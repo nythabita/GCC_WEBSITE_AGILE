@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
-import { devSampleChat, freeClass } from "../../data/learn-community-content";
+import { freeClass } from "../../data/learn-community-content";
+import { simChat, simMentor } from "../../data/free-class-sim";
+import SimVideo from "./SimVideo";
 import { LoginPrompt, ReportButton, TextForm } from "./community";
 import { clock, formatDate, newestFirst, usePosts, useViewer, visible } from "./store";
 
 // Kelas gratis: video YouTube + live chat replay ala YouTube (chat muncul saat video sampai di detiknya) + komentar.
-// CATATAN: CSP di vercel.json masih `frame-src 'none'` dan `script-src 'self'`, jadi embed YouTube baru jalan di
-// production setelah Naya menambah youtube-nocookie.com dan youtube.com (area berisiko, tidak diubah di sini).
+// Selama `freeClass.youtubeId` kosong, dipakai video simulasi (SimVideo) beserta chat contohnya. Embed YouTube asli
+// baru jalan di production setelah CSP di vercel.json mengizinkan youtube.com (area berisiko, perlu OK Naya).
 
 type YTPlayer = { getCurrentTime: () => number; destroy: () => void };
 type YTApi = { Player: new (element: HTMLElement, options: { videoId: string; host?: string; playerVars?: Record<string, number | string> }) => YTPlayer };
@@ -47,13 +49,19 @@ function useYouTube(videoId: string) {
 
 export default function FreeClass() {
   const viewer = useViewer();
-  const { host, time } = useYouTube(freeClass.youtubeId);
+  const youtube = useYouTube(freeClass.youtubeId);
+  const [simTime, setSimTime] = useState(0);
+  const onSimTime = useCallback((t: number) => setSimTime(t), []);
+  const simulated = !freeClass.youtubeId;
+  const { host } = youtube;
+  const time = simulated ? simTime : youtube.time;
   const chat = usePosts("free-class-chat");
   const comments = usePosts("free-class-comments");
   const [draft, setDraft] = useState("");
   const list = useRef<HTMLDivElement>(null);
 
-  const samples = import.meta.env.DEV ? devSampleChat.map((item, index) => ({ id: `dev-${index}`, ...item })) : [];
+  // Chat contoh hanya cocok dengan video simulasi, jadi ikut hilang begitu video YouTube asli dipasang.
+  const samples = simulated ? simChat.map((item, index) => ({ id: `sim-${index}`, ...item })) : [];
   const shown = [...samples, ...visible(chat.posts).map((post) => ({ id: post.id, t: post.t ?? 0, name: post.name, text: post.text, mentor: false }))]
     .filter((item) => item.t <= time)
     .sort((a, b) => a.t - b.t)
@@ -72,15 +80,16 @@ export default function FreeClass() {
   return (
     <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-start">
       <div>
-        <div className="aspect-video overflow-hidden rounded-2xl bg-forest">
-          {freeClass.youtubeId ? (
-            <div ref={host} className="size-full" />
-          ) : (
-            <div className="flex size-full items-center justify-center p-6 text-center font-display text-2xl font-bold italic text-white">Video kelas gratis segera hadir</div>
-          )}
-        </div>
+        {simulated ? (
+          <SimVideo onTime={onSimTime} />
+        ) : (
+          <div className="aspect-video overflow-hidden rounded-2xl bg-forest"><div ref={host} className="size-full" /></div>
+        )}
         <h3 className="mt-3 text-base font-bold text-forest md:text-lg">{freeClass.title}</h3>
-        <p className="text-sm text-forest/70">{freeClass.mentor}</p>
+        <div className="mt-2 flex items-center gap-3">
+          <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-berry text-xs font-bold text-white">{simulated ? simMentor.initials : "GC"}</span>
+          <p className="text-sm leading-tight"><b className="font-semibold text-forest">{simulated ? simMentor.name : freeClass.mentor}</b><br /><span className="text-forest/70">{simulated ? simMentor.role : "GrowthCamp"}</span></p>
+        </div>
       </div>
 
       <aside aria-label="Live chat" className="flex h-[380px] flex-col overflow-hidden rounded-xl border border-black/10 bg-white lg:row-span-2 lg:h-[560px]">

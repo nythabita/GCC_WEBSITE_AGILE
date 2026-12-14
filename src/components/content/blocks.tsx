@@ -29,12 +29,21 @@ export function BackLink({ to, children }: { to: string; children: ReactNode }) 
   );
 }
 
-export function ArrowLink({ to, children, variant = "rose", size = "lg", className = "", fullWidth = true }: { to: string; children: ReactNode; className?: string } & Pick<ButtonStyleOptions, "variant" | "size" | "fullWidth">) {
+// arrow="circle": panah ↗ dalam lingkaran (seperti DetailButton) yang berputar ke → saat hover, tap, atau fokus.
+export function ArrowLink({ to, children, variant = "rose", size = "lg", className = "", fullWidth = true, arrow = "line" }: { to: string; children: ReactNode; className?: string; arrow?: "line" | "circle" } & Pick<ButtonStyleOptions, "variant" | "size" | "fullWidth">) {
   return (
-    <CtaLink to={to} variant={variant} size={size} fullWidth={fullWidth} className={`text-base ${className}`}>
+    <CtaLink to={to} variant={variant} size={size} fullWidth={fullWidth} className={`group text-base ${arrow === "circle" ? "gap-3" : ""} ${className}`}>
       {children}
-      <ArrowRight size={16} aria-hidden="true" />
+      {arrow === "circle" ? <CircleArrow /> : <ArrowRight size={16} aria-hidden="true" />}
     </CtaLink>
+  );
+}
+
+export function CircleArrow() {
+  return (
+    <svg viewBox="0 0 16 19" aria-hidden="true" className="size-8 shrink-0 rotate-45 rounded-full border border-current p-2 transition-transform duration-300 ease-linear group-hover:rotate-90 group-focus-visible:rotate-90 group-data-pressed:rotate-90 motion-reduce:transition-none">
+      <path className="fill-current" d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" />
+    </svg>
   );
 }
 
