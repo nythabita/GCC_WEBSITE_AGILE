@@ -41,6 +41,16 @@ export const pageMeta: Record<string, PageMeta> = {
     title: "GrowthCamp",
     description: "GrowthCamp adalah bootcamp intensif GCC untuk membangun fondasi consulting dan problem solving sebelum terjun ke proyek.",
   },
+  // Arsip batch GrowthCamp (id sama dengan archiveBatches di learn-community-content.ts). Ditulis per path supaya
+  // prerender membuat file HTML-nya, jadi tidak perlu rewrite baru di vercel.json.
+  "/learn/growthcamp/arsip/growthcamp-2026": {
+    title: "Arsip GrowthCamp 2026",
+    description: "Materi, dokumentasi, serta rating dan ulasan alumni GrowthCamp 2026.",
+  },
+  "/learn/growthcamp/arsip/growthcamp-2025": {
+    title: "Arsip GrowthCamp 2025",
+    description: "Materi, dokumentasi, serta rating dan ulasan alumni GrowthCamp 2025.",
+  },
   "/apply": {
     title: "Apply",
     description: "Ubah hasil belajar jadi dampak nyata: ikut proyek konsultan lewat GrowthWork, atau ajukan tantangan bisnis UMKM lewat GrowthClient.",

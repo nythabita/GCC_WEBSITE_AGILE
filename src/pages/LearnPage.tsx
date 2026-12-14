@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { logoGrowthCamp } from "../assets/brand";
 import { ArrowLink, Eyebrow, PageContainer } from "../components/content/blocks";
 import { BerryClosing, CardStack, CheckList, FaqSection, Note, Polaroid, SectionHead, Timeline } from "../components/program/sections";
+import { AlumniRating, ArchiveSection, FreeClassSection } from "../components/learn/sections";
 import { competencies, featuredGrowthCamp as camp, learnClosing, learnFaq, learnHero as hero, learningToPractice as practice } from "../data/learn-content";
 
 const competencyIcons = [
@@ -66,7 +67,10 @@ export default function LearnPage() {
                 <img src={logoGrowthCamp} alt="" aria-hidden="true" className="h-auto w-[84px] shrink-0 md:col-start-2 md:row-start-1 md:w-[150px] md:justify-self-end" />
               </span>
             </div>
-            <p className="type-body mt-6 text-forest md:col-start-1 md:row-start-2 md:max-w-xl">{camp.description}</p>
+            <div className="md:col-start-1 md:row-start-2">
+              <p className="type-body mt-6 text-forest md:max-w-xl">{camp.description}</p>
+              <AlumniRating className="mt-4" />
+            </div>
             <div className="md:col-start-2 md:row-span-4 md:row-start-2 md:self-center">
               <Polaroid wide lazy size="md:max-w-[520px]" frame="bg-[#fbf6ee]" src={camp.photo.src} alt={camp.photo.alt} caption={camp.photo.caption} />
             </div>
@@ -89,6 +93,9 @@ export default function LearnPage() {
           </div>
         </PageContainer>
       </section>
+
+      <FreeClassSection />
+      <ArchiveSection />
 
       {/* Soft wave from the white camp section into a mint wash, instead of a flat stripe. */}
       <div aria-hidden="true" className="bg-[#b9eddf] leading-none">

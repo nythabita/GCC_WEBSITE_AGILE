@@ -16,6 +16,7 @@ import GrowthWorkJobPage from "./pages/GrowthWorkJobPage";
 import GrowthWorkApplyPage from "./pages/GrowthWorkApplyPage";
 import GrowthClientPage from "./pages/GrowthClientPage";
 import GrowthCampPage from "./pages/GrowthCampPage";
+import GrowthCampArchivePage from "./pages/GrowthCampArchivePage";
 import LoginPage from "./pages/LoginPage";
 import MyApplicationsPage from "./pages/MyApplicationsPage";
 import ProfilePage from "./pages/ProfilePage";
@@ -77,6 +78,7 @@ export default function App() {
         <Route path="/programs" element={<ProgramsPage />} />
         <Route path="/pilih-program" element={<Navigate to="/assessment" replace />} />
         <Route path="/learn/growthcamp" element={<GrowthCampPage />} />
+        <Route path="/learn/growthcamp/arsip/:batchId" element={<GrowthCampArchivePage />} />
         <Route path="/learn/growthcamp/form" element={<RequireAuth><ProgramForm config={growthcampForm} /></RequireAuth>} />
         <Route path="/apply/growthwork" element={<GrowthWorkPage />} />
         <Route path="/apply/growthwork/:jobId" element={<GrowthWorkJobPage />} />
