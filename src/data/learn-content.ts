@@ -1,28 +1,8 @@
-import type { FaqItem, Step } from "../components/content/blocks";
-import type { CardItem, TitleLines } from "../components/program/sections";
-import { heroPitchingDay } from "../assets/home";
+import type { FaqItem } from "../components/content/blocks";
+import type { TitleLines } from "../components/program/sections";
 import { learnWorkshopPhoto } from "../assets/learn";
 
 // Learn page copy from the "2. PAGE LEARN" Figma export (frame 1); design extract lives in docs/design/learn.
-
-export const learnHero = {
-  eyebrow: "Learn with GCC",
-  title: ["Start Your", "Consulting Journey"] as TitleLines,
-  description: "Bangun cara berpikir terstruktur, pelajari problem solving, dan latih komunikasi melalui proses belajar bersama GCC.",
-  cta: { label: "Lihat GrowthCamp", to: "/learn/growthcamp" },
-  secondary: { label: "Belum yakin? Temukan jalurmu", to: "/assessment" },
-  photo: { src: heroPitchingDay, alt: "Peserta GrowthCamp Pitching Day berfoto bersama", caption: "GrowthCamp Pitching Day" },
-};
-
-export const competencies = {
-  title: "Skills to Start With",
-  description: "Kenali kemampuan yang dilatih dalam proses belajar.",
-  items: [
-    { title: "Critical Thinking", text: "Memahami konteks dan menyusun pertanyaan yang tepat." },
-    { title: "Problem Solving", text: "Memecah masalah dan menyusun alternatif solusi." },
-    { title: "Communication", text: "Menyampaikan analisis dan rekomendasi secara jelas." },
-  ] as CardItem[],
-};
 
 export const featuredGrowthCamp = {
   name: "GrowthCamp",
@@ -35,19 +15,8 @@ export const featuredGrowthCamp = {
   ],
   overviewTitle: "Gambaran pembelajaran",
   overview: ["Think Like a Consultant", "Turn Insights into Solutions", "Take on a Business Case", "Present Your Recommendations"],
-  cta: { label: "Lihat detail GrowthCamp", to: "/learn/growthcamp" },
+  cta: { label: "Daftar GrowthCamp", to: "/learn/growthcamp/form" },
   note: "Jadwal dan ketentuan ditampilkan setelah terkonfirmasi.",
-};
-
-export const learningToPractice = {
-  title: ["From Learning", "to Practice"] as TitleLines,
-  description: "Kenali langkah pengembangan yang dapat kamu jelajahi.",
-  steps: [
-    { number: "01", title: "Bangun fondasi", description: "Pelajari konsep melalui GrowthCamp.", tone: "teal" },
-    { number: "02", title: "Latih penerapan", description: "Gunakan studi kasus dan diskusi untuk melatih analisis.", tone: "rose" },
-    { number: "03", title: "Jelajahi pengalaman proyek", description: "Pelajari GrowthWork dan proses tinjauan kesiapan untuk berkontribusi.", tone: "teal" },
-  ] satisfies Step[],
-  cta: { label: "Kenali GrowthWork", to: "/apply/growthwork" },
 };
 
 // TODO(review): Figma shows only the first answer in full; the other two answers are drafted from the page's own wording.
