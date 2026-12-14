@@ -1,39 +1,8 @@
-import type { Step } from "../components/content/blocks";
-import type { CardItem, LabeledItem, TitleLines } from "../components/program/sections";
+import type { LabeledItem, TitleLines } from "../components/program/sections";
 
-// GrowthCamp program page, from the "2. PAGE LEARN" Figma export (landing frame). Static until the backend is connected.
+// Isi GrowthCamp yang dipakai halaman /learn (gambaran materi, FAQ, penutup). Halaman /learn/growthcamp lama
+// sudah dialihkan ke /learn, jadi bagian lain dari ekspor Figma-nya dihapus.
 const formTo = "/learn/growthcamp/form";
-
-export const campHero = {
-  eyebrow: "Program pembelajaran • Mahasiswa",
-  name: "GrowthCamp",
-  title: ["Build Your", "Consulting Foundation"] as TitleLines,
-  description: "Bootcamp intensif untuk membangun fondasi consulting dan problem solving sebelum mengeksplorasi pengalaman proyek.",
-  cta: { label: "Daftar GrowthCamp", to: formTo },
-  photoCaption: "Sesi belajar bersama GCC",
-};
-
-export const campAbout = {
-  eyebrow: "Tentang program",
-  title: ["Start with the", "Right Foundation"] as TitleLines,
-  description: "GrowthCamp membantu mahasiswa mengenali cara berpikir terstruktur, memahami konteks masalah, dan melatih penyampaian rekomendasi.",
-  cards: [
-    { title: "Untuk siapa?", text: "Mahasiswa yang ingin membangun fondasi consulting dan problem solving." },
-    { title: "Fokus pembelajaran", text: "Critical thinking, analisis masalah, dan komunikasi rekomendasi." },
-    { title: "Arah pengembangan", text: "Bekal untuk mengeksplorasi penerapan keterampilan pada tahap berikutnya." },
-  ] as CardItem[],
-};
-
-export const campPractice = {
-  eyebrow: "Tujuan pembelajaran",
-  title: "What You Will Practice",
-  description: "Kemampuan berikut menjadi fokus latihan selama proses belajar.",
-  items: [
-    { title: "Think Structurally", text: "Memahami konteks, menyusun pertanyaan, dan memecah masalah menjadi bagian yang lebih jelas." },
-    { title: "Develop Solutions", text: "Menghubungkan informasi dengan temuan dan mempertimbangkan alternatif solusi." },
-    { title: "Communicate Clearly", text: "Menyusun alur penyampaian analisis dan rekomendasi yang mudah dipahami." },
-  ] as CardItem[],
-};
 
 export const campInside = {
   eyebrow: "Gambaran materi",
@@ -45,54 +14,6 @@ export const campInside = {
     { title: "Take on a Real Business Case", text: "Gunakan studi kasus untuk melatih penerapan konsep dan analisis bisnis.", extra: { label: "Fokus latihan", text: "Menganalisis kasus pembelajaran dan merumuskan rekomendasi." } },
     { title: "Present and Defend Your Recommendations", text: "Latih alur presentasi serta alasan yang mendukung rekomendasimu.", extra: { label: "Fokus latihan", text: "Memaparkan rekomendasi dan menjawab pertanyaan." } },
   ] as LabeledItem[],
-};
-
-export const campProcess = {
-  eyebrow: "Proses belajar",
-  title: "Learn. Discuss. Practice.",
-  description: "Gabungkan pemahaman konsep dengan latihan penerapan dan komunikasi.",
-  items: [
-    { title: "Pembahasan konsep", text: "Bangun pemahaman dasar sebelum masuk ke studi kasus." },
-    { title: "Diskusi kasus", text: "Bandingkan cara memahami masalah dan alasan di balik alternatif solusi." },
-    { title: "Latihan rekomendasi", text: "Susun dan presentasikan gagasan secara terstruktur." },
-  ] as CardItem[],
-  photoCaption: "Sesi #3 GrowthCamp 2025",
-};
-
-export const campFit = {
-  eyebrow: "Peserta dan komitmen",
-  title: "Is GrowthCamp for You?",
-  description: "Jalur ini dapat kamu pertimbangkan jika ingin mulai membangun fondasi consulting.",
-  points: [
-    "Kamu mahasiswa yang tertarik pada analisis dan pemecahan masalah bisnis.",
-    "Kamu bersedia belajar, berdiskusi, dan mengikuti latihan yang diberikan.",
-    "Kamu siap menyampaikan minat belajar dan komitmen waktu secara jujur.",
-  ],
-  note: "Periksa ketentuan peserta dan komitmen akhir saat informasi program diumumkan.",
-};
-
-export const campPlan = {
-  eyebrow: "Informasi pelaksanaan",
-  title: "Plan Your Participation",
-  description: "Detail berikut akan diperbarui setelah dikonfirmasi oleh GCC.",
-  items: [
-    { title: "Jadwal dan durasi", text: "Belum diumumkan." },
-    { title: "Format dan lokasi", text: "Belum diumumkan." },
-    { title: "Komitmen waktu", text: "Akan dijelaskan bersama jadwal program." },
-    { title: "Biaya program", text: "Belum diumumkan." },
-  ] as CardItem[],
-};
-
-export const campJourney = {
-  eyebrow: "Sebelum mendaftar",
-  title: ["Your Registration", "Journey"] as TitleLines,
-  description: "Formulir membantu GCC memahami kebutuhan dan kesiapan belajarmu.",
-  steps: [
-    { number: "01", title: "Isi profil dasar", description: "Lengkapi nama, kontak, dan informasi pendidikan yang diminta.", tone: "teal" },
-    { number: "02", title: "Ceritakan tujuan belajar", description: "Sampaikan minat, motivasi, gambaran kemampuan awal, dan komitmen waktu.", tone: "teal" },
-    { number: "03", title: "Tinjau kembali isian", description: "Periksa jawaban dan ubah informasi yang perlu diperbaiki sebelum mengirim pengajuan.", tone: "rose" },
-  ] as Step[],
-  note: "Pengisian berfokus pada minat dan kesiapan belajar.",
 };
 
 // TODO(review): Figma shows only the first answer in full; the other three answers are drafted from the page's own wording.

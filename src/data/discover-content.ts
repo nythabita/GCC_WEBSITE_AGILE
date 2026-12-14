@@ -46,7 +46,7 @@ export const discoverPrograms: DiscoverProgram[] = [
       "Bootcamp yang membantu peserta membangun fondasi consulting melalui pembelajaran terstruktur, latihan business case, dan pengembangan kemampuan analytical thinking serta problem-solving.",
     ],
     tags: ["Structured Learning", "Business Case Practice", "Consulting Fundamentals"],
-    cta: { label: "Lihat Detail GrowthCamp", to: "/learn/growthcamp" },
+    cta: { label: "Lihat GrowthCamp", to: "/learn" },
   },
   {
     slug: "growthwork",
@@ -103,7 +103,7 @@ export const discoverJourney = {
     { number: "02", title: "Develop", description: "Kembangkan kemampuan melalui latihan kasus, feedback, mentoring, dan evaluasi berkelanjutan.", tone: "azure" },
     { number: "03", title: "Explore", description: "Kenali peluang kompetisi, kolaborasi, dan pengalaman praktis yang sesuai dengan kesiapan yang telah dibangun.", tone: "rose" },
   ] as const,
-  cta: { label: "Explore GrowthCamp", to: "/learn/growthcamp" },
+  cta: { label: "Explore GrowthCamp", to: "/learn" },
 };
 
 export const discoverImpact = {
@@ -130,7 +130,7 @@ export const assessmentHero = {
 };
 
 export const assessmentOptions = [
-  { number: "01", question: ["Want to learn?"], link: { label: "Jelajahi GrowthCamp", to: "/learn/growthcamp" }, tone: "berry" },
+  { number: "01", question: ["Want to learn?"], link: { label: "Jelajahi GrowthCamp", to: "/learn" }, tone: "berry" },
   { number: "02", question: ["Want to participate in", "real Projects?"], link: { label: "Jelajahi GrowthWork", to: "/apply/growthwork" }, tone: "white" },
   { number: "03", question: ["Want to solve business", "challenges?"], link: { label: "Jelajahi GrowthClient", to: "/apply/growthclient" }, tone: "green" },
 ] as const;

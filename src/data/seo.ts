@@ -37,9 +37,11 @@ export const pageMeta: Record<string, PageMeta> = {
     title: "Learn",
     description: "Bangun fondasi consulting: cara berpikir terstruktur, problem solving, dan komunikasi rekomendasi bersama GCC.",
   },
+  // Halaman lama, sekarang dialihkan ke /learn (App.tsx). Tetap ditulis supaya file HTML-nya ada untuk link lama.
   "/learn/growthcamp": {
     title: "GrowthCamp",
     description: "GrowthCamp adalah bootcamp intensif GCC untuk membangun fondasi consulting dan problem solving sebelum terjun ke proyek.",
+    noindex: true,
   },
   // Arsip batch GrowthCamp (id sama dengan archiveBatches di learn-community-content.ts). Ditulis per path supaya
   // prerender membuat file HTML-nya, jadi tidak perlu rewrite baru di vercel.json.

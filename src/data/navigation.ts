@@ -5,7 +5,7 @@ export type NavItem = { label: string; path: string; children?: NavChild[] };
 // Learn, Apply and Grow are the stages of the journey. There is no separate Home page any more.
 export const navigation: NavItem[] = [
   { label: "Discover", path: "/" },
-  { label: "Learn", path: "/learn", children: [{ label: "GrowthCamp", path: "/learn/growthcamp" }] },
+  { label: "Learn", path: "/learn" },
   {
     label: "Apply",
     path: "/apply",
