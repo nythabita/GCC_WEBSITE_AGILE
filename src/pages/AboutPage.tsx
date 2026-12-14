@@ -15,7 +15,7 @@ import { aboutClosing, aboutHero, ourImpact, ourJourney, ourPeople, ourPurpose, 
 
 const ink = "text-[#24272b]";
 const container = "mx-auto w-full max-w-7xl px-6 md:px-10";
-const sectionTitle = `font-display text-[34px] font-bold italic leading-[1.15] md:text-[52px] ${ink}`;
+const sectionTitle = ink;
 
 const valueStyles = {
   green: { card: "bg-brand-green text-white", Icon: ArrowUpRight },
@@ -62,11 +62,11 @@ function Hero() {
       <div className={`${container} pb-16 pt-10 md:pb-20 md:pt-20`}>
         <div className="md:grid md:grid-cols-[5fr_6fr] md:items-center md:gap-14">
           <div>
-            <h1 id="about-title" className="font-display text-[34px] font-bold leading-[1.2] text-white md:text-[60px] md:leading-[1.1]">
+            <h1 id="about-title" className="type-h1 text-white">
               <Lines lines={aboutHero.title} />
               <span className="block text-[#00ff6a]">{aboutHero.accent}</span>
             </h1>
-            <p className="mt-8 font-brand text-base leading-[1.6] text-white md:max-w-lg md:text-lg">{aboutHero.description}</p>
+            <p className="mt-8 type-body text-white md:max-w-lg">{aboutHero.description}</p>
           </div>
           <div className="mt-8 rounded-[20px] border border-[#e6e1d6] bg-white p-3 shadow-[0_10px_30px_rgba(0,0,0,0.08)] md:mt-0 md:p-4">
             <img src={heroGroup} alt="Anggota GCC berfoto bersama di sebuah kafe" className="block aspect-[16/9] w-full rounded-xl object-cover" />
@@ -85,11 +85,11 @@ function WhoWeAre() {
   return (
     <section aria-labelledby="who-title" className="overflow-hidden bg-white">
       <div className={`${container} pt-12 md:pt-24`}>
-        <h2 id="who-title" className={`font-display text-[54px] font-bold leading-none md:text-[80px] ${ink}`}>{whoWeAre.title}</h2>
-        <p className={`mt-2 pl-2 font-brand text-base md:pl-1 md:text-2xl ${ink}`}>{whoWeAre.subtitle}</p>
+        <h2 id="who-title" className={`type-h2 ${ink}`}>{whoWeAre.title}</h2>
+        <p className={`mt-2 pl-2 font-body text-base font-semibold md:pl-1 md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
 
         <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-12 md:grid md:grid-cols-[7fr_5fr] md:items-end md:gap-10">
-          <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-[15px] leading-[1.45] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
+          <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-base leading-[1.45] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
             {whoWeAre.paragraph}
           </p>
           <img
@@ -112,7 +112,7 @@ function Journey() {
   return (
     <section aria-labelledby="journey-title" className="bg-white">
       <div className={`${container} pb-16 pt-16 md:pb-24 md:pt-32`}>
-        <h2 id="journey-title" className={`text-center ${sectionTitle}`}><Lines lines={ourJourney.title} /></h2>
+        <h2 id="journey-title" className={`type-h2 text-center ${sectionTitle}`}><Lines lines={ourJourney.title} /></h2>
 
         <div className="mt-10 md:mt-16 md:grid md:grid-cols-2 md:items-center md:gap-16">
           <ol className="flex flex-col">
@@ -123,8 +123,8 @@ function Journey() {
                 )}
                 <span aria-hidden="true" className="absolute left-0 top-[4px] size-[26px] rounded-full bg-brand-green md:size-[30px]" />
                 <p className="font-sub text-[25px] font-bold leading-tight text-crimson md:text-[32px]">{item.year}</p>
-                <h3 className={`mt-2 max-w-[260px] font-display text-[22px] font-bold leading-[1.3] md:max-w-md md:text-[26px] ${ink}`}>{item.title}</h3>
-                <p className={`mt-3 text-[15px] leading-[1.6] md:text-base ${ink}`}>{item.description}</p>
+                <h3 className={`type-h3 mt-2 max-w-[260px] md:max-w-md ${ink}`}>{item.title}</h3>
+                <p className={`mt-3 text-base leading-[1.6] md:text-base ${ink}`}>{item.description}</p>
               </li>
             ))}
           </ol>
@@ -146,21 +146,21 @@ function Purpose() {
   return (
     <section aria-labelledby="purpose-title" className="bg-white">
       <div className={`${container} pb-16 pt-12 md:pb-24 md:pt-16`}>
-        <h2 id="purpose-title" className={`text-center ${sectionTitle}`}><Lines lines={ourPurpose.title} /></h2>
+        <h2 id="purpose-title" className={`type-h2 text-center ${sectionTitle}`}><Lines lines={ourPurpose.title} /></h2>
 
         <div className="mt-8 flex flex-col gap-8 md:mt-14 md:grid md:grid-cols-[5fr_7fr] md:items-start md:gap-8">
           <div ref={revealRef} className="rounded-[28px] border border-[#24272b] bg-paper-soft px-5 pb-8 pt-6 md:sticky md:top-28 md:px-10 md:py-10">
-            <p className={`text-sm font-semibold ${ink}`}>{ourPurpose.visionLabel}</p>
+            <p className={`text-base font-semibold ${ink}`}>{ourPurpose.visionLabel}</p>
             <p className={`mt-4 font-sub text-[23px] font-bold leading-[1.43] md:text-[30px] ${ink}`}>{ourPurpose.vision}</p>
           </div>
           <div ref={revealRef} className="rounded-[28px] border border-[#24272b] bg-paper-soft px-5 pb-8 pt-10 md:px-10 md:py-10">
-            <h3 className={`text-sm font-semibold ${ink}`}>{ourPurpose.missionLabel}</h3>
+            <h3 className={`type-title ${ink}`}>{ourPurpose.missionLabel}</h3>
             <ol className="mt-6 flex flex-col gap-7 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-8">
               {ourPurpose.missions.map((mission, index) => (
                 <li key={mission.title} className="md:last:col-span-2">
                   <span className={`block text-center text-sm font-semibold md:text-left ${ink}`}>{String(index + 1).padStart(2, "0")}</span>
-                  <h4 className={`mt-1 font-sub text-[17px] font-bold leading-[1.35] md:text-lg ${ink}`}>{mission.title}</h4>
-                  <p className={`mt-2 text-[15px] leading-[1.6] ${ink}`}>{mission.description}</p>
+                  <h4 className={`type-title mt-1 ${ink}`}>{mission.title}</h4>
+                  <p className={`mt-2 text-base leading-[1.6] ${ink}`}>{mission.description}</p>
                 </li>
               ))}
             </ol>
@@ -175,7 +175,7 @@ function Values() {
   return (
     <section aria-labelledby="values-title" className="bg-white">
       <div className={`${container} pb-16 pt-8 md:pb-24 md:pt-12`}>
-        <h2 id="values-title" className={`text-center ${sectionTitle}`}><Lines lines={ourValues.title} /></h2>
+        <h2 id="values-title" className={`type-h2 text-center ${sectionTitle}`}><Lines lines={ourValues.title} /></h2>
         <p className={`mx-auto mt-3 max-w-3xl text-center font-sub text-base font-bold leading-[1.6] md:mt-6 md:text-lg ${ink}`}>{ourValues.description}</p>
         <ul className="mt-6 flex flex-col gap-4 md:mt-12 md:grid md:grid-cols-3 md:gap-6">
           {ourValues.values.map((value) => {
@@ -184,9 +184,9 @@ function Values() {
               <li ref={revealRef} key={value.title} className={`rounded-[20px] px-[18px] pb-7 pt-6 md:px-8 md:pb-10 md:pt-8 ${card}`}>
                 <div className="flex items-center gap-6">
                   <Icon size={28} strokeWidth={1.6} aria-hidden="true" />
-                  <h3 className="font-sub text-lg font-bold uppercase">{value.title}</h3>
+                  <h3 className="type-title uppercase">{value.title}</h3>
                 </div>
-                <p className="mt-4 text-[15px] font-semibold leading-[1.6] md:text-base">{value.description}</p>
+                <p className="mt-4 text-base font-semibold leading-[1.6] md:text-base">{value.description}</p>
               </li>
             );
           })}
@@ -201,7 +201,7 @@ function StatCard({ value, label, wide = false, tall = false }: { value: string;
   return (
     <li ref={revealRef} className={`flex flex-col items-center justify-center rounded-xl bg-rose px-3 py-4 text-center text-white md:min-h-[150px] ${tall ? "min-h-[168px]" : "min-h-[106px]"} ${wide ? "col-span-2 md:col-span-1" : ""}`}>
       <span className={`font-display font-bold italic leading-none md:text-[64px] ${tall ? "text-[60px]" : "text-[50px]"}`}><CountUp value={value} /></span>
-      <span className="mt-2 font-display text-base font-bold leading-tight md:text-lg">{label}</span>
+      <span className="mt-2 font-body text-base font-semibold leading-tight md:text-lg">{label}</span>
     </li>
   );
 }
@@ -211,23 +211,23 @@ function Impact() {
   return (
     <section aria-labelledby="impact-title" className="bg-white">
       <div className={`${container} pb-16 pt-8 md:pb-24 md:pt-12`}>
-        <h2 id="impact-title" className={`text-center font-display font-bold italic ${ink}`}>
-          <span className="block text-[27px] leading-tight md:text-[44px]">{ourImpact.title}</span>
-          <span className="block text-[56px] leading-[1.05] md:text-[96px]">{ourImpact.accent}</span>
+        <h2 id="impact-title" className={`type-h2 text-center ${ink}`}>
+          <span className="block">{ourImpact.title}</span>
+          <span className="block">{ourImpact.accent}</span>
         </h2>
         <p className={`mt-6 text-base font-semibold leading-[1.6] md:mx-auto md:max-w-3xl md:text-center md:text-lg ${ink}`}>{ourImpact.description}</p>
 
         <div className="mt-12 md:mt-16 md:grid md:grid-cols-[3fr_2fr] md:gap-12">
           <div>
-            <h3 className={`whitespace-nowrap text-center font-sub text-[20px] font-bold md:text-[26px] ${ink}`}>{mentorship.title}</h3>
-            <p className={`mt-4 text-center text-sm font-semibold ${ink}`}>{mentorship.year}</p>
+            <h3 className={`type-title whitespace-nowrap text-center ${ink}`}>{mentorship.title}</h3>
+            <p className={`mt-4 text-center text-base font-semibold ${ink}`}>{mentorship.year}</p>
             <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
               {mentorship.stats.map((stat, index) => <StatCard key={stat.label} {...stat} wide={index === 2} />)}
             </ul>
           </div>
           <div className="mt-20 md:mt-0">
-            <h3 className={`text-center font-sub text-[22px] font-bold md:text-[26px] ${ink}`}>{team.title}</h3>
-            <p className={`mt-4 text-center text-sm font-semibold ${ink}`}>{team.year}</p>
+            <h3 className={`type-title text-center ${ink}`}>{team.title}</h3>
+            <p className={`mt-4 text-center text-base font-semibold ${ink}`}>{team.year}</p>
             <p className={`mt-4 text-base leading-[1.6] md:hidden ${ink}`}>{team.description}</p>
             <ul className="mt-8 grid grid-cols-2 gap-5 md:mt-6 md:gap-4">
               {team.stats.map((stat) => <StatCard key={stat.label} {...stat} tall />)}
@@ -252,17 +252,17 @@ function Winners() {
     <section aria-labelledby="winners-title" className="overflow-hidden bg-white">
       <div className={`${container} md:grid md:grid-cols-[5fr_6fr] md:items-center md:gap-10`}>
         <div>
-          <h2 id="winners-title" className={`font-display text-[32px] font-bold leading-[1.1] md:text-[52px] ${ink}`}><Lines lines={ourWinners.title} /></h2>
+          <h2 id="winners-title" className={`type-h2 ${ink}`}><Lines lines={ourWinners.title} /></h2>
           <div className="relative mx-auto mt-14 w-fit px-6 md:mx-0 md:mt-12 md:px-8">
             <img src={starA} alt="" aria-hidden="true" className="absolute -top-6 left-0 w-10 -rotate-12 md:w-12" />
             <p className="font-display text-[34px] font-bold italic leading-none text-black md:text-[48px]">{ourWinners.heading}</p>
             <img src={starB} alt="" aria-hidden="true" className="absolute -bottom-5 right-0 w-10 rotate-12 md:w-12" />
           </div>
-          <ul className="mt-10 hidden flex-col gap-5 md:flex">
+          <ul className="mt-10 flex flex-col gap-5">
             {ourWinners.winners.map((winner) => (
               <li key={winner.name} className="border-l-4 border-sun pl-5">
                 <p className={`font-display text-2xl font-bold ${ink}`}>{winner.name}</p>
-                <p className="mt-1 font-sub text-sm font-semibold text-[#42474b]">{winner.award} · {winner.event}</p>
+                <p className="mt-1 font-sub text-base font-semibold text-[#42474b]">{winner.award} · {winner.event}</p>
               </li>
             ))}
           </ul>
@@ -283,8 +283,8 @@ function Winners() {
                 className={`absolute w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#8f8f8f]/85 px-2 py-2.5 text-center text-white md:rounded-2xl md:py-3 ${winnerLayout[index].label}`}
               >
                 <span className="block font-display text-[17px] font-bold leading-tight text-[#ffe36e] md:text-2xl">{winner.name}</span>
-                <span className="block whitespace-nowrap font-sub text-[7px] font-bold leading-snug md:text-[10px]">{winner.award}</span>
-                <span className="block whitespace-nowrap font-sub text-[7px] font-bold leading-snug md:text-[10px]">{winner.event}</span>
+                <span className="hidden font-sub text-sm font-bold leading-snug md:block">{winner.award}</span>
+                <span className="hidden font-sub text-sm font-bold leading-snug md:block">{winner.event}</span>
               </figcaption>
             </figure>
           ))}
@@ -303,7 +303,7 @@ function People() {
     <section aria-labelledby="people-title" className="mt-14 bg-brand-green md:mt-20">
       <div className="bg-[linear-gradient(to_bottom,#53d4b4,#2ecba4)] pb-14 pt-12 md:pb-20 md:pt-20">
         <div className={container}>
-          <h2 id="people-title" className="text-center font-display text-[34px] font-bold italic leading-tight text-white md:text-[56px]">{ourPeople.title}</h2>
+          <h2 id="people-title" className="type-h2 text-center text-white">{ourPeople.title}</h2>
           <div className="relative mx-auto mt-10 w-[71%] max-w-[640px] md:mt-14">
             <Sparkle className="-right-[14%] -top-[10%] w-[22%]" />
             <div className="bg-white p-[3.6%] pb-[11%]">
@@ -319,8 +319,8 @@ function People() {
           <li key={division.title} className="relative isolate flex min-h-[160px] flex-col items-center justify-center overflow-hidden px-4 py-6 text-center md:min-h-[260px] md:px-8">
             <img src={divisionPhotos[division.photo]} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 -z-20 size-full object-cover" />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[#2ecba4]/80" />
-            <h3 className="font-display text-[30px] font-bold italic leading-tight text-white md:text-[34px]">{division.title}</h3>
-            <p className="mt-2 max-w-[340px] font-brand text-base leading-[1.6] text-white">{division.description}</p>
+            <h3 className="type-h3 text-white">{division.title}</h3>
+            <p className="mt-2 max-w-[340px] type-body text-white">{division.description}</p>
           </li>
         ))}
       </ul>
@@ -334,14 +334,14 @@ function Closing() {
   return (
     <section aria-labelledby="closing-title" className="bg-citron">
       <div className={`${container} pb-14 pt-16 text-center md:py-24`}>
-        <h2 id="closing-title" className={`font-display text-[34px] font-bold leading-[1.25] md:text-[52px] ${ink}`}><Lines lines={aboutClosing.title} /></h2>
+        <h2 id="closing-title" className={`type-h2 ${ink}`}><Lines lines={aboutClosing.title} /></h2>
         <p className="mx-auto mt-8 max-w-2xl text-base font-semibold leading-[1.6] text-black md:text-lg">{aboutClosing.description}</p>
         <div className="mx-auto mt-8 flex max-w-xl flex-col gap-3 md:mt-10 md:flex-row md:justify-center md:gap-4">
-          <CtaLink to={aboutClosing.actions[0].to} variant="rose" size="lg" fullWidth className="min-h-[52px] !border-crimson !bg-crimson text-[15px] font-bold hover:!border-crimson-hover hover:!bg-crimson-hover md:w-auto md:px-10">
+          <CtaLink to={aboutClosing.actions[0].to} variant="rose" size="lg" fullWidth className="min-h-[52px] !border-crimson !bg-crimson text-base font-bold hover:!border-crimson-hover hover:!bg-crimson-hover md:w-auto md:px-10">
             {aboutClosing.actions[0].label}
             <ArrowRight size={18} aria-hidden="true" />
           </CtaLink>
-          <CtaLink to={aboutClosing.actions[1].to} variant="white" size="lg" fullWidth className={`min-h-[52px] !border-brand-green text-[15px] font-bold md:w-auto md:px-10 ${ink}`}>
+          <CtaLink to={aboutClosing.actions[1].to} variant="white" size="lg" fullWidth className={`min-h-[52px] !border-brand-green text-base font-bold md:w-auto md:px-10 ${ink}`}>
             {aboutClosing.actions[1].label}
           </CtaLink>
         </div>

@@ -13,7 +13,7 @@ import type { ApplicationAutofill, ApplicationReceipt } from "../../lib/gcc-api"
 // Config-driven multi-step form (see ./types.ts). Mobile-first, one column; desktop keeps a centred 2xl column.
 
 const inputBase = "block w-full rounded-xl border border-line/70 bg-white px-4 text-sm font-semibold text-forest placeholder:font-normal placeholder:text-[#767f7b] focus:border-brand-blue disabled:opacity-60";
-const optionClass = "flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border border-line/70 bg-white px-4 py-3 text-[15px] font-semibold leading-[23px] text-forest has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
+const optionClass = "flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border border-line/70 bg-white px-4 py-3 text-base font-semibold leading-[23px] text-forest has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
 const numberWords: Record<number, string> = { 1: "satu", 2: "dua", 3: "tiga", 4: "empat" };
 
 type Flat = Exclude<Field, { type: "group" }>;
@@ -62,9 +62,9 @@ function FieldBlock({ id, label, required, hint, error, children, as = "label", 
   return (
     <div className={sub ? "mt-6" : "mt-[26px]"}>
       {as === "legend" ? <legend className={`${labelClass} float-left w-full`}>{text}</legend> : <label htmlFor={id} className={labelClass}>{text}</label>}
-      {hint && <p id={`${id}-hint`} className="mt-3 clear-both text-[13px] font-semibold leading-5 text-forest/80">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-3 clear-both text-base font-semibold leading-5 text-forest/80">{hint}</p>}
       <div className={`clear-both ${sub ? "mt-3" : "mt-5"}`}>{children}</div>
-      {error && <p id={`${id}-error`} role="alert" className="mt-2 text-[13px] font-semibold text-berry">{error}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="mt-2 text-base font-semibold text-berry">{error}</p>}
     </div>
   );
 }
@@ -123,7 +123,7 @@ function Textarea({ field, answers, set, error, sub = false, valueKey, label }: 
         data-field={key}
         className={`${inputBase} min-h-[124px] resize-y py-4 leading-5 ${error ? "!border-berry" : ""}`}
       />
-      {field.maxWords && <p className={`mt-2 text-right text-xs font-semibold ${words > field.maxWords ? "text-berry" : "text-forest"}`}>{words} / {field.maxWords} kata</p>}
+      {field.maxWords && <p className={`mt-2 text-right text-base font-semibold ${words > field.maxWords ? "text-berry" : "text-forest"}`}>{words} / {field.maxWords} kata</p>}
     </FieldBlock>
   );
 }
@@ -188,8 +188,8 @@ function InfoCard({ title, text }: { title?: string; text: string }) {
     <div role="note" className="mt-8 flex gap-3 rounded-2xl bg-white p-5 text-forest">
       <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-blue" />
       <div>
-        {title && <p className="text-[13px] font-bold">{title}</p>}
-        <p className={`${title ? "mt-2" : ""} text-[13px] font-semibold leading-5`}>{text}</p>
+        {title && <p className="text-base font-bold">{title}</p>}
+        <p className={`${title ? "mt-2" : ""} text-base font-semibold leading-5`}>{text}</p>
       </div>
     </div>
   );
@@ -243,11 +243,11 @@ function FieldView({ field, answers, set, errors, sub = false }: { field: Field;
       return (
         <div className="mt-8" data-field={field.id}>
           <p className="text-base font-semibold leading-6 text-forest">{field.label}{marksRequired(field) && <Req />}</p>
-          <label htmlFor={id} className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-line/70 bg-white p-4 text-[15px] font-semibold leading-[23px] text-forest">
+          <label htmlFor={id} className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-line/70 bg-white p-4 text-base font-semibold leading-[23px] text-forest">
             <input id={id} type="checkbox" checked={answers[field.id] === "yes"} onChange={(event) => set(field.id, event.target.checked ? "yes" : "")} aria-invalid={errors[field.id] ? true : undefined} className="mt-1 size-5 shrink-0 accent-brand-green" />
             {field.text}
           </label>
-          {errors[field.id] && <p role="alert" className="mt-2 text-[13px] font-semibold text-berry">{errors[field.id]}</p>}
+          {errors[field.id] && <p role="alert" className="mt-2 text-base font-semibold text-berry">{errors[field.id]}</p>}
         </div>
       );
     }
@@ -255,7 +255,7 @@ function FieldView({ field, answers, set, errors, sub = false }: { field: Field;
       return (
         <fieldset className="mt-8" data-field={field.id}>
           <legend className="text-base font-semibold leading-6 text-forest">{field.label}{marksRequired(field) && <Req />}</legend>
-          {field.hint && <p className="mt-2 text-[13px] font-semibold text-forest/80">{field.hint}</p>}
+          {field.hint && <p className="mt-2 text-base font-semibold text-forest/80">{field.hint}</p>}
           {field.fields.map((item) => <FieldView key={item.id} sub field={item} answers={answers} set={set} errors={errors} />)}
         </fieldset>
       );
@@ -267,11 +267,11 @@ const allFieldsOf = (config: FormConfig) => config.steps.flatMap((step) => flatt
 function AutofillOffer({ source, withStudy, onUse, onDismiss }: { source: string; withStudy: boolean; onUse: () => void; onDismiss: () => void }) {
   return (
     <div role="region" aria-label="Saran pengisian otomatis" className="mt-8 rounded-2xl bg-white p-5 text-forest">
-      <p className="text-[13px] font-bold">Pakai data dari pengajuan {source}?</p>
-      <p className="mt-2 text-[13px] font-semibold leading-5">Kami dapat mengisi data kontak{withStudy ? " dan data studi" : ""} yang belum kamu isi. Kamu tetap bisa mengubahnya.</p>
+      <p className="text-base font-bold">Pakai data dari pengajuan {source}?</p>
+      <p className="mt-2 text-base font-semibold leading-5">Kami dapat mengisi data kontak{withStudy ? " dan data studi" : ""} yang belum kamu isi. Kamu tetap bisa mengubahnya.</p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={onUse} className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-[15px]" })}>Pakai data ini</button>
-        <button type="button" onClick={onDismiss} className={buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-[15px]" })}>Isi manual</button>
+        <button type="button" onClick={onUse} className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-base" })}>Pakai data ini</button>
+        <button type="button" onClick={onDismiss} className={buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-base" })}>Isi manual</button>
       </div>
     </div>
   );
@@ -280,12 +280,12 @@ function AutofillOffer({ source, withStudy, onUse, onDismiss }: { source: string
 function Progress({ labels, current }: { labels: string[]; current: number }) {
   return (
     <div className="mt-6">
-      <p className="font-ui text-[11px] font-bold uppercase text-forest">Langkah {current + 1} dari {labels.length}</p>
+      <p className="font-ui text-sm font-bold uppercase text-forest">Langkah {current + 1} dari {labels.length}</p>
       <ol className="mt-5 grid grid-cols-5 gap-2">
         {labels.map((label, index) => (
           <li key={label} aria-current={index === current ? "step" : undefined}>
             <span aria-hidden="true" className={`block h-1 rounded-full ${index <= current ? "bg-brand-green" : "bg-sage"}`} />
-            <span className={`mt-3 block text-[10px] leading-none text-forest ${index === current ? "font-bold" : "font-semibold"}`}>{label}</span>
+            <span className={`mt-3 block text-sm leading-none text-forest ${index === current ? "font-bold" : "font-semibold"}`}>{label}</span>
           </li>
         ))}
       </ol>
@@ -293,7 +293,7 @@ function Progress({ labels, current }: { labels: string[]; current: number }) {
   );
 }
 
-const outlineButton = buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-[15px]" });
+const outlineButton = buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-base" });
 
 export default function ProgramForm({ config }: { config: FormConfig }) {
   const { session, services } = useAuth();
@@ -446,8 +446,8 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
   };
   if (!session || !services || !isProgramSlug(config.slug)) return <main className="page-container py-16"><p role="alert">Layanan pengajuan belum tersedia.</p></main>;
   if (checking) return <main className="page-container py-16"><p role="status">Memeriksa pengajuan…</p></main>;
-  if (saved) return <main className="page-container py-16 text-forest"><h1 className="font-display text-4xl">Pengajuan {config.programName} tersimpan</h1><p className="mt-5">Jawaban Anda sudah tersimpan. Konfirmasi ini merupakan bukti pengajuan, bukan keputusan penerimaan peserta atau persetujuan proyek.</p><dl className="mt-6 break-words"><dt>Nomor pengajuan</dt><dd>{saved.id}</dd><dt className="mt-3">Diterima sistem</dt><dd>{new Date(saved.submitted_at).toLocaleString('id-ID')}</dd></dl><CtaLink to="/pengajuan" variant="berry" size="lg" fullWidth className="mt-8 text-[15px]">Lihat jawaban saya</CtaLink><Link to={config.backTo} className={`${outlineButton} mt-3`}>{config.backLabel}</Link></main>;
-  if (requestError && stage === 0) return <main className="page-container py-16"><h1 className="font-display text-3xl">Pengajuan {config.programName}</h1><p role="alert" className="mt-4">{requestError}</p><button type="button" onClick={() => {setChecking(true);setRequestError('');setRetry(x => x + 1);}} className={`${outlineButton} mt-5`}>Coba lagi</button></main>;
+  if (saved) return <main className="page-container py-16 text-forest"><h1 className="type-h1">Pengajuan {config.programName} tersimpan</h1><p className="mt-5">Jawaban Anda sudah tersimpan. Konfirmasi ini merupakan bukti pengajuan, bukan keputusan penerimaan peserta atau persetujuan proyek.</p><dl className="mt-6 break-words"><dt>Nomor pengajuan</dt><dd>{saved.id}</dd><dt className="mt-3">Diterima sistem</dt><dd>{new Date(saved.submitted_at).toLocaleString('id-ID')}</dd></dl><CtaLink to="/pengajuan" variant="berry" size="lg" fullWidth className="mt-8 text-base">Lihat jawaban saya</CtaLink><Link to={config.backTo} className={`${outlineButton} mt-3`}>{config.backLabel}</Link></main>;
+  if (requestError && stage === 0) return <main className="page-container py-16"><h1 className="type-h1">Pengajuan {config.programName}</h1><p role="alert" className="mt-4">{requestError}</p><button type="button" onClick={() => {setChecking(true);setRequestError('');setRetry(x => x + 1);}} className={`${outlineButton} mt-5`}>Coba lagi</button></main>;
 
   return (
     <main className="bg-[#f3faf8] pb-12 pt-[33px] tracking-[0.02em] md:pb-20">
@@ -455,29 +455,29 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
         <BackLink to={config.backTo}>{config.backLabel}</BackLink>
         <Eyebrow className="mt-5">{config.eyebrow}</Eyebrow>
         <p className="mt-5 font-brand text-[30px] leading-none tracking-normal text-forest">{config.programName}</p>
-        <h1 ref={heading} tabIndex={-1} className="mt-5 font-display font-bold italic leading-[1.1] tracking-normal text-forest focus:outline-none">
+        <h1 ref={heading} tabIndex={-1} className="type-h1 mt-5 text-forest focus:outline-none">
           {title.length === 2 ? (
             <>
-              <span className="block text-[31px]">{title[0]}</span>
-              <span className="block text-[43px]">{title[1]}</span>
+              <span className="block">{title[0]}</span>
+              <span className="block">{title[1]}</span>
             </>
           ) : (
-            <span className="block text-[43px]">{title[0]}</span>
+            <span className="block">{title[0]}</span>
           )}
         </h1>
         <p className="-mr-2.5 mt-3 text-base font-semibold leading-6 text-forest md:mr-0">{head.description}</p>
 
         <Progress labels={labels} current={stage} />
-        <p className="mt-8 text-[13px] font-semibold text-forest">Tanda <span className="text-berry">*</span> menunjukkan pertanyaan wajib.</p>
+        <p className="mt-8 text-base font-semibold text-forest">Tanda <span className="text-berry">*</span> menunjukkan pertanyaan wajib.</p>
 
         {stage < reviewIndex && (
           <form noValidate onSubmit={(event) => { event.preventDefault(); goNext(); }}>
-            {errors._form && <p role="alert" className="mt-5 text-sm text-berry">{errors._form}</p>}
-            {stage === 0 && prefill.filled.length > 0 && <p className="mt-5 text-[13px] font-semibold leading-5 text-forest/80">Kami mengisi {prefill.filled.join(" dan ")} dari akun Google Anda. Silakan ubah jika perlu.</p>}
+            {errors._form && <p role="alert" className="mt-5 text-base text-berry">{errors._form}</p>}
+            {stage === 0 && prefill.filled.length > 0 && <p className="mt-5 text-base font-semibold leading-5 text-forest/80">Kami mengisi {prefill.filled.join(" dan ")} dari akun Google Anda. Silakan ubah jika perlu.</p>}
             {stage === 0 && suggestion && <AutofillOffer source={formConfigs[suggestion.sourceProgram].programName} withStudy={"university" in suggestion.answers} onUse={applySuggestion} onDismiss={() => setSuggestion(null)} />}
             {stepAt(stage)!.fields.map((field) => <FieldView key={field.id} field={field} answers={answers} set={set} errors={errors} />)}
             <div className="mt-10 flex flex-col gap-3">
-              <button type="submit" className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-[15px]" })}>
+              <button type="submit" className={buttonStyles({ variant: "berry", size: "lg", fullWidth: true, className: "text-base" })}>
                 {stepAt(stage)!.nextLabel ?? "Lanjut"}
                 {arrow}
               </button>
@@ -487,7 +487,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
                 <button type="button" onClick={() => setStage(stage - 1)} className={outlineButton}>{prevLabel}{arrow}</button>
               )}
             </div>
-            <p className="mt-4 text-[13px] font-semibold leading-5 text-forest">{footNote}</p>
+            <p className="mt-4 text-base font-semibold leading-5 text-forest">{footNote}</p>
           </form>
         )}
 
@@ -501,8 +501,8 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
             <div className="mt-6 flex flex-col gap-4">
               {config.review.sections.map((section) => (
                 <section key={section.title} aria-label={section.title} className="rounded-2xl bg-white p-5 text-forest">
-                  <h2 className="font-ui text-[19px] font-semibold leading-tight">{section.title}</h2>
-                  <ul className="mt-4 flex flex-col gap-3 text-[15px] font-semibold leading-6">
+                  <h2 className="type-title">{section.title}</h2>
+                  <ul className="mt-4 flex flex-col gap-3 text-base font-semibold leading-6">
                     {section.items.map((item) => (
                       <li key={item.label}>
                         {item.code ? `${item.code} ` : ""}{item.label}: {itemState(item)}{item.optional && !item.static ? " (opsional)" : ""}.
@@ -516,19 +516,19 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
               ))}
             </div>
             <div className="mt-8 flex flex-col gap-3">
-              {requestError && <p role="alert" className="text-sm text-berry">{requestError}</p>}
+              {requestError && <p role="alert" className="text-base text-berry">{requestError}</p>}
               <button
                 type="button"
                 disabled={missing || sending}
                 aria-disabled={missing || sending}
                 onClick={() => { void submit(); }}
-                className={buttonStyles({ variant: missing ? "outline" : "berry", size: "lg", fullWidth: true, effect: missing ? "none" : "glow", className: `text-[15px] ${missing ? "!cursor-not-allowed !border-transparent !bg-mist !text-forest/70" : ""}` })}
+                className={buttonStyles({ variant: missing ? "outline" : "berry", size: "lg", fullWidth: true, effect: missing ? "none" : "glow", className: `text-base ${missing ? "!cursor-not-allowed !border-transparent !bg-mist !text-forest/70" : ""}` })}
               >
                 {sending ? "Mengirim pengajuan…" : "Kirim Pengajuan"}
               </button>
               <button type="button" disabled={sending} onClick={() => setStage(stage - 1)} className={outlineButton}>{prevLabel}{arrow}</button>
             </div>
-            <p className="mt-4 text-[13px] font-semibold leading-5 text-forest">{footNote}</p>
+            <p className="mt-4 text-base font-semibold leading-5 text-forest">{footNote}</p>
           </div>
         )}
 

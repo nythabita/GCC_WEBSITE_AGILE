@@ -17,8 +17,8 @@ export function JobNotFound() {
     <main className="bg-[linear-gradient(to_bottom,#fff,var(--color-mint-wash))]">
       <div className="mx-auto w-full max-w-3xl px-6 py-16 md:px-8">
         <BackLink to="/apply/growthwork" label="Kembali ke GrowthWork" />
-        <h1 className="mt-6 text-xl font-bold text-nav-ink">Loker tidak ditemukan</h1>
-        <p className="mt-2 text-sm text-[#35574e]">Loker ini mungkin sudah ditutup. Lihat loker lain di GrowthWork.</p>
+        <h1 className="type-h1 mt-6 text-nav-ink">Loker tidak ditemukan</h1>
+        <p className="mt-2 text-base text-[#35574e]">Loker ini mungkin sudah ditutup. Lihat loker lain di GrowthWork.</p>
       </div>
     </main>
   );

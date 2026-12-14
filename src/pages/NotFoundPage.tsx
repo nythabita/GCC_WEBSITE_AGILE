@@ -6,7 +6,7 @@ export default function NotFoundPage() {
     <main className="bg-[linear-gradient(to_bottom,#fbfefd,#cff3ea)] py-20 md:py-28">
       <PageContainer>
         <p className="text-sm font-semibold uppercase tracking-[0.12em] text-teal-deep">Error 404</p>
-        <h1 className="mt-3 font-display text-4xl font-bold italic text-forest md:text-5xl">Halaman tidak ditemukan</h1>
+        <h1 className="type-h1 mt-3 text-forest">Halaman tidak ditemukan</h1>
         <p className="mt-4 max-w-xl text-base text-forest md:text-lg">
           Halaman yang Anda cari tidak ada atau sudah dipindahkan. Coba mulai dari beranda atau lihat program GCC.
         </p>

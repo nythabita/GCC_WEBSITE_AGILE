@@ -56,8 +56,8 @@ Warna (token di `global.css`, jangan hardcode hex di `.tsx`):
 
 Font:
 - `font-display` = **EB Garamond** bold/bold-italic (pengganti Apple Garamond, lisensi OFL, file Latin-subset woff2). `size-adjust: 80%` di `@font-face` **disengaja** (permintaan pemilik; EB ±11% lebih lebar dari Apple Garamond di ukuran px yang sama). Ukuran di desain dipakai apa adanya; untuk halaman dalam, judul serif dinaikkan ±10% agar lebarnya setara desain.
-- `font-brand` = **Budget 2012** (file dari FontSpace berlabel "Freeware"; **lisensi web komersial belum dipastikan**, ingatkan pemilik).
-- `font-ui` = Inter Variable, `font-sub` = Montserrat Variable, `font-plain` = Arial.
+- Type system v2: hanya 2 keluarga font. `font-heading` = EB Garamond (judul), `font-body` = Inter Variable (body). `font-brand`/`font-display`/`font-editorial` adalah alias ke heading; `font-ui`/`font-sub`/`font-plain` alias ke body. Budget 2012 dan Montserrat sudah tidak dipakai.
+- Skala (mobile/desktop): `.type-h1` 36/56, `.type-h2` 28/40, `.type-h3` 24/28, `.type-title` 18/20 (judul kartu, font body), body 16/16, small 14 (label/caption). Body tidak boleh di bawah 16px.
 
 Tombol: `buttonStyles({ variant, size, fullWidth, className })`. Varian: primary, secondary, ghost, rose, paper, white, outline, berry, berry-soft, sun. Ukuran sm/md/lg/xl. Link pakai `buttonStyles` pada `Link`/`a`, bukan tombol di dalam link.
 

@@ -47,18 +47,20 @@ Instruksi pada visual guide:
 - “Always Use BUDGET”.
 - “subheading use APPLE GARAMOND”. Contohnya tampil sebagai serif italic.
 
-### Usulan penerapan web
+### Penerapan web (type system v2, Desember 2026)
 
-| Peran | Font | Ukuran mobile / desktop | Line height |
-| --- | --- | --- | --- |
-| Judul halaman / hero | BUDGET | 36 / 56 px | 1.1 |
-| Judul section | BUDGET | 28 / 40 px | 1.2 |
-| Subheading editorial | Apple Garamond italic | 24 / 32 px | 1.3 |
-| Body | BUDGET | 16 / 18 px | 1.6 |
-| Navigasi dan tombol | BUDGET | 16 px | 1.4 |
-| Caption / metadata | BUDGET | 14 px | 1.5 |
+Website hanya memakai 2 keluarga font: **EB Garamond** untuk judul (pengganti Apple Garamond, lisensi OFL) dan **Inter** untuk body. Budget 2012 tidak dipakai untuk teks karena lisensi web belum dipastikan.
 
-Ukuran ini adalah baseline web. Gunakan satu `h1` utama per halaman dan urutan heading yang logis. Subheading adalah peran visual; pilih tag HTML berdasarkan hierarki konten.
+| Peran | Kelas | Font | Mobile / desktop | Line height |
+| --- | --- | --- | --- | --- |
+| H1 | `.type-h1` | EB Garamond bold italic | 36 / 56 px | 1.1 |
+| H2 | `.type-h2` | EB Garamond bold italic | 28 / 40 px | 1.2 |
+| H3 | `.type-h3` | EB Garamond bold | 24 / 28 px | 1.3 |
+| Judul kartu / sub-judul | `.type-title` | Inter semibold | 18 / 20 px | 1.35 |
+| Body | `.type-body` / `text-base` | Inter | 16 / 16 px | 1.6 |
+| Label, caption, badge | `.type-small` / `text-sm` | Inter | 14 px | 1.5 |
+
+Body text minimal 16px di semua ukuran layar. Jangan pakai ukuran px bebas untuk heading; pakai kelas di atas.
 
 **Ketersediaan font:** folder `docs` saat penyusunan hanya berisi PNG; belum ada file BUDGET atau Apple Garamond. Nama family internal, weight yang tersedia, dan izin penggunaan web perlu dipastikan dari file font berlisensi. Jangan mengambil font dari sumber acak atau menyebut font fallback sebagai font resmi GCC.
 

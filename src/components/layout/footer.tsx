@@ -16,22 +16,22 @@ export default function Footer() {
           <Link to="/" aria-label="Growth Consulting — Discover" className="inline-block">
             <img src={logoGccWhite} alt="Growth Consulting" width={146} height={51} loading="lazy" decoding="async" className="block h-auto w-[146px]" />
           </Link>
-          <p className="mt-3 max-w-[342px] text-sm leading-snug">
+          <p className="mt-3 max-w-[342px] text-base leading-snug">
             Komunitas pengembangan profesional bagi mahasiswa yang ingin mengenal dan mengeksplorasi industri consulting.
           </p>
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-sage">Kontak</h2>
-          <ul className="mt-1 flex flex-col text-[13px]">
+          <h2 className="type-title text-sage">Kontak</h2>
+          <ul className="mt-1 flex flex-col text-base">
             <li><a href={`mailto:${contact.email}`} className="inline-flex min-h-[42px] items-center underline-offset-4 hover:underline">{contact.email}</a></li>
             <li><a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[42px] items-center underline-offset-4 hover:underline">{contact.instagramHandle}</a></li>
           </ul>
         </div>
 
         <div className="border-t border-sage/30 pt-5 md:border-t-0 md:pt-0">
-          <h2 className="text-sm font-semibold text-sage">Navigasi</h2>
-          <ul className="mt-2 grid grid-cols-2 text-sm font-semibold">
+          <h2 className="type-title text-sage">Navigasi</h2>
+          <ul className="mt-2 grid grid-cols-2 text-base font-semibold">
             {footerNavigation.map((item) => (
               <li key={item.label}>
                 <Link to={item.path} className="flex min-h-[42px] items-center hover:underline hover:underline-offset-4">{item.label}</Link>
@@ -42,7 +42,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
-        <p className="border-t border-sage/30 py-2 text-[11px] text-sage">Growth Consulting Club</p>
+        <p className="border-t border-sage/30 py-2 text-base text-sage">Growth Consulting Club</p>
       </div>
     </footer>
   );

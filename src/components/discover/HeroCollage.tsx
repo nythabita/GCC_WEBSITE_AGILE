@@ -31,7 +31,7 @@ export default function HeroCollage() {
         <p
           key={heroCaptions[index]}
           className="whitespace-nowrap text-glow text-center font-display font-bold leading-none"
-          style={{ ...pinStyle(pin, BOX), fontSize: cqw(14, BOX.w) }}
+          style={{ ...pinStyle(pin, BOX), fontSize: `max(14px, ${cqw(14, BOX.w)})` }}
         >
           {heroCaptions[index]}
         </p>
