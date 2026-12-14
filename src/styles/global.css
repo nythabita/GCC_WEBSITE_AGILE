@@ -160,7 +160,7 @@
   .section-title { font-size: 28px; font-weight: 700; line-height: 1.2; }
   .editorial-subheading { font-family: var(--font-editorial); font-size: 24px; font-style: italic; line-height: 1.3; }
   .body-copy { max-width: 65ch; color: var(--color-muted); }
-  /* Type scale v2 (mobile / desktop): H1 36/56, H2 28/40, H3 24/28, body 16/18, small 14. Body never below 16px. */
+  /* Type scale v2 (mobile / desktop): H1 36/56, H2 28/40, H3 24/28, body 16/16, small 14. Body never below 16px. */
   .type-h1 { font-family: var(--font-heading); font-weight: 700; font-style: italic; font-size: 36px; line-height: 1.1; letter-spacing: normal; }
   .type-h2 { font-family: var(--font-heading); font-weight: 700; font-style: italic; font-size: 28px; line-height: 1.2; letter-spacing: normal; }
   .type-h3 { font-family: var(--font-heading); font-weight: 700; font-size: 24px; line-height: 1.3; letter-spacing: normal; }
@@ -181,7 +181,6 @@
     .type-h1 { font-size: 56px; }
     .type-h2 { font-size: 40px; }
     .type-h3 { font-size: 28px; line-height: 1.3; }
-    .type-body { font-size: 18px; }
   }
   @media (min-width: 1024px) { .page-container { padding-inline: 32px; } }
 }
