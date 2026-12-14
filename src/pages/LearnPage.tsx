@@ -1,12 +1,14 @@
 import { Link } from "react-router";
 import { logoGrowthCamp } from "../assets/brand";
 import { ArrowLink, PageContainer } from "../components/content/blocks";
-import { BerryClosing, CheckList, FaqSection, Note, Polaroid } from "../components/program/sections";
+import { BerryClosing, FaqSection, LabeledList, Note, Polaroid, SectionHead } from "../components/program/sections";
 import { AlumniRating, ArchiveSection, FreeClassSection } from "../components/learn/sections";
-import { featuredGrowthCamp as camp, learnClosing, learnFaq } from "../data/learn-content";
+import { campClosing, campFaq, campInside } from "../data/growthcamp-content";
+import { featuredGrowthCamp as camp } from "../data/learn-content";
 
-// /learn — satu halaman untuk GrowthCamp: kenalan, coba kelas gratis, info batch berikutnya, lalu arsip batch
-// sebelumnya beserta ulasan alumni. Urutan ini mengikuti prototipe yang dibahas tim (Des 2026).
+// /learn — program Learn saat ini hanya GrowthCamp, jadi halaman ini sekaligus halaman GrowthCamp: kenalan, coba
+// kelas gratis, gambaran materi, info batch berikutnya, arsip batch beserta ulasan alumni, lalu FAQ.
+// Isi penting dari /learn/growthcamp (gambaran materi, FAQ) dipindah ke sini (Des 2026).
 export default function LearnPage() {
   return (
     <main className="tracking-[0.02em]">
@@ -37,6 +39,13 @@ export default function LearnPage() {
 
       <FreeClassSection />
 
+      <section aria-labelledby="learn-inside" className="bg-white py-10 md:py-16">
+        <PageContainer>
+          <SectionHead id="learn-inside" eyebrow={campInside.eyebrow} title={campInside.title} description={campInside.description} />
+          <div className="mt-8"><LabeledList dividers label="Bagian" items={campInside.parts} /></div>
+        </PageContainer>
+      </section>
+
       <section id="batch-berikutnya" aria-labelledby="learn-next" className="bg-mint-wash py-10 md:py-16">
         <PageContainer>
           <h2 id="learn-next" className="type-h2 text-forest">Next GrowthCamp</h2>
@@ -48,8 +57,6 @@ export default function LearnPage() {
               </div>
             ))}
           </dl>
-          <h3 className="type-title mt-8 text-forest">{camp.overviewTitle}</h3>
-          <CheckList items={camp.overview} className="mt-4 !gap-4 md:grid md:grid-cols-2 md:!gap-x-8" />
           <ArrowLink to={camp.cta.to} variant="berry" className="mt-8 md:w-auto">{camp.cta.label}</ArrowLink>
           <Note className="mt-4">{camp.note}</Note>
         </PageContainer>
@@ -61,10 +68,10 @@ export default function LearnPage() {
         id="learn-faq"
         eyebrow=""
         centered
-        title={learnFaq.title}
-        items={learnFaq.items}
-        label="Pertanyaan umum Learn"
-        aside={<BerryClosing inline id="learn-closing" title={learnClosing.title} description={learnClosing.description} cta={learnClosing.cta} />}
+        title="Good to Know"
+        items={campFaq}
+        label="Pertanyaan umum GrowthCamp"
+        aside={<BerryClosing inline id="learn-closing" title={campClosing.title} description={campClosing.description} cta={campClosing.cta} />}
       />
     </main>
   );
