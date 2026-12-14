@@ -10,10 +10,10 @@ import type { SavedApplication } from "../lib/gcc-api";
 import CtaLink from "../components/UI/cta-link";
 
 // Profil (/profil, login required): who is signed in, the editable display name, submission status per program, sign out.
-// Same look as the program forms: pale mint page, white rounded-2xl cards, Garamond italic title, Budget 2012 program names.
+// Same look as the program forms: pale mint page, white rounded-2xl cards, Garamond italic title, Garamond program names.
 
 const card = "rounded-2xl bg-white p-5 text-forest md:p-6";
-const cardTitle = "font-ui text-[19px] font-semibold leading-tight";
+const cardTitle = "type-title";
 const inputClass = "block h-[52px] w-full rounded-xl border border-line/70 bg-white px-4 text-sm font-semibold text-forest placeholder:font-normal placeholder:text-[#767f7b] focus:border-brand-blue disabled:opacity-60";
 const dateFormat = new Intl.DateTimeFormat("id-ID", { dateStyle: "long" });
 const formLink: Record<ProgramSlug, string> = { growthcamp: "/learn/growthcamp/form", growthx: "/apply/growthwork", growthconnect: "/apply/growthclient/form" };
@@ -94,7 +94,7 @@ export default function ProfilePage() {
       <PageContainer className="md:max-w-5xl">
         <BackLink to="/">Kembali ke beranda</BackLink>
         <Eyebrow className="mt-5">Akun GCC</Eyebrow>
-        <h1 className="mt-4 font-display text-[43px] font-bold italic leading-[1.1] tracking-normal text-forest">Profil Saya</h1>
+        <h1 className="type-h1 mt-4 text-forest">Profil Saya</h1>
         <p className="-mr-2.5 mt-3 max-w-2xl text-base font-semibold leading-6 text-forest md:mr-0">Kelola nama akunmu dan pantau pengajuan program yang sudah kamu kirim.</p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-[320px_1fr] md:items-start md:gap-6">
@@ -103,46 +103,46 @@ export default function ProfilePage() {
               <Avatar url={picture} label={initials(displayName, user.email ?? "")} />
               <div className="min-w-0">
                 <p className="break-words font-display text-[28px] font-bold italic leading-[1.1] tracking-normal">{displayName || "Akun GCC"}</p>
-                <p className="mt-1 break-all text-sm font-semibold text-teal-deep">{user.email}</p>
+                <p className="mt-1 break-all text-base font-semibold text-teal-deep">{user.email}</p>
               </div>
             </div>
-            <dl className="mt-5 flex flex-col gap-3 border-t border-line/40 pt-5 text-[13px]">
+            <dl className="mt-5 flex flex-col gap-3 border-t border-line/40 pt-5 text-base">
               <div className="flex items-baseline justify-between gap-3"><dt className="font-semibold text-forest/70">Masuk dengan</dt><dd className="font-semibold">Google</dd></div>
               {joined && <div className="flex items-baseline justify-between gap-3"><dt className="font-semibold text-forest/70">Bergabung</dt><dd className="font-semibold">{joined}</dd></div>}
             </dl>
-            <button type="button" disabled={busy} onClick={() => void signOut()} className={`${buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-[15px]" })} mt-5`}>
+            <button type="button" disabled={busy} onClick={() => void signOut()} className={`${buttonStyles({ variant: "outline", size: "lg", fullWidth: true, className: "text-base" })} mt-5`}>
               {busy ? "Keluar…" : "Keluar"}
             </button>
-            {signOutError && <p role="alert" className="mt-3 text-[13px] font-semibold text-berry">{signOutError}</p>}
+            {signOutError && <p role="alert" className="mt-3 text-base font-semibold text-berry">{signOutError}</p>}
           </section>
 
           <div className="flex flex-col gap-4 md:gap-6">
             <section aria-labelledby="profil-data" className={card}>
               <h2 id="profil-data" className={cardTitle}>Data diri</h2>
-              <p className="mt-2 text-[13px] font-semibold leading-5 text-forest/80">Nama ini terisi otomatis di formulir program. Kamu tetap bisa mengubahnya di tiap formulir.</p>
+              <p className="mt-2 text-base font-semibold leading-5 text-forest/80">Nama ini terisi otomatis di formulir program. Kamu tetap bisa mengubahnya di tiap formulir.</p>
               <form noValidate onSubmit={(event) => void saveName(event)} className="mt-5">
                 <label htmlFor="profil-name" className="block text-base font-semibold leading-6">Nama lengkap</label>
                 <input id="profil-name" name="fullName" type="text" autoComplete="name" value={name} maxLength={160}
                   onChange={(event) => { setName(event.target.value); setNameStatus("idle"); setNameError(""); }}
                   aria-invalid={nameError ? true : undefined} aria-describedby={nameError ? "profil-name-error" : undefined}
                   className={`${inputClass} mt-3 ${nameError ? "!border-berry" : ""}`} />
-                {nameError && <p id="profil-name-error" role="alert" className="mt-2 text-[13px] font-semibold text-berry">{nameError}</p>}
+                {nameError && <p id="profil-name-error" role="alert" className="mt-2 text-base font-semibold text-berry">{nameError}</p>}
                 <label htmlFor="profil-email" className="mt-[22px] block text-base font-semibold leading-6">Email</label>
                 <input id="profil-email" type="email" readOnly value={user.email ?? ""} aria-describedby="profil-email-hint" className={`${inputClass} mt-3 bg-mist/60 text-forest/80`} />
-                <p id="profil-email-hint" className="mt-2 text-[13px] font-semibold leading-5 text-forest/80">Email mengikuti akun Google dan tidak dapat diubah di sini.</p>
+                <p id="profil-email-hint" className="mt-2 text-base font-semibold leading-5 text-forest/80">Email mengikuti akun Google dan tidak dapat diubah di sini.</p>
                 <div className="mt-6 flex items-center gap-4">
-                  <button type="submit" disabled={nameStatus === "saving"} className={buttonStyles({ variant: "berry", size: "lg", className: "min-w-40 text-[15px]" })}>
+                  <button type="submit" disabled={nameStatus === "saving"} className={buttonStyles({ variant: "berry", size: "lg", className: "min-w-40 text-base" })}>
                     {nameStatus === "saving" ? "Menyimpan…" : "Simpan perubahan"}
                   </button>
-                  {nameStatus === "saved" && <p role="status" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep"><Check size={16} aria-hidden="true" />Tersimpan</p>}
+                  {nameStatus === "saved" && <p role="status" className="inline-flex items-center gap-1.5 text-base font-semibold text-teal-deep"><Check size={16} aria-hidden="true" />Tersimpan</p>}
                 </div>
               </form>
             </section>
 
             <section aria-labelledby="profil-pengajuan" className={card}>
               <h2 id="profil-pengajuan" className={cardTitle}>Pengajuan program</h2>
-              {listError && <p role="alert" className="mt-3 text-[13px] font-semibold text-berry">Status pengajuan belum dapat dimuat. Muat ulang halaman untuk mencoba lagi.</p>}
-              {!listError && !items && <p role="status" className="mt-3 text-sm font-semibold">Memuat pengajuan…</p>}
+              {listError && <p role="alert" className="mt-3 text-base font-semibold text-berry">Status pengajuan belum dapat dimuat. Muat ulang halaman untuk mencoba lagi.</p>}
+              {!listError && !items && <p role="status" className="mt-3 text-base font-semibold">Memuat pengajuan…</p>}
               {items && (
                 <ul className="mt-4 flex flex-col divide-y divide-line/40">
                   {programs.filter((slug) => slug !== "growthx").map((slug) => {
@@ -151,7 +151,7 @@ export default function ProfilePage() {
                       <li key={slug} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
                         <div className="min-w-0">
                           <p className="font-brand text-[24px] leading-none tracking-normal">{formConfigs[slug].programName}</p>
-                          <p className={`mt-2 text-[13px] font-semibold ${sent ? "text-teal-deep" : "text-forest/70"}`}>
+                          <p className={`mt-2 text-base font-semibold ${sent ? "text-teal-deep" : "text-forest/70"}`}>
                             {sent ? `Terkirim ${dateFormat.format(new Date(sent.submitted_at))}` : "Belum diisi"}
                           </p>
                         </div>
@@ -166,7 +166,7 @@ export default function ProfilePage() {
                 </ul>
               )}
               {items && items.length > 0 && (
-                <CtaLink to="/pengajuan" variant="berry" size="lg" fullWidth className="mt-6 text-[15px] md:w-auto">
+                <CtaLink to="/pengajuan" variant="berry" size="lg" fullWidth className="mt-6 text-base md:w-auto">
                   Lihat semua jawaban
                   <ArrowRight size={16} aria-hidden="true" />
                 </CtaLink>

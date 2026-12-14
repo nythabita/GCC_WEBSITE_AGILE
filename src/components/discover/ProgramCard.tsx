@@ -16,7 +16,7 @@ export default function ProgramCard({ program }: { program: Program }) {
         <img src={programCardBackground} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-5" />
         <div className="relative">
           <div className="flex items-center justify-between gap-2 md:flex-wrap md:items-start">
-            <h2 id={titleId} className="font-brand text-[26px] leading-[1.15] lg:text-3xl">{program.name}</h2>
+            <h2 id={titleId} className="type-h3">{program.name}</h2>
             <img src={program.logo.src} alt={program.logo.alt} width={program.logo.width} style={{ "--logo-w": `${program.logo.mobileWidth ?? program.logo.width}px`, "--logo-w-md": `${program.logo.width}px` } as CSSProperties} className={`h-auto w-(--logo-w) min-w-0 max-w-[40%] shrink object-contain md:ml-auto md:w-(--logo-w-md) md:-mt-1 md:max-w-full md:shrink-0 ${program.logo.mobileWidth ? "mr-1 mt-1 md:mr-0" : ""}`} />
           </div>
           <p className="mt-4 inline-flex h-[30px] min-w-[200px] items-center justify-center rounded-[10px] bg-sun px-4 font-display text-xl font-bold italic leading-none text-black md:h-9 md:text-2xl">
@@ -26,7 +26,7 @@ export default function ProgramCard({ program }: { program: Program }) {
             {program.benefits.map((benefit) => (
               <li key={benefit} className="grid grid-cols-[25px_1fr] items-start gap-x-3 md:grid-cols-[28px_1fr]">
                 <img src={iconCheck} alt="" aria-hidden="true" className="size-[25px] md:size-7" />
-                <span className="font-sub text-xs font-extrabold leading-[15px] md:text-sm md:leading-5">{benefit}</span>
+                <span className="font-sub text-sm font-extrabold leading-snug md:text-sm md:leading-5">{benefit}</span>
               </li>
             ))}
           </ul>

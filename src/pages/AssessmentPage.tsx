@@ -22,11 +22,11 @@ export default function AssessmentPage() {
           <span aria-hidden="true" className="absolute -right-8 -top-10 size-[120px] rounded-full bg-white/80" />
           <img src={puzzleRed} alt="" aria-hidden="true" className="absolute right-1 top-1 w-[44px]" />
           <div className="relative">
-            <span className="inline-block rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-forest">{assessmentHero.badge}</span>
-            <h1 id="assessment-title" className="mt-5 font-display text-[42px] font-bold italic leading-[1.1] text-black md:text-6xl">
+            <span className="inline-block rounded-full bg-white px-3 py-1.5 text-sm font-semibold uppercase tracking-wide text-forest">{assessmentHero.badge}</span>
+            <h1 id="assessment-title" className="type-h1 mt-5 text-black">
               {assessmentHero.title.map((line) => <span key={line} className="block">{line}</span>)}
             </h1>
-            <p className="mt-4 max-w-xs text-[15px] font-semibold leading-snug text-black md:max-w-md md:text-lg">{assessmentHero.description}</p>
+            <p className="mt-4 max-w-xs text-base font-semibold leading-snug text-black md:max-w-md md:text-lg">{assessmentHero.description}</p>
           </div>
         </section>
 
@@ -36,8 +36,8 @@ export default function AssessmentPage() {
             return (
               <li ref={revealRef} key={option.number} className={`flex flex-col rounded-2xl border p-3 ${tone.card}`}>
                 <div className="flex items-start gap-4">
-                  <span className={`flex h-[27px] w-11 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${tone.badge}`}>{option.number}</span>
-                  <h2 className={`font-display text-[26px] font-bold italic leading-[0.95] ${tone.title}`}>
+                  <span className={`flex h-[27px] w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold ${tone.badge}`}>{option.number}</span>
+                  <h2 className={`type-h2 ${tone.title}`}>
                     {option.question.map((line) => <span key={line} className="block">{line}</span>)}
                   </h2>
                 </div>
@@ -50,7 +50,7 @@ export default function AssessmentPage() {
           })}
         </ol>
 
-        <CtaLink plain to={assessmentAllPrograms.to} className="mt-6 flex min-h-[50px] items-center justify-between rounded-xl bg-white px-4 text-[15px] font-bold text-forest md:mx-auto md:max-w-xl">
+        <CtaLink plain to={assessmentAllPrograms.to} className="mt-6 flex min-h-[50px] items-center justify-between rounded-xl bg-white px-4 text-base font-bold text-forest md:mx-auto md:max-w-xl">
           {assessmentAllPrograms.label}
           <ArrowRight size={18} aria-hidden="true" />
         </CtaLink>

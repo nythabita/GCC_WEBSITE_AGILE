@@ -109,24 +109,24 @@ export default function LoginPage() {
     <>
       <AuthBackdrop className="min-h-dvh pb-24">
         <div className="px-4 pt-4">
-          <Link to="/" className="btn-glow inline-flex min-h-11 items-center rounded-md px-1 text-[15px] font-semibold text-forest">Kembali ke beranda</Link>
+          <Link to="/" className="btn-glow inline-flex min-h-11 items-center rounded-md px-1 text-base font-semibold text-forest">Kembali ke beranda</Link>
         </div>
         <img src={logoGccColor} alt="Growth Consulting Club" className="mx-auto mt-[58px] w-[268px] max-w-[calc(100%-48px)]" />
 
         <main className="px-5">
           <div className="mx-auto mt-[43px] w-full max-w-[350px] rounded-3xl bg-white p-6 text-forest shadow-sm md:max-w-md">
-            <h1 className="font-display text-[28px] font-bold italic leading-[1.15] tracking-normal">
+            <h1 className="type-h1">
               {session ? "Anda sudah masuk" : "Masuk ke GCC"}
             </h1>
 
-            {message && <p role="alert" className="mt-5 text-sm font-medium leading-6 text-berry">{message}</p>}
+            {message && <p role="alert" className="mt-5 text-base font-medium leading-6 text-berry">{message}</p>}
 
             {loading ? (
-              <p role="status" className="mt-6 text-sm font-medium">Memeriksa sesi login…</p>
+              <p role="status" className="mt-6 text-base font-medium">Memeriksa sesi login…</p>
             ) : session ? (
               <>
-                <p className="mt-6 text-sm font-medium leading-6">Masuk sebagai</p>
-                <p className="mt-1 break-words text-sm font-semibold text-teal-deep">{session.user.email}</p>
+                <p className="mt-6 text-base font-medium leading-6">Masuk sebagai</p>
+                <p className="mt-1 break-words text-base font-semibold text-teal-deep">{session.user.email}</p>
                 <button type="button" className={`${primary} mt-8`} onClick={proceed}>Lanjutkan</button>
                 <button type="button" disabled={busy} className="btn-glow mt-3 min-h-11 w-full rounded-md text-sm font-semibold text-teal-deep disabled:opacity-60" onClick={() => void signOut()}>
                   Keluar
@@ -134,7 +134,7 @@ export default function LoginPage() {
               </>
             ) : (
               <>
-                <p className="mt-5 text-sm font-medium leading-6">
+                <p className="mt-5 text-base font-medium leading-6">
                   Masuk dengan akun Google untuk mengirim pengajuan program GCC. Nama dan email Anda akan terisi otomatis di formulir, dan jawaban yang sudah dikirim dapat Anda lihat kembali kapan saja.
                 </p>
                 <button type="button" className={`${google} mt-8`} disabled={busy || !services || !googleEnabled} onClick={() => void signIn()}>
@@ -142,11 +142,11 @@ export default function LoginPage() {
                   Lanjutkan dengan Google
                 </button>
                 {googleEnabled ? (
-                  <p className="mt-5 text-xs font-medium leading-5 text-forest/80">
+                  <p className="mt-5 text-base font-medium leading-5 text-forest/80">
                     GCC hanya menerima nama dan alamat email dari akun Google Anda. Kata sandi Anda tidak dibagikan kepada GCC.
                   </p>
                 ) : (
-                  <p role="status" className="mt-5 text-sm font-medium leading-6">Login belum tersedia saat ini. Silakan hubungi pengelola GCC.</p>
+                  <p role="status" className="mt-5 text-base font-medium leading-6">Login belum tersedia saat ini. Silakan hubungi pengelola GCC.</p>
                 )}
               </>
             )}

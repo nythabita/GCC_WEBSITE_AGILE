@@ -13,9 +13,9 @@ export type Cta = { label: string; to: string };
 export function TwoLineTitle({ lines, tone = "dark", as: Tag = "h2", id }: { lines: TitleLines; tone?: "dark" | "light"; as?: "h1" | "h2"; id?: string }) {
   const color = tone === "light" ? "text-white" : "text-forest";
   return (
-    <Tag id={id} className={`tracking-normal font-display font-bold italic ${color}`}>
-      <span className="block text-[31px] leading-[1.25] md:text-[34px] lg:text-[42px]">{lines[0]}</span>
-      <span className="block text-[37px] leading-[1.15] md:text-[42px] lg:text-[54px]">{lines[1]}</span>
+    <Tag id={id} className={`type-h2 ${color}`}>
+      <span className="block">{lines[0]}</span>
+      <span className="block">{lines[1]}</span>
     </Tag>
   );
 }
@@ -27,7 +27,7 @@ export function SectionHead({ eyebrow, title, description, tone = "dark", id, de
       {eyebrow && <Eyebrow className={light ? "!text-white" : ""}>{eyebrow}</Eyebrow>}
       <div className={eyebrow ? "mt-4" : ""}>
         {typeof title === "string" ? (
-          <h2 id={id} className={`tracking-normal font-display text-[37px] font-bold italic leading-[1.15] md:text-[42px] lg:text-[54px] ${light ? "text-white" : "text-forest"}`}>{title}</h2>
+          <h2 id={id} className={`type-h2 ${light ? "text-white" : "text-forest"}`}>{title}</h2>
         ) : (
           <TwoLineTitle lines={title} tone={tone} id={id} />
         )}
@@ -61,9 +61,9 @@ export function ProgramHero({ eyebrow, name, logo, logoAlt, logoWidth = 91, titl
               <p className="tracking-normal font-brand text-[30px] leading-none text-forest">{name}</p>
               {logo && <img src={logo} alt={logoAlt ?? ""} style={{ "--logo-w": `${logoWidth}px`, "--logo-w-sm": `${Math.round(logoWidth * 0.75)}px` } as CSSProperties} className="block h-auto w-[var(--logo-w-sm)] max-w-none shrink-0 md:w-[var(--logo-w)]" />}
             </div>
-            <h1 id="program-title" className="mt-4 tracking-normal font-display font-bold italic text-forest">
-              <span className="block text-[31px] leading-[1.25] md:text-4xl lg:text-5xl">{title[0]}</span>
-              <span className="block text-[43px] leading-[1.1] md:text-[56px] lg:text-[72px]">{title[1]}</span>
+            <h1 id="program-title" className="type-h1 mt-4 text-forest">
+              <span className="block">{title[0]}</span>
+              <span className="block">{title[1]}</span>
             </h1>
             <p className="-mr-5 mt-3 text-base font-semibold leading-6 text-forest md:mr-0 md:text-lg lg:max-w-xl lg:text-xl lg:leading-8">{description}</p>
             <ArrowLink to={cta.to} variant="berry" className="mt-6 md:w-auto">{cta.label}</ArrowLink>
@@ -92,9 +92,9 @@ export function CardStack({ items, compact = false, serif = false, small = false
         <li ref={revealRef} key={item.title} className={`rounded-2xl bg-white px-5 text-forest ${compact ? "py-[18px]" : "py-[18px]"}`}>
           <div className="flex items-center gap-4">
             {icons?.[index]}
-            <h3 className={serif ? "tracking-normal font-display text-[22px] font-bold leading-tight lg:text-[26px]" : `font-ui font-semibold leading-tight ${compact ? "text-[15px] font-bold lg:text-[17px]" : "text-[17px] lg:text-xl"}`}>{item.title}</h3>
+            <h3 className={serif ? "type-h3" : "type-title"}>{item.title}</h3>
           </div>
-          <p className={`-mr-3.5 font-semibold md:mr-0 ${compact ? "mt-2.5 text-[15px] leading-[23px] lg:text-base lg:leading-7" : small ? "mt-3 text-[15px] leading-6 lg:text-base lg:leading-7" : "mt-3 text-base leading-6 lg:text-lg lg:leading-7"}`}>{item.text}</p>
+          <p className={`-mr-3.5 font-semibold md:mr-0 ${compact ? "mt-2.5 text-base leading-[23px] lg:text-base lg:leading-7" : small ? "mt-3 text-base leading-6 lg:text-base lg:leading-7" : "mt-3 text-base leading-6 lg:text-lg lg:leading-7"}`}>{item.text}</p>
         </li>
       ))}
     </ul>
@@ -102,7 +102,7 @@ export function CardStack({ items, compact = false, serif = false, small = false
 }
 
 export function Note({ children, tone = "dark", className = "" }: { children: ReactNode; tone?: "dark" | "light"; className?: string }) {
-  return <p className={`-mr-2.5 text-sm font-semibold leading-[22px] md:mr-0 md:max-w-2xl ${tone === "light" ? "text-white" : "text-forest"} ${className}`}>{children}</p>;
+  return <p className={`-mr-2.5 text-base font-semibold leading-[22px] md:mr-0 md:max-w-2xl ${tone === "light" ? "text-white" : "text-forest"} ${className}`}>{children}</p>;
 }
 
 // "ASPEK 01" style numbered text blocks on a white background.
@@ -114,13 +114,13 @@ export function LabeledList({ label, items, serifTitle = true, gap = "gap-14", d
     <ol className={dividers ? "flex flex-col md:grid md:grid-cols-2 md:gap-x-14" : `flex flex-col ${gap} px-5 md:grid md:grid-cols-2 md:px-0`}>
       {items.map((item, index) => (
         <li key={item.title} className={dividers ? "border-t border-sage py-6 first:border-t-2 first:border-teal-deep md:py-7 md:[&:nth-child(2)]:border-t-2 md:[&:nth-child(2)]:border-teal-deep" : undefined}>
-          <p className="font-ui text-[11px] font-bold uppercase text-forest">{label} {String(index + 1).padStart(2, "0")}</p>
-          <h3 className={`mt-3 tracking-normal text-[22px] leading-tight text-forest lg:text-[26px] ${serifTitle ? "font-display font-bold" : "font-sub font-semibold"}`}>{item.title}</h3>
+          <p className="font-ui text-sm font-bold uppercase text-forest">{label} {String(index + 1).padStart(2, "0")}</p>
+          <h3 className={`mt-3 text-forest ${serifTitle ? "type-h3" : "type-title"}`}>{item.title}</h3>
           <p className={`${dividers ? "" : "-mr-5 "}mt-6 text-base font-semibold leading-6 text-forest md:mr-0 lg:text-lg lg:leading-7`}>{item.text}</p>
           {item.extra && (
             <>
-              <p className="mt-6 text-sm font-semibold text-forest">{item.extra.label}</p>
-              <p className="mt-2 text-[15px] font-semibold leading-6 text-forest">{item.extra.text}</p>
+              <p className="mt-6 text-base font-semibold text-forest">{item.extra.label}</p>
+              <p className="mt-2 text-base font-semibold leading-6 text-forest">{item.extra.text}</p>
             </>
           )}
         </li>
@@ -140,8 +140,8 @@ export function CheckList({ items, className = "", tone = "dark" }: { items: (st
             <div>
               {entry.text ? (
                 <>
-                  <h3 className={`text-base font-bold leading-6 ${tone === "light" ? "text-white" : "text-forest"}`}>{entry.title}</h3>
-                  <p className={`mt-2 text-[15px] font-semibold leading-6 ${tone === "light" ? "text-white" : "text-forest/80"}`}>{entry.text}</p>
+                  <h3 className={`type-title ${tone === "light" ? "text-white" : "text-forest"}`}>{entry.title}</h3>
+                  <p className={`mt-2 text-base font-semibold leading-6 ${tone === "light" ? "text-white" : "text-forest/80"}`}>{entry.text}</p>
                 </>
               ) : (
                 <p className={`text-base font-bold leading-6 ${tone === "light" ? "text-white" : "text-forest"}`}>{entry.title}</p>
@@ -163,8 +163,8 @@ export function Timeline({ steps, bright = false, horizontalOnDesktop = false }:
         <li key={step.title} className={`relative flex min-h-[85px] items-center gap-4 before:absolute before:left-5 before:top-0 before:h-1/2 before:w-px before:bg-sage after:absolute after:left-5 after:top-1/2 after:-bottom-7 after:w-px after:bg-sage first-of-type:before:hidden last:after:hidden ${h ? "md:before:hidden md:after:hidden md:items-start" : ""} ${h ? "md:min-h-0 md:flex-col md:gap-0" : ""}`}>
           <StepBadge number={step.number} tone={step.tone === "rose" ? "rose" : "teal"} className={`relative z-10 ${step.tone === "rose" ? "" : bright ? "" : "!bg-teal-deep"}`} />
           <div className={h ? "md:pt-5" : ""}>
-            <h3 className="font-ui text-[17px] font-bold leading-tight text-forest">{step.title}</h3>
-            <p className={`mt-2 text-[15px] font-semibold leading-6 text-forest/80 ${h ? "md:max-w-[280px]" : ""}`}>{step.description}</p>
+            <h3 className="type-title text-forest">{step.title}</h3>
+            <p className={`mt-2 text-base font-semibold leading-6 text-forest/80 ${h ? "md:max-w-[280px]" : ""}`}>{step.description}</p>
           </div>
         </li>
       ))}
@@ -193,7 +193,7 @@ export function FaqSection({ id, title, items, label, children, eyebrow = "Perta
       <section aria-labelledby={id} className="pb-14 pt-10 md:pb-20">
         <PageContainer>
           {eyebrow && <Eyebrow className={`!text-white ${center ? "md:text-center" : ""}`}>{eyebrow}</Eyebrow>}
-          <h2 id={id} className={`${eyebrow ? "mt-5" : ""} tracking-normal font-display text-[37px] font-bold italic leading-[1.15] text-white md:text-[42px] lg:text-[54px] ${center ? "md:text-center" : ""}`}>{title}</h2>
+          <h2 id={id} className={`${eyebrow ? "mt-5" : ""} type-h2 text-white ${center ? "md:text-center" : ""}`}>{title}</h2>
           {aside ? (
             <div className="mt-6 flex flex-col gap-14 md:grid md:grid-cols-[7fr_5fr] md:items-start md:gap-12">
               <FaqList label={label} items={items} tone="glass" />
@@ -212,9 +212,9 @@ export function FaqSection({ id, title, items, label, children, eyebrow = "Perta
 export function BerryClosing({ id, title, description, cta, inline = false }: { id: string; title: TitleLines; description: string; cta: Cta; inline?: boolean }) {
   const card = (
     <div ref={revealRef} className={inline ? "rounded-3xl bg-berry p-5 md:p-10" : "mx-auto max-w-7xl rounded-3xl bg-berry p-5 md:max-w-2xl md:p-10 lg:max-w-4xl lg:p-14"}>
-      <h2 id={id} className="tracking-normal font-display font-bold italic text-white">
-        <span className={`block text-[27px] leading-[1.3] ${inline ? "" : "lg:text-4xl"}`}>{title[0]}</span>
-        <span className={`block text-[34px] leading-[1.15] ${inline ? "" : "lg:text-5xl"}`}>{title[1]}</span>
+      <h2 id={id} className="type-h2 text-white">
+        <span className="block">{title[0]}</span>
+        <span className="block">{title[1]}</span>
       </h2>
       <p className={`mt-4 text-base font-semibold leading-6 text-white ${inline ? "" : "lg:text-lg lg:leading-8"}`}>{description}</p>
       <ArrowLink to={cta.to} variant="white" className="mt-6">{cta.label}</ArrowLink>

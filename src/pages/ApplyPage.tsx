@@ -33,11 +33,11 @@ export default function ApplyPage() {
         <div className={container}>
           <section aria-labelledby="apply-title" className="md:grid md:grid-cols-2 md:items-center md:gap-12">
             <div>
-              <h1 id="apply-title" className="font-display text-[43px] font-bold italic leading-[1.05] text-forest md:text-6xl">
+              <h1 id="apply-title" className="type-h1 text-forest">
                 {applyHero.title.map((line) => <span key={line} className="block">{line}</span>)}
               </h1>
               <p className="mt-5 text-base font-bold leading-snug text-forest md:text-lg">{applyHero.description}</p>
-              <CtaLink to={applyHero.cta.to} variant="berry" size="lg" fullWidth className="mt-7 text-[15px] md:w-auto">
+              <CtaLink to={applyHero.cta.to} variant="berry" size="lg" fullWidth className="mt-7 text-base md:w-auto">
                 {applyHero.cta.label}
                 <ArrowRight size={18} aria-hidden="true" />
               </CtaLink>
@@ -48,16 +48,16 @@ export default function ApplyPage() {
           </section>
 
           <section id="jalur" aria-labelledby="path-title" className="mt-16 scroll-mt-24 md:mt-24">
-            <h2 id="path-title" className="font-display text-[38px] font-bold italic leading-tight text-forest">{choosePath.title}</h2>
+            <h2 id="path-title" className="type-h2 text-forest">{choosePath.title}</h2>
             <p className="mt-3 text-base text-forest/80 md:text-lg">{choosePath.description}</p>
             <div className="mt-8 flex flex-col gap-6 md:grid md:grid-cols-2 md:items-start">
               {pathCards.map((card) => {
                 const dark = card.slug === "growthwork";
                 return (
                   <article ref={revealRef} key={card.slug} aria-labelledby={`path-${card.slug}`} className={`rounded-3xl p-5 ${dark ? "bg-brand-green text-white" : "bg-white text-black"}`}>
-                    <p className={`text-[11px] font-bold uppercase tracking-wide ${dark ? "text-white" : "text-teal-deep"}`}>{card.audience}</p>
+                    <p className={`text-sm font-bold uppercase tracking-wide ${dark ? "text-white" : "text-teal-deep"}`}>{card.audience}</p>
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                      <h3 id={`path-${card.slug}`} className="font-brand text-[29px] leading-none">{card.name}</h3>
+                      <h3 id={`path-${card.slug}`} className="type-h3">{card.name}</h3>
                       {dark ? (
                         <img src={logoGrowthWork} alt="Logo GrowthWork" className="w-[110px] shrink-0" />
                       ) : (
@@ -72,11 +72,11 @@ export default function ApplyPage() {
                       {card.details.map((detail) => (
                         <div key={detail.title} className={`border-t py-4 ${dark ? "border-white/30" : "border-black/15"}`}>
                           <dt className="font-display text-[22px] font-bold">{detail.title}</dt>
-                          <dd className="mt-2 text-[15px] leading-snug">{detail.text}</dd>
+                          <dd className="mt-2 text-base leading-snug">{detail.text}</dd>
                         </div>
                       ))}
                     </dl>
-                    <CtaLink to={card.cta.to} variant={dark ? "white" : "berry"} size="lg" fullWidth className="mt-3 text-[15px]">
+                    <CtaLink to={card.cta.to} variant={dark ? "white" : "berry"} size="lg" fullWidth className="mt-3 text-base">
                       {card.cta.label}
                       <ArrowRight size={16} aria-hidden="true" />
                     </CtaLink>
@@ -90,7 +90,7 @@ export default function ApplyPage() {
 
       <section aria-labelledby="collab-title" className="bg-white py-12 md:py-20">
         <div className={container}>
-          <h2 id="collab-title" className="font-display text-[38px] font-bold italic leading-tight text-black md:text-5xl">{collaborate.title}</h2>
+          <h2 id="collab-title" className="type-h2 text-black">{collaborate.title}</h2>
           <p className="mt-4 text-base leading-snug text-black md:text-lg">{collaborate.description}</p>
           <ol className="relative mt-8 flex max-w-xl flex-col gap-8 md:mt-12 md:grid md:max-w-none md:grid-cols-4 md:gap-8">
             <span aria-hidden="true" className="absolute hidden bottom-6 left-5 top-6 w-0.5 bg-sage md:block md:bottom-auto md:left-5 md:right-[calc(25%-1.25rem+0.5rem)] md:top-5 md:h-0.5 md:w-auto" />
@@ -98,8 +98,8 @@ export default function ApplyPage() {
               <li key={step.title} className="relative flex items-center gap-4 before:absolute before:left-[19px] before:top-0 before:h-1/2 before:w-0.5 before:bg-sage after:absolute after:left-[19px] after:top-1/2 after:-bottom-8 after:w-0.5 after:bg-sage first-of-type:before:hidden last:after:hidden md:before:hidden md:after:hidden md:flex-col md:items-start md:gap-0">
                 <StepBadge number={step.number} tone={step.tone} className="relative z-10 md:shadow-[0_0_0_8px_white]" />
                 <div className="md:pt-5">
-                  <h3 className="font-brand text-base leading-tight text-black">{step.title}</h3>
-                  <p className="mt-3 text-[15px] leading-snug text-black md:max-w-[260px]">{step.description}</p>
+                  <h3 className="type-h3 text-black">{step.title}</h3>
+                  <p className="mt-3 text-base leading-snug text-black md:max-w-[260px]">{step.description}</p>
                 </div>
               </li>
             ))}
@@ -109,21 +109,21 @@ export default function ApplyPage() {
 
       <section aria-labelledby="contribute-title" className="bg-berry py-12 md:py-20">
         <div className={container}>
-          <h2 id="contribute-title" className="font-display text-[38px] font-bold italic leading-tight text-white md:text-5xl">{contribute.title}</h2>
+          <h2 id="contribute-title" className="type-h2 text-white">{contribute.title}</h2>
           <p className="mt-4 text-base font-bold leading-snug text-white md:text-lg">{contribute.description}</p>
           <ul className="mt-8 flex flex-col gap-4 md:grid md:grid-cols-3">
             {contribute.items.map((item) => (
               <li ref={revealRef} key={item.title} className="rounded-2xl bg-white p-4 text-black">
                 <div className="flex items-center gap-4">
                   {contributeIcons[item.icon]}
-                  <h3 className="font-display text-[22px] font-bold">{item.title}</h3>
+                  <h3 className="type-h3">{item.title}</h3>
                 </div>
                 <p className="mt-4 text-base leading-snug">{item.text}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm leading-snug text-white">{contribute.note}</p>
-          <CtaLink to={contribute.cta.to} variant="white" size="lg" fullWidth className="mt-4 border-teal-deep text-[15px] md:w-auto">
+          <p className="mt-6 text-base leading-snug text-white">{contribute.note}</p>
+          <CtaLink to={contribute.cta.to} variant="white" size="lg" fullWidth className="mt-4 border-teal-deep text-base md:w-auto">
             {contribute.cta.label}
             <ArrowRight size={16} aria-hidden="true" />
           </CtaLink>
@@ -133,12 +133,12 @@ export default function ApplyPage() {
       <div className="bg-[linear-gradient(to_bottom,#15c599,#23c89f_20%,#a7e9d8_62%,#f3fcfa)]">
         <section aria-labelledby="expect-title" className="py-12 md:py-20">
           <div className={container}>
-            <h2 id="expect-title" className="font-display text-[38px] font-bold italic leading-tight text-white md:text-5xl">{expectations.title}</h2>
+            <h2 id="expect-title" className="type-h2 text-white">{expectations.title}</h2>
             <p className="mt-4 text-base leading-snug text-white md:text-lg">{expectations.description}</p>
             <ul className="mt-8 flex flex-col gap-4 md:grid md:grid-cols-3">
               {expectations.items.map((item) => (
                 <li ref={revealRef} key={item.title} className="rounded-2xl bg-white p-5">
-                  <h3 className="font-display text-[26px] font-bold leading-tight text-forest">{item.title}</h3>
+                  <h3 className="type-h3 text-forest">{item.title}</h3>
                   <p className="mt-3 text-base leading-snug text-forest/80">{item.text}</p>
                 </li>
               ))}
@@ -148,15 +148,15 @@ export default function ApplyPage() {
 
         <section aria-labelledby="apply-faq-title" className="pb-14 md:pb-24">
           <div className={container}>
-            <h2 id="apply-faq-title" className="font-display text-[40px] font-bold italic leading-none text-white">{applyFaq.title}</h2>
+            <h2 id="apply-faq-title" className="type-h2 text-white">{applyFaq.title}</h2>
             <div className="mt-6 flex flex-col gap-12 md:grid md:grid-cols-[7fr_5fr] md:items-start md:gap-12">
               <FaqList label="Pertanyaan umum Apply" items={applyFaq.items} tone="glass" />
               <section ref={revealRef} aria-labelledby="apply-closing-title" className="rounded-3xl bg-berry p-5 md:p-10">
-                <h2 id="apply-closing-title" className="font-display text-[35px] font-bold italic leading-tight text-white">
+                <h2 id="apply-closing-title" className="type-h2 text-white">
                   {applyClosing.title.map((line) => <span key={line} className="block">{line}</span>)}
                 </h2>
                 <p className="mt-4 text-base leading-snug text-white">{applyClosing.description}</p>
-                <CtaLink to={applyClosing.cta.to} variant="white" size="lg" fullWidth className="mt-6 text-[15px]">
+                <CtaLink to={applyClosing.cta.to} variant="white" size="lg" fullWidth className="mt-6 text-base">
                   {applyClosing.cta.label}
                   <ArrowRight size={16} aria-hidden="true" />
                 </CtaLink>

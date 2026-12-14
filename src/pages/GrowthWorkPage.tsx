@@ -31,7 +31,7 @@ function Select({ id, label, icon: Icon, value, options, onChange }: { id: strin
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={`h-11 w-full appearance-none rounded-[5px] border border-black/60 bg-white pl-7 pr-7 text-xs md:h-10 ${value ? "text-nav-ink" : "text-[#9ca3af]"}`}
+        className={`h-11 w-full appearance-none rounded-[5px] border border-black/60 bg-white pl-7 pr-7 text-base md:h-10 ${value ? "text-nav-ink" : "text-[#9ca3af]"}`}
       >
         <option value="">{label}</option>
         {options.map((option) => <option key={option} value={option}>{option}</option>)}
@@ -48,14 +48,14 @@ function JobCard({ job }: { job: GrowthWorkJob }) {
       <Link to={`/apply/growthwork/${job.id}`} aria-labelledby={titleId} className="grid grid-cols-[52px_1fr] gap-x-[26px] rounded-[10px] border border-black/50 bg-[#f1f1f1] px-2 py-2 pr-4 transition-colors duration-150 hover:bg-white">
         <span aria-hidden="true" className="flex size-[52px] items-center justify-center rounded-full bg-brand-green text-xl font-bold text-white">CC</span>
         <div className="py-0.5">
-          <h2 id={titleId} className="text-base font-bold leading-tight text-black">{job.company}</h2>
-          <p className="mt-0.5 text-xs font-medium text-black/60">{job.industry}</p>
+          <h2 id={titleId} className="type-title text-black">{job.company}</h2>
+          <p className="mt-0.5 text-base font-medium text-black/60">{job.industry}</p>
           <ul aria-label="Peran dan fokus" className="mt-2 flex flex-wrap gap-x-2 gap-y-1.5">
             {[job.role, job.workMode, job.focus].map((tag) => (
-              <li key={tag} className="rounded-full border border-rose bg-rose/30 px-3 py-0.5 text-xs font-semibold leading-[17px] text-black">{tag}</li>
+              <li key={tag} className="rounded-full border border-rose bg-rose/30 px-3 py-0.5 text-base font-semibold leading-snug text-black">{tag}</li>
             ))}
           </ul>
-          <p className="mt-3 text-xs font-medium text-black">{job.pay}</p>
+          <p className="mt-3 text-base font-medium text-black">{job.pay}</p>
         </div>
       </Link>
     </li>
@@ -100,7 +100,7 @@ export default function GrowthWorkPage() {
         </Link>
         <p className="mt-1 text-base font-bold text-[#35574e]">{copy.lead}</p>
         <div className="mt-2 flex items-center justify-between gap-4">
-          <h1 className="font-brand text-[29px] leading-none text-forest md:text-4xl">{copy.name}</h1>
+          <h1 className="type-h1 text-forest">{copy.name}</h1>
           <img src={logoGrowthWork} alt="Logo GrowthWork" className="w-[96px] min-w-0 max-w-[40%] md:w-[150px]" />
         </div>
 
@@ -112,7 +112,7 @@ export default function GrowthWorkPage() {
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder={copy.searchPlaceholder}
-            className="h-11 min-w-0 flex-1 rounded-[5px] border border-black/60 bg-white px-3 text-sm text-nav-ink placeholder:text-[#9ca3af] md:h-10"
+            className="h-11 min-w-0 flex-1 rounded-[5px] border border-black/60 bg-white px-3 text-base text-nav-ink placeholder:text-[#9ca3af] md:h-10"
           />
           <button type="submit" aria-label="Cari loker" className="flex size-11 shrink-0 items-center justify-center rounded-[5px] bg-brand-green text-white hover:bg-teal-active md:size-10">
             <Search size={16} aria-hidden="true" />
@@ -130,7 +130,7 @@ export default function GrowthWorkPage() {
             {visible.map((job) => <JobCard key={job.id} job={job} />)}
           </ul>
         ) : (
-          <p role="status" className="py-10 text-center text-sm font-semibold text-nav-ink">{copy.emptyState}</p>
+          <p role="status" className="py-10 text-center text-base font-semibold text-nav-ink">{copy.emptyState}</p>
         )}
 
         {totalPages > 1 && (
@@ -140,7 +140,7 @@ export default function GrowthWorkPage() {
             </button>
             {pageItems(page, totalPages).map((item, index) =>
               item === "gap" ? (
-                <span key={`gap-${index}`} aria-hidden="true" className="flex w-6 items-center justify-center text-[13px] text-[#667870]">…</span>
+                <span key={`gap-${index}`} aria-hidden="true" className="flex w-6 items-center justify-center text-sm text-[#667870]">…</span>
               ) : (
                 <button
                   key={item}
@@ -148,7 +148,7 @@ export default function GrowthWorkPage() {
                   onClick={() => goTo(item)}
                   aria-label={`Halaman ${item}`}
                   aria-current={item === page ? "page" : undefined}
-                  className={`flex size-11 items-center justify-center rounded-lg text-[13px] md:size-9 ${item === page ? "bg-brand-green font-semibold text-nav-ink" : "border border-nav-line bg-white font-medium text-[#35574e]"}`}
+                  className={`flex size-11 items-center justify-center rounded-lg text-sm md:size-9 ${item === page ? "bg-brand-green font-semibold text-nav-ink" : "border border-nav-line bg-white font-medium text-[#35574e]"}`}
                 >
                   {item}
                 </button>
@@ -159,7 +159,7 @@ export default function GrowthWorkPage() {
             </button>
           </nav>
         )}
-        <p className="mt-6 text-[11px] text-[#667870]">{copy.perPageNote}</p>
+        <p className="mt-6 text-base text-[#667870]">{copy.perPageNote}</p>
       </section>
     </main>
   );

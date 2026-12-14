@@ -18,7 +18,7 @@ const MAX_CV_BYTES = 5 * 1024 * 1024;
 type Field = "cv" | "name" | "birth" | "experience";
 type Errors = Partial<Record<Field, string>>;
 
-const inputClass = "w-full rounded-lg border border-nav-line bg-white px-3 text-[13px] text-nav-ink placeholder:text-[#99a39e] focus:border-brand-green";
+const inputClass = "w-full rounded-lg border border-nav-line bg-white px-3 text-sm text-nav-ink placeholder:text-[#99a39e] focus:border-brand-green";
 
 function validateCv(file: File | null): string | undefined {
   if (!file) return "Unggah CV kamu dulu.";
@@ -29,11 +29,11 @@ function validateCv(file: File | null): string | undefined {
 }
 
 function Label({ htmlFor, children }: { htmlFor: string; children: string }) {
-  return <label htmlFor={htmlFor} className="block text-[13px] font-medium text-nav-ink">{children}</label>;
+  return <label htmlFor={htmlFor} className="block text-base font-medium text-nav-ink">{children}</label>;
 }
 
 function ErrorText({ id, message }: { id: string; message?: string }) {
-  return message ? <p id={id} role="alert" className="mt-1.5 text-xs font-semibold text-berry">{message}</p> : null;
+  return message ? <p id={id} role="alert" className="mt-1.5 text-base font-semibold text-berry">{message}</p> : null;
 }
 
 function Done() {
@@ -42,13 +42,13 @@ function Done() {
     <main className="bg-white">
       <div className="mx-auto w-full max-w-3xl px-6 pb-14 pt-10 md:px-8 md:pt-14">
         <BackLink to={done.primary.to} label={done.back} />
-        <p className="mt-6 text-[11px] font-bold uppercase text-forest">{done.eyebrow}</p>
+        <p className="mt-6 text-sm font-bold uppercase text-forest">{done.eyebrow}</p>
         <p className="mt-5 font-brand text-[29px] leading-none text-forest">{copy.name}</p>
-        <h1 className="mt-4 font-display text-[39px] font-bold italic leading-tight text-forest">{done.title}</h1>
+        <h1 className="type-h1 mt-4 text-forest">{done.title}</h1>
         <p role="status" className="mt-2 text-base font-bold text-[#35574e]">{done.description}</p>
         <div className="mt-8 flex flex-col gap-3 md:flex-row">
-          <CtaLink to={done.primary.to} variant="berry" size="lg" fullWidth className="min-h-[52px] text-[15px] font-bold md:w-auto">{done.primary.label}</CtaLink>
-          <CtaLink to={done.secondary.to} variant="white" size="lg" fullWidth className="min-h-[52px] !border-teal-deep text-[15px] font-bold text-forest md:w-auto">
+          <CtaLink to={done.primary.to} variant="berry" size="lg" fullWidth className="min-h-[52px] text-base font-bold md:w-auto">{done.primary.label}</CtaLink>
+          <CtaLink to={done.secondary.to} variant="white" size="lg" fullWidth className="min-h-[52px] !border-teal-deep text-base font-bold text-forest md:w-auto">
             {done.secondary.label}
             <ArrowRight size={18} aria-hidden="true" />
           </CtaLink>
@@ -108,19 +108,19 @@ export default function GrowthWorkApplyPage() {
             <BackLink to={`/apply/growthwork/${job.id}`} label="Kembali" />
           </div>
           <h1 id="apply-title" className="sr-only">Lamar {job.title}</h1>
-          <p className="mt-3 text-xs text-[#667870]">{f.intro}</p>
+          <p className="mt-3 text-base text-[#667870]">{f.intro}</p>
 
           <div className="mt-[19px]">
-            <p id="cv-label" className="text-[13px] font-medium text-nav-ink">{f.cv.label}</p>
+            <p id="cv-label" className="text-base font-medium text-nav-ink">{f.cv.label}</p>
             <input ref={fileInput} id="apply-cv" type="file" accept="application/pdf,.pdf" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(event) => pickCv(event.target.files?.[0] ?? null)} />
             {cv ? (
               <div className="mt-[11px] flex min-h-[71px] items-center gap-3 rounded-lg border border-brand-green bg-mint-wash px-4">
                 <FileText size={20} aria-hidden="true" className="shrink-0 text-teal-deep" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-semibold text-[#35574e]">{cv.name}</p>
-                  <p className="text-[11px] text-[#667870]">{(cv.size / 1024 / 1024).toFixed(2)} MB</p>
+                  <p className="truncate text-base font-semibold text-[#35574e]">{cv.name}</p>
+                  <p className="text-base text-[#667870]">{(cv.size / 1024 / 1024).toFixed(2)} MB</p>
                 </div>
-                <button type="button" id="cv-button" onClick={() => fileInput.current?.click()} className="btn-glow min-h-11 rounded-md px-1 text-xs font-semibold text-teal-deep underline underline-offset-2">Ganti</button>
+                <button type="button" id="cv-button" onClick={() => fileInput.current?.click()} className="btn-glow min-h-11 rounded-md px-1 text-sm font-semibold text-teal-deep underline underline-offset-2">Ganti</button>
                 <button type="button" onClick={clearCv} aria-label="Hapus file CV" className="flex size-11 items-center justify-center text-[#667870]"><X size={16} aria-hidden="true" /></button>
               </div>
             ) : (
@@ -132,8 +132,8 @@ export default function GrowthWorkApplyPage() {
                 onClick={() => fileInput.current?.click()}
                 className={`mt-[11px] flex min-h-[71px] w-full flex-col items-center justify-center rounded-lg border border-dashed bg-mint-wash ${errors.cv ? "border-berry" : "border-brand-green"}`}
               >
-                <span id="cv-button-text" className="text-[13px] font-semibold text-[#35574e]">{f.cv.button}</span>
-                <span id="cv-hint" className="mt-0.5 text-[11px] text-[#667870]">{f.cv.hint}</span>
+                <span id="cv-button-text" className="text-sm font-semibold text-[#35574e]">{f.cv.button}</span>
+                <span id="cv-hint" className="mt-0.5 text-sm text-[#667870]">{f.cv.hint}</span>
               </button>
             )}
             <ErrorText id="cv-error" message={errors.cv} />
@@ -159,7 +159,7 @@ export default function GrowthWorkApplyPage() {
         </div>
         <div className="bg-white">
           <div className="mx-auto w-full max-w-3xl px-4 py-4 md:px-8">
-            <button type="submit" className="btn-glow flex min-h-[46px] w-full items-center justify-center rounded-[10px] bg-brand-green text-[15px] font-semibold text-nav-ink hover:bg-teal-active">
+            <button type="submit" className="btn-glow flex min-h-[46px] w-full items-center justify-center rounded-[10px] bg-brand-green text-base font-semibold text-nav-ink hover:bg-teal-active">
               {f.submit}
             </button>
           </div>

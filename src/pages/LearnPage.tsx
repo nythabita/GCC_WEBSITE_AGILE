@@ -21,7 +21,7 @@ export default function LearnPage() {
             <div className="md:grid md:grid-cols-2 md:items-center md:gap-12">
               <div>
                 <Eyebrow>{hero.eyebrow}</Eyebrow>
-                <h1 id="learn-title" className="type-h1 mt-4 text-forest">
+                <h1 id="learn-title" className="type-h1 type-h1 mt-4 text-forest">
                   <span className="block">{hero.title[0]}</span>
                   <span className="block">{hero.title[1]}</span>
                 </h1>
@@ -31,7 +31,7 @@ export default function LearnPage() {
                   {/* Text link on mobile (Figma); outlined button from md so it sits next to the main one with room. */}
                   <Link
                     to={hero.secondary.to}
-                    className="btn-glow mt-4 inline-block self-center rounded-md px-1 text-sm font-semibold text-teal-deep underline underline-offset-4 md:mt-0 md:inline-flex md:min-h-13 md:items-center md:self-auto md:rounded-lg md:border md:border-forest/30 md:bg-white/60 md:px-6 md:text-[15px] md:no-underline md:hover:border-forest md:hover:bg-white"
+                    className="btn-glow mt-4 inline-block self-center rounded-md px-1 text-sm font-semibold text-teal-deep underline underline-offset-4 md:mt-0 md:inline-flex md:min-h-13 md:items-center md:self-auto md:rounded-lg md:border md:border-forest/30 md:bg-white/60 md:px-6 md:text-base md:no-underline md:hover:border-forest md:hover:bg-white"
                   >
                     {hero.secondary.label}
                   </Link>
@@ -57,7 +57,7 @@ export default function LearnPage() {
           <div className="md:grid md:grid-cols-2 md:gap-x-16 lg:gap-x-24">
             <div className="flex items-start justify-between gap-3 md:contents">
               <div className="min-w-0 md:col-start-1 md:row-start-1">
-                <h2 id="learn-camp" className="type-h2 text-berry">{camp.name}</h2>
+                <h2 id="learn-camp" className="type-title type-h2 text-berry">{camp.name}</h2>
                 <p className="type-h3 mt-5 text-forest md:mt-6">
                   {camp.tagline.map((line) => <span key={line} className="block">{line}</span>)}
                 </p>
@@ -79,7 +79,7 @@ export default function LearnPage() {
               ))}
             </dl>
             <div className="md:col-start-1 md:row-start-4 md:mt-8">
-              <h3 className="type-body mt-6 text-forest md:mt-0">{camp.overviewTitle}</h3>
+              <h3 className="type-title type-body mt-6 text-forest md:mt-0">{camp.overviewTitle}</h3>
               <CheckList items={camp.overview} className="mt-6 !gap-[46px] md:mt-5 md:grid md:grid-cols-2 md:!gap-x-8 md:!gap-y-4" />
             </div>
             <div className="md:col-start-1 md:row-start-5 md:mt-8">

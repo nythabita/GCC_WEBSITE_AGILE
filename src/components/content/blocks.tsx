@@ -13,11 +13,11 @@ export function PageContainer({ children, className = "" }: { children: ReactNod
 }
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`font-ui text-[11px] font-semibold uppercase tracking-wide text-forest ${className}`}>{children}</p>;
+  return <p className={`font-ui text-sm font-semibold uppercase tracking-wide text-forest ${className}`}>{children}</p>;
 }
 
 export function DisplayTitle({ children, as: Tag = "h2", className = "" }: { children: ReactNode; as?: "h1" | "h2" | "h3"; className?: string }) {
-  return <Tag className={`font-display text-[28px] font-bold leading-[1.1] text-forest md:text-[40px] ${className}`}>{children}</Tag>;
+  return <Tag className={`${Tag === "h1" ? "type-h1" : Tag === "h3" ? "type-h3" : "type-h2"} text-forest ${className}`}>{children}</Tag>;
 }
 
 export function BackLink({ to, children }: { to: string; children: ReactNode }) {
@@ -31,7 +31,7 @@ export function BackLink({ to, children }: { to: string; children: ReactNode }) 
 
 export function ArrowLink({ to, children, variant = "rose", size = "lg", className = "", fullWidth = true }: { to: string; children: ReactNode; className?: string } & Pick<ButtonStyleOptions, "variant" | "size" | "fullWidth">) {
   return (
-    <CtaLink to={to} variant={variant} size={size} fullWidth={fullWidth} className={`text-[15px] ${className}`}>
+    <CtaLink to={to} variant={variant} size={size} fullWidth={fullWidth} className={`text-base ${className}`}>
       {children}
       <ArrowRight size={16} aria-hidden="true" />
     </CtaLink>
@@ -42,7 +42,7 @@ export function ArrowLink({ to, children, variant = "rose", size = "lg", classNa
 export function ActionRow({ to, children, tone = "rose" }: { to: string; children: ReactNode; tone?: "rose" | "mint" }) {
   const tones = { rose: "bg-rose text-white hover:bg-rose-hover", mint: "bg-mint text-forest hover:bg-sage" };
   return (
-    <CtaLink plain fill={tone === "rose" ? "light" : "berry"} to={to} className={`flex min-h-[52px] items-center justify-between rounded-xl px-4 text-[15px] font-semibold ${tones[tone]}`}>
+    <CtaLink plain fill={tone === "rose" ? "light" : "berry"} to={to} className={`flex min-h-[52px] items-center justify-between rounded-xl px-4 text-base font-semibold ${tones[tone]}`}>
       <span>{children}</span>
       <ArrowRight size={18} aria-hidden="true" />
     </CtaLink>
@@ -58,11 +58,11 @@ export function PhotoFrame({ src, alt, caption, className = "" }: { src?: string
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-forest/70">
             <Camera size={18} aria-hidden="true" />
-            <span className="text-xs">Frame foto dokumentasi • 16:10</span>
+            <span className="text-sm">Frame foto dokumentasi • 16:10</span>
           </div>
         )}
       </div>
-      <figcaption className="px-4 py-2.5 text-xs font-semibold text-white">{caption}</figcaption>
+      <figcaption className="px-4 py-2.5 text-base font-semibold text-white">{caption}</figcaption>
     </figure>
   );
 }
@@ -90,7 +90,7 @@ export function FaqList({ items, label, tone = "mint" }: { items: FaqItem[]; lab
                 {expanded ? <Minus size={16} aria-hidden="true" className="mt-1 shrink-0" /> : <Plus size={16} aria-hidden="true" className="mt-1 shrink-0" />}
               </button>
             </h3>
-            {expanded && <p id={panelId} className={`px-4 pb-5 text-[15px] leading-snug ${tone === "white" ? "text-black" : "text-forest/80"}`}>{item.answer}</p>}
+            {expanded && <p id={panelId} className={`px-4 pb-5 text-base leading-snug ${tone === "white" ? "text-black" : "text-forest/80"}`}>{item.answer}</p>}
           </li>
         );
       })}
@@ -101,7 +101,7 @@ export function FaqList({ items, label, tone = "mint" }: { items: FaqItem[]; lab
 export function ClosingCta({ title, description, cta }: { title: ReactNode; description: string; cta: { label: string; to: string } }) {
   return (
     <section ref={revealRef} aria-label="Ajakan bertindak" className="rounded-2xl bg-mint p-5 md:p-10">
-      <h2 className="font-display text-[28px] font-bold leading-[1.1] text-forest md:text-4xl">{title}</h2>
+      <h2 className="type-h2 text-forest">{title}</h2>
       <p className="mt-4 text-base leading-snug text-forest/80">{description}</p>
       <ArrowLink to={cta.to} className="mt-7">{cta.label}</ArrowLink>
     </section>
@@ -130,8 +130,8 @@ export function StepTimeline({ steps }: { steps: Step[] }) {
         <li key={step.title} className="relative flex items-start gap-4">
           <StepBadge number={step.number} tone={step.tone} />
           <div className="pt-1">
-            <h3 className="font-sub text-lg font-semibold text-forest">{step.title}</h3>
-            <p className="mt-1 text-[15px] leading-snug text-forest/80">{step.description}</p>
+            <h3 className="type-title text-forest">{step.title}</h3>
+            <p className="mt-1 text-base leading-snug text-forest/80">{step.description}</p>
           </div>
         </li>
       ))}

@@ -7,9 +7,9 @@ import CtaLink from "../UI/cta-link";
 import { useAuth } from "../../auth/AuthContext";
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center border-b-2 px-1 text-[15px] font-semibold transition-colors duration-150 ${isActive ? "border-teal-deep text-nav-ink" : "border-transparent text-nav-ink/70 hover:text-nav-ink"}`;
+  `inline-flex min-h-11 items-center border-b-2 px-1 text-base font-semibold transition-colors duration-150 ${isActive ? "border-teal-deep text-nav-ink" : "border-transparent text-nav-ink/70 hover:text-nav-ink"}`;
 
-const drawerLinkClass = "flex min-h-12 flex-1 items-center rounded-xl px-4 text-[15px] font-medium text-nav-ink";
+const drawerLinkClass = "flex min-h-12 flex-1 items-center rounded-xl px-4 text-base font-medium text-nav-ink";
 
 export default function Navbar() {
   const { session, services } = useAuth();
@@ -95,8 +95,8 @@ export default function Navbar() {
               </button>
               {accountOpen && (
                 <ul id="account-menu" className="absolute right-0 top-[calc(100%+8px)] z-50 w-48 overflow-hidden rounded-2xl border border-nav-line bg-paper-soft p-2 shadow-sm">
-                  <li><Link to="/profil" onClick={() => setAccountOpen(false)} className="flex min-h-11 items-center rounded-xl px-3 text-[15px] font-semibold text-nav-ink hover:bg-mint">Profil</Link></li>
-                  <li><button type="button" disabled={signingOut} onClick={() => void logout()} className="flex min-h-11 w-full items-center rounded-xl px-3 text-left text-[15px] font-semibold text-teal-deep hover:bg-mint disabled:opacity-60">{signingOut ? "Keluar…" : "Logout"}</button></li>
+                  <li><Link to="/profil" onClick={() => setAccountOpen(false)} className="flex min-h-11 items-center rounded-xl px-3 text-base font-semibold text-nav-ink hover:bg-mint">Profil</Link></li>
+                  <li><button type="button" disabled={signingOut} onClick={() => void logout()} className="flex min-h-11 w-full items-center rounded-xl px-3 text-left text-base font-semibold text-teal-deep hover:bg-mint disabled:opacity-60">{signingOut ? "Keluar…" : "Logout"}</button></li>
                 </ul>
               )}
             </div>
@@ -105,7 +105,7 @@ export default function Navbar() {
 
         {/* Mobile: current section + menu button */}
         <div className="flex items-center gap-5 lg:hidden">
-          <span className="relative pb-1.5 text-[13px] font-semibold text-nav-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-teal-deep">
+          <span className="relative pb-1.5 text-sm font-semibold text-nav-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-teal-deep">
             {sectionLabel}
           </span>
           <button
@@ -181,7 +181,7 @@ export default function Navbar() {
               </CtaLink>
             </div>
 
-            <p className="mt-4 text-xs leading-snug text-nav-ink/70">Pilih halaman atau tutup menu untuk melanjutkan.</p>
+            <p className="mt-4 text-base leading-snug text-nav-ink/70">Pilih halaman atau tutup menu untuk melanjutkan.</p>
 
             <ul className="mt-5 flex flex-col">
               {session && <li><Link to="/profil" onClick={close} className="flex min-h-11 items-center text-sm font-semibold text-teal-deep">Profil</Link></li>}
@@ -194,7 +194,7 @@ export default function Navbar() {
           </nav>
         </div>
       )}
-      {logoutError && <p role="alert" className="page-container py-2 text-sm text-berry">{logoutError}</p>}
+      {logoutError && <p role="alert" className="page-container py-2 text-base text-berry">{logoutError}</p>}
     </header>
   );
 }

@@ -10,7 +10,7 @@ export type ButtonStyleOptions = {
   effect?: "sweep" | "glow" | "none";
 };
 
-const legacyFont = "font-brand font-medium";
+const legacyFont = "font-body font-semibold";
 const uiFont = "font-ui font-semibold";
 
 const variants: Record<ButtonVariant, string> = {
