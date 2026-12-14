@@ -21,11 +21,11 @@ export default function LearnPage() {
             <div className="md:grid md:grid-cols-2 md:items-center md:gap-12">
               <div>
                 <Eyebrow>{hero.eyebrow}</Eyebrow>
-                <h1 id="learn-title" className="mt-4 font-display font-bold italic tracking-normal text-forest">
-                  <span className="block text-[31px] leading-[1.25] md:text-4xl">{hero.title[0]}</span>
-                  <span className="block text-[43px] leading-[1.1] md:text-[56px]">{hero.title[1]}</span>
+                <h1 id="learn-title" className="type-h1 mt-4 text-forest">
+                  <span className="block">{hero.title[0]}</span>
+                  <span className="block">{hero.title[1]}</span>
                 </h1>
-                <p className="-mr-5 mt-2 text-base font-semibold leading-6 text-forest md:mr-0 md:text-lg">{hero.description}</p>
+                <p className="type-body mt-2 font-semibold text-forest">{hero.description}</p>
                 <div className="mt-7 flex flex-col md:flex-row md:items-center md:gap-4">
                   <ArrowLink to={hero.cta.to} variant="berry" className="md:w-auto">{hero.cta.label}</ArrowLink>
                   {/* Text link on mobile (Figma); outlined button from md so it sits next to the main one with room. */}
@@ -57,8 +57,8 @@ export default function LearnPage() {
           <div className="md:grid md:grid-cols-2 md:gap-x-16 lg:gap-x-24">
             <div className="flex items-start justify-between gap-3 md:contents">
               <div className="min-w-0 md:col-start-1 md:row-start-1">
-                <h2 id="learn-camp" className="font-brand text-[30px] leading-none tracking-normal text-berry md:text-5xl">{camp.name}</h2>
-                <p className="mt-5 font-display text-[22px] font-bold leading-[1.3] tracking-normal text-forest md:mt-6 md:text-3xl">
+                <h2 id="learn-camp" className="type-h2 text-berry">{camp.name}</h2>
+                <p className="type-h3 mt-5 text-forest md:mt-6">
                   {camp.tagline.map((line) => <span key={line} className="block">{line}</span>)}
                 </p>
               </div>
@@ -66,20 +66,20 @@ export default function LearnPage() {
                 <img src={logoGrowthCamp} alt="" aria-hidden="true" className="h-auto w-[84px] shrink-0 md:col-start-2 md:row-start-1 md:w-[150px] md:justify-self-end" />
               </span>
             </div>
-            <p className="-mr-2.5 mt-6 text-base font-bold leading-6 text-forest md:col-start-1 md:row-start-2 md:mr-0 md:max-w-xl md:text-lg md:leading-7">{camp.description}</p>
+            <p className="type-body mt-6 font-bold text-forest md:col-start-1 md:row-start-2 md:max-w-xl">{camp.description}</p>
             <div className="md:col-start-2 md:row-span-4 md:row-start-2 md:self-center">
               <Polaroid wide lazy size="md:max-w-[520px]" frame="bg-[#fbf6ee]" src={camp.photo.src} alt={camp.photo.alt} caption={camp.photo.caption} />
             </div>
             <dl className="mt-6 flex flex-col gap-3 md:col-start-1 md:row-start-3 md:mt-8 md:grid md:grid-cols-2 md:gap-4">
               {camp.facts.map((fact) => (
                 <div key={fact.label} className="md:rounded-2xl md:bg-mint-pale md:p-5">
-                  <dt className="text-base font-semibold text-forest">{fact.label}</dt>
-                  <dd className="-mr-3 mt-1 text-base font-semibold leading-6 text-forest/80 md:mr-0">{fact.value}</dd>
+                  <dt className="type-body font-semibold text-forest">{fact.label}</dt>
+                  <dd className="type-body mt-1 font-semibold text-forest/80">{fact.value}</dd>
                 </div>
               ))}
             </dl>
             <div className="md:col-start-1 md:row-start-4 md:mt-8">
-              <h3 className="mt-6 text-[18px] font-semibold leading-6 text-forest md:mt-0 md:text-xl">{camp.overviewTitle}</h3>
+              <h3 className="type-body mt-6 font-semibold text-forest md:mt-0">{camp.overviewTitle}</h3>
               <CheckList items={camp.overview} className="mt-6 !gap-[46px] md:mt-5 md:grid md:grid-cols-2 md:!gap-x-8 md:!gap-y-4" />
             </div>
             <div className="md:col-start-1 md:row-start-5 md:mt-8">
