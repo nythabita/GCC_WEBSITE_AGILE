@@ -64,7 +64,7 @@ export function usePosts(key: string) {
 export const visible = (posts: Post[]) => posts.filter((post) => !post.hidden);
 export const newestFirst = (posts: Post[]) => [...posts].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
-export function ratingStats(posts: Post[]) {
+export function ratingStats(posts: Pick<Post, "rating">[]) {
   const rated = posts.filter((post) => post.rating);
   const total = rated.reduce((sum, post) => sum + (post.rating ?? 0), 0);
   return {
