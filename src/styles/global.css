@@ -106,9 +106,9 @@
   --font-ui: "Inter Variable", Inter, system-ui, sans-serif;
   --font-sub: "Montserrat Variable", Montserrat, system-ui, sans-serif;
   --font-display: "EB Garamond", "Apple Garamond", Garamond, Georgia, serif;
-  /* Type system v2: two families only. Heading = EB Garamond, body = Inter. */
+  /* Type system v2: two families only. Heading = EB Garamond, body = Montserrat. */
   --font-heading: "GCC Heading", "EB Garamond", Garamond, Georgia, serif;
-  --font-body: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-body: "Montserrat Variable", Montserrat, system-ui, sans-serif;
   --font-plain: Arial, Helvetica, sans-serif;
   --font-editorial: "EB Garamond", "Apple Garamond", Garamond, Georgia, serif;
 }
