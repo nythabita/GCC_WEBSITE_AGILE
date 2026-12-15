@@ -251,6 +251,8 @@ test('Profil shows the account, saves a new name and lists submission status', a
   }] }));
   await page.goto('/profil');
   await expect(page.getByRole('heading', { name: 'Profil Saya' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Badge & Sertifikasi' })).toBeVisible();
+  await expect(page.getByText('Dalam Pengembangan', { exact: true })).toBeVisible();
   await expect(page.getByText('tester@example.com').first()).toBeVisible();
   await expect(page.getByText(/^Terkirim /)).toBeVisible();
   await expect(page.getByText('Belum diisi')).toBeVisible();
