@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://gcc-test.supabase.co/**', (route) => route.abort());
 });
 
-async function completeForm(page: Page, steps = 4) {
+async function completeForm(page: Page, steps = 2) {
   await expect(page.locator('form')).toBeVisible();
   for(let i=0;i<steps;i++) {
     for(const group of await page.locator('form fieldset[data-field]').all()) {
@@ -37,7 +37,8 @@ async function completeForm(page: Page, steps = 4) {
     }
     await page.locator('form button[type=submit]').click();
   }
-  if (steps === 4) await expect(page.getByRole('button',{name:'Kirim Pengajuan',exact:true})).toBeEnabled();
+  if (await page.locator('input[name=consent]').count()) await page.locator('input[name=consent]').check();
+  if (steps === 2) await expect(page.getByRole('button',{name:'Kirim Pengajuan',exact:true})).toBeEnabled();
 }
 
 test('a logged-out visitor must sign in before accessing a program form', async ({page})=> {
@@ -146,21 +147,25 @@ test('GrowthWork application validates the CV and shows the confirmation', async
 });
 
 // The GrowthClient form still saves under the backend slug 'growthconnect'.
-for(const [slug,path] of [['growthcamp','/learn/growthcamp/form'],['growthconnect','/apply/growthclient/form']] as const) {
+for(const [slug,path] of [['growthcamp','/learn/growthcamp/form'],['growthx','/apply/growthx/form'],['growthconnect','/apply/growthclient/form']] as const) {
   test(`${slug}: failed save preserves form, successful save shows server receipt, reload shows existing submission`, async({page})=> {
     await signInFixture(page); let fail=true; let stored=false; let posts=0;
-    const receipt={id:savedId,user_id:owner,program_slug:slug,form_version:1,submitted_at:'2026-11-18T00:00:00Z'};
+    const receipt={id:savedId,user_id:owner,program_slug:slug,form_version:2,submitted_at:'2026-11-18T00:00:00Z'};
     await page.route('**/rest/v1/program_applications*',async route=> {
       if(route.request().method()==='POST') {
-        posts++; const payload=route.request().postDataJSON(); expect(Object.keys(payload).sort()).toEqual(['answers','program_slug']); expect(payload.program_slug).toBe(slug);
+        posts++; const payload=route.request().postDataJSON(); expect(Object.keys(payload).sort()).toEqual(['answers','form_version','program_slug']); expect(payload.program_slug).toBe(slug); expect(payload.form_version).toBe(2);
         if(fail){await route.fulfill({status:503,body:'unavailable'});return;}
         stored=true;await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify([receipt])});
       }else await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(stored?[receipt]:[])});
     });
-    await page.goto(path); await completeForm(page);
+    await page.goto(path);
+    await expect(page.getByText('Langkah 1 dari 3')).toBeVisible();
+    await completeForm(page);
+    await expect(page.getByText('Langkah 3 dari 3')).toBeVisible();
+    await expect(page.getByText('tester@example.com', { exact: true }).first()).toBeVisible();
     await page.getByRole('button',{name:'Kirim Pengajuan',exact:true}).click();
     await expect(page.getByRole('alert')).toBeVisible(); await expect(page.getByText(savedId,{exact:true})).toHaveCount(0);
-    await expect(page.getByRole('heading',{name:/Review/})).toBeVisible();
+    await expect(page.getByRole('heading',{name:/Tinjau jawaban/})).toBeVisible();
     fail=false; await page.getByRole('button',{name:'Kirim Pengajuan',exact:true}).click();
     await expect(page.getByText(savedId,{exact:true})).toBeVisible(); expect(posts).toBe(2);
     await page.reload(); await expect(page.getByText(savedId,{exact:true})).toBeVisible();
@@ -253,7 +258,7 @@ test('Profil shows the account, saves a new name and lists submission status', a
   await expect(page.getByRole('heading', { name: 'Profil Saya' })).toBeVisible();
   await expect(page.getByText('tester@example.com').first()).toBeVisible();
   await expect(page.getByText(/^Terkirim /)).toBeVisible();
-  await expect(page.getByText('Belum diisi')).toBeVisible();
+  await expect(page.getByText('Belum diisi', { exact: true })).toHaveCount(2);
   await page.locator('#profil-name').fill('Nama Baru');
   await page.getByRole('button', { name: 'Simpan perubahan' }).click();
   await expect(page.getByText('Tersimpan')).toBeVisible();

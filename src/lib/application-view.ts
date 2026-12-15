@@ -1,5 +1,5 @@
-import { formConfigs, type ProgramSlug } from '../../shared/forms';
-import type { Answers, Field } from '../../shared/form-types';
+import { formConfigs, legacyFormConfigs, type FormVersion, type ProgramSlug } from '../../shared/forms.ts';
+import type { Answers, Field } from '../../shared/form-types.ts';
 
 // Turns stored answers back into readable label/value rows, following the same form configuration the user filled in.
 export type AnswerRow = { label: string; value: string };
@@ -45,6 +45,11 @@ function rowsFor(field: Field, answers: Answers): AnswerRow[] {
   }
 }
 
-export function describeAnswers(slug: ProgramSlug, answers: Answers): AnswerRow[] {
-  return formConfigs[slug].steps.flatMap((step) => step.fields.flatMap((field) => rowsFor(field, answers)));
+export function describeFields(fields: Field[], answers: Answers): AnswerRow[] {
+  return fields.flatMap(field => rowsFor(field, answers));
+}
+
+export function describeAnswers(slug: ProgramSlug, answers: Answers, version: FormVersion): AnswerRow[] {
+  const config = (version === 1 ? legacyFormConfigs : formConfigs)[slug];
+  return describeFields([...config.steps.flatMap(step => step.fields), ...(config.review.fields ?? [])], answers);
 }

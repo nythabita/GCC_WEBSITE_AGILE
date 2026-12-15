@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { fixtures } from './test-fixtures.ts';
-import { buildFormSchema } from './build-form-schema.ts';
+import { validateAnswers } from '../shared/forms.ts';
+import { describeAnswers } from '../src/lib/application-view.ts';
+import { buildFormSchema, buildFormV2Migration } from './build-form-schema.ts';
 const owner = '11111111-1111-4111-8111-111111111111';
 const other = '22222222-2222-4222-8222-222222222222';
 
@@ -46,6 +48,34 @@ test('Postgres enforces private immutable submissions, validation, owner default
     ] as const) await assert.rejects(db.query('INSERT INTO public.program_applications(program_slug,answers) VALUES($1,$2)',[slug,answers]),/check constraint/);
     await db.exec('RESET ROLE'); await db.exec(buildFormSchema()); await db.exec(accounts);
     assert.equal((await db.query('SELECT * FROM public.program_applications')).rows.length, 3, 'rerun preserves submissions');
+    const v2 = {
+      growthcamp: { name: 'Student B', contactType: 'email', contact: 'student@example.com', goals: ['Riset pelanggan'], hours: 'Belum tahu' },
+      growthx: { name: 'Student B', contactType: 'email', contact: 'student@example.com', areas: ['Analisis data'], experience: 'Saya mengolah data.', availability: 'Sabtu, 4 jam', consent: 'yes' },
+      growthconnect: { name: 'Student B', contactType: 'email', contact: 'student@example.com', city: 'Bandung', bizName: 'Kedai B', product: 'Makanan', problem: 'Pesanan turun.', change: 'Mengetahui penyebabnya.' },
+    } as const;
+    const migration = await readFile(new URL('./forms-v2.generated.sql', import.meta.url), 'utf8');
+    assert.equal(migration.replaceAll('\r\n', '\n'), buildFormV2Migration(), 'generated migration is current');
+    await db.exec(migration);
+    await db.exec("SET ROLE authenticated; SET request.jwt.claim.sub = '" + other + "'");
+    for (const slug of ['growthcamp', 'growthx', 'growthconnect'] as const) {
+      assert.deepEqual(validateAnswers(slug, v2[slug]), {});
+      const saved = await db.query<{form_version:number}>(
+        'INSERT INTO public.program_applications(program_slug, form_version, answers) VALUES ($1, 2, $2) RETURNING form_version', [slug, v2[slug]]
+      );
+      assert.equal(saved.rows[0].form_version, 2);
+    }
+    const autofill = await db.query<{source_program:string; answers:Record<string,string>}>(
+      "SELECT * FROM public.get_application_autofill('growthx')"
+    );
+    assert.equal(autofill.rows.length, 1);
+    assert.equal(autofill.rows[0].answers.name, 'Student B');
+    assert.ok(!('problem' in autofill.rows[0].answers));
+    assert.ok(validateAnswers('growthx', { ...v2.growthx, consent: '' }).consent);
+    assert.ok(describeAnswers('growthcamp', fixtures.growthcamp, 1).some(row => row.value === fixtures.growthcamp.why));
+    assert.equal((await db.query("SELECT * FROM public.program_applications WHERE form_version = 1")).rows.length, 0);
+    await db.exec('RESET ROLE');
+    assert.equal((await db.query("SELECT * FROM public.program_applications WHERE form_version = 1")).rows.length, 3);
+    await db.query('DELETE FROM auth.users WHERE id=$1', [other]);
     await db.query('DELETE FROM auth.users WHERE id=$1', [owner]);
     assert.equal((await db.query('SELECT * FROM public.program_applications')).rows.length, 0);
   } finally { await db.close(); }

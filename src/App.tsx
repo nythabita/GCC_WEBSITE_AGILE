@@ -20,8 +20,7 @@ import LoginPage from "./pages/LoginPage";
 import MyApplicationsPage from "./pages/MyApplicationsPage";
 import ProfilePage from "./pages/ProfilePage";
 import ProgramForm from "./components/form/ProgramForm";
-import { growthconnectForm } from "./data/forms/growthconnect-form";
-import { growthcampForm } from "./data/forms/growthcamp-form";
+import { formConfigs } from "../shared/forms";
 import RequireAuth from "./auth/RequireAuth";
 
 // Scroll to the hash target after client-side navigation (e.g. the drawer's "/#programs" link).
@@ -78,15 +77,15 @@ export default function App() {
         <Route path="/pilih-program" element={<Navigate to="/assessment" replace />} />
         <Route path="/learn/growthcamp" element={<Navigate to="/learn" replace />} />
         <Route path="/learn/growthcamp/arsip/:batchId" element={<GrowthCampArchivePage />} />
-        <Route path="/learn/growthcamp/form" element={<RequireAuth><ProgramForm config={growthcampForm} /></RequireAuth>} />
+        <Route path="/learn/growthcamp/form" element={<RequireAuth><ProgramForm config={formConfigs.growthcamp} /></RequireAuth>} />
         <Route path="/apply/growthwork" element={<GrowthWorkPage />} />
         <Route path="/apply/growthwork/:jobId" element={<GrowthWorkJobPage />} />
         <Route path="/apply/growthwork/:jobId/lamar" element={<RequireAuth><GrowthWorkApplyPage /></RequireAuth>} />
         <Route path="/apply/growthclient" element={<GrowthClientPage />} />
-        <Route path="/apply/growthclient/form" element={<RequireAuth><ProgramForm config={growthconnectForm} /></RequireAuth>} />
+        <Route path="/apply/growthclient/form" element={<RequireAuth><ProgramForm config={formConfigs.growthconnect} /></RequireAuth>} />
         {/* Old program names (GrowthX → GrowthWork, GrowthConnect → GrowthClient). */}
         <Route path="/apply/growthx" element={<Navigate to="/apply/growthwork" replace />} />
-        <Route path="/apply/growthx/form" element={<Navigate to="/apply/growthwork" replace />} />
+        <Route path="/apply/growthx/form" element={<RequireAuth><ProgramForm config={formConfigs.growthx} /></RequireAuth>} />
         <Route path="/apply/growthconnect" element={<Navigate to="/apply/growthclient" replace />} />
         <Route path="/apply/growthconnect/form" element={<Navigate to="/apply/growthclient/form" replace />} />
         <Route path="/profil" element={<RequireAuth><ProfilePage /></RequireAuth>} />

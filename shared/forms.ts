@@ -1,9 +1,13 @@
 import { growthcampForm } from '../src/data/forms/growthcamp-form.ts';
 import { growthxForm } from '../src/data/forms/growthx-form.ts';
 import { growthconnectForm } from '../src/data/forms/growthconnect-form.ts';
+import { formConfigsV2 } from '../src/data/forms/form-v2.ts';
 import type { Answers, Field } from './form-types.ts';
 
-export const formConfigs = { growthcamp: growthcampForm, growthx: growthxForm, growthconnect: growthconnectForm };
+export const legacyFormConfigs = { growthcamp: growthcampForm, growthx: growthxForm, growthconnect: growthconnectForm };
+export const formConfigs = formConfigsV2;
+export const currentFormVersion = 2;
+export type FormVersion = 1 | 2;
 export type ProgramSlug = keyof typeof formConfigs;
 export type { Answers } from './form-types.ts';
 export function isProgramSlug(value: string): value is ProgramSlug { return Object.hasOwn(formConfigs, value); }
@@ -34,10 +38,10 @@ function rulesFor(field: Field): Rule[] {
   }
 }
 
-export function databaseFormDefinitions(): Record<ProgramSlug, Rule[]> {
-  return Object.fromEntries(Object.entries(formConfigs).map(([slug, config]) => [slug, config.steps.flatMap(step => step.fields.flatMap(rulesFor))])) as Record<ProgramSlug, Rule[]>;
+export function databaseFormDefinitions(version: FormVersion = currentFormVersion): Record<ProgramSlug, Rule[]> {
+  return Object.fromEntries(Object.entries(version === 1 ? legacyFormConfigs : formConfigs).map(([slug, config]) => [slug, [...config.steps.flatMap(step => step.fields), ...(config.review.fields ?? [])].flatMap(rulesFor)])) as Record<ProgramSlug, Rule[]>;
 }
-const rules = databaseFormDefinitions();
+const rulesByVersion = { 1: databaseFormDefinitions(1), 2: databaseFormDefinitions(2) };
 const list = (v: unknown): string[] => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
 const nonempty = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
 function active(rule: Rule, answers: Answers): boolean {
@@ -47,7 +51,8 @@ function active(rule: Rule, answers: Answers): boolean {
   if (rule.alternative && answers[rule.alternative] === 'yes') return false;
   return true;
 }
-export function normalizeAnswers(slug: ProgramSlug, answers: Answers): Answers {
+export function normalizeAnswers(slug: ProgramSlug, answers: Answers, version: FormVersion = currentFormVersion): Answers {
+  const rules = rulesByVersion[version];
   const result: Answers = {};
   for (const rule of rules[slug]) {
     if (!active(rule, answers)) continue;
@@ -57,7 +62,8 @@ export function normalizeAnswers(slug: ProgramSlug, answers: Answers): Answers {
   }
   return result;
 }
-export function validateAnswers(slug: string, input: unknown): Record<string, string> {
+export function validateAnswers(slug: string, input: unknown, version: FormVersion = currentFormVersion): Record<string, string> {
+  const rules = rulesByVersion[version];
   const errors: Record<string, string> = {};
   if (!isProgramSlug(slug) || !input || typeof input !== 'object' || Array.isArray(input)) return { _form: 'Formulir tidak valid.' };
   const answers = input as Answers;

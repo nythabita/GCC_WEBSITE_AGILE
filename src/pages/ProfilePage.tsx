@@ -16,7 +16,7 @@ const card = "rounded-2xl bg-white p-5 text-forest md:p-6";
 const cardTitle = "type-title";
 const inputClass = "block h-[52px] w-full rounded-xl border border-line/70 bg-white px-4 text-sm font-semibold text-forest placeholder:font-normal placeholder:text-[#767f7b] focus:border-brand-blue disabled:opacity-60";
 const dateFormat = new Intl.DateTimeFormat("id-ID", { dateStyle: "long" });
-const formLink: Record<ProgramSlug, string> = { growthcamp: "/learn/growthcamp/form", growthx: "/apply/growthwork", growthconnect: "/apply/growthclient/form" };
+const formLink: Record<ProgramSlug, string> = { growthcamp: "/learn/growthcamp/form", growthx: "/apply/growthx/form", growthconnect: "/apply/growthclient/form" };
 const programs = Object.keys(formConfigs) as ProgramSlug[];
 
 function initials(name: string, email: string) {
@@ -145,7 +145,7 @@ export default function ProfilePage() {
               {!listError && !items && <p role="status" className="mt-3 text-base font-semibold">Memuat pengajuan…</p>}
               {items && (
                 <ul className="mt-4 flex flex-col divide-y divide-line/40">
-                  {programs.filter((slug) => slug !== "growthx").map((slug) => {
+                  {programs.map((slug) => {
                     const sent = byProgram.get(slug);
                     return (
                       <li key={slug} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">

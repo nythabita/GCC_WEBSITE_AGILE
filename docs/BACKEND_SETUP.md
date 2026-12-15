@@ -39,11 +39,12 @@ Untuk menyiapkan environment lain, terapkan sebagai pengelola dengan urutan:
 2. `backend/forms.generated.sql`: metadata validasi tiga form.
 3. `backend/accounts.sql`: profil, pengajuan, trigger dan RLS.
 4. `backend/autofill.sql`: RPC baca terbatas untuk autofill antarprogram.
-5. Publikasikan `backend/homepage.v2.json` lewat perintah konten tepercaya atau SQL Editor. Konten ditandai `example`, menunggu persetujuan PO.
+5. Terapkan `backend/forms-v2.generated.sql` setelah schema akun dan autofill.
+6. Publikasikan `backend/homepage.v2.json` lewat perintah konten tepercaya atau SQL Editor. Konten ditandai `example`, menunggu persetujuan PO.
 
 Simpan setiap penerapan dalam migration history Supabase. Pada deployment melalui MCP, nama migration dicatat dalam `backend/DEPLOYMENT.md`. File schema dapat dijalankan ulang dan tidak menghapus/mengganti pengajuan.
 
-`npm run schema:generate` membangun metadata dari konfigurasi form. Versi 1 merupakan kontrak yang sudah digunakan oleh pengajuan tersimpan: ketika pertanyaan/aturan berubah setelah peluncuran, buat versi dan migration baru; jangan mengubah arti jawaban versi lama.
+`npm run schema:generate` membangun metadata dari konfigurasi form. Versi 1 tetap tersedia untuk pengajuan lama. Form ringkas mengirim `form_version: 2`, sedangkan request lama tanpa versi tetap diproses sebagai v1. Terapkan migration v2 sebelum merilis frontend baru. Autofill dapat mengambil data dari kedua versi.
 
 ## Kontrak Data API
 
@@ -55,10 +56,10 @@ Semua URL berada di `https://xeuvlchtvbepatktxwet.supabase.co/rest/v1`.
 | Profil sendiri | `GET /profiles?select=id,full_name` | Login, RLS sendiri |
 | Ubah nama sendiri | `PATCH /profiles?id=eq.<own-id>` dengan `{ "full_name": "..." }` | Login, kolom nama saja |
 | Pengajuan sendiri | `GET /program_applications?program_slug=eq.growthcamp&select=id,user_id,program_slug,form_version,submitted_at` | Login, RLS sendiri |
-| Kirim pengajuan | `POST /program_applications` dengan `{ "program_slug": "growthcamp", "answers": { ... } }` | Login, insert kolom tersebut saja |
+| Kirim pengajuan | `POST /program_applications` dengan `{ "program_slug": "growthcamp", "form_version": 2, "answers": { ... } }` | Login, insert kolom tersebut saja |
 | Autofill form | `POST /rpc/get_application_autofill` dengan `{ "target_program": "growthx" }` | Login, field yang diizinkan dari pengajuan sendiri |
 
-Gunakan header `apikey: <publishable-key>`; operasi login juga membutuhkan `Authorization: Bearer <access-token-user>`. Pengiriman memakai `Prefer: return=representation`. Jangan mengirim `user_id`, ID pengajuan, `form_version`, atau timestamp dari browser: database menetapkan semuanya.
+Gunakan header `apikey: <publishable-key>`; operasi login juga membutuhkan `Authorization: Bearer <access-token-user>`. Pengiriman memakai `Prefer: return=representation`. Database menetapkan pemilik, ID pengajuan, dan timestamp.
 
 Jawaban memakai ID field konfigurasi form, termasuk `comfort.0`–`comfort.3` untuk matrix dan `abilities.0`/`abilities.1` untuk bidang kontribusi. Client menormalkan jawaban yang tidak lagi relevan. Database menguji struktur, field wajib/kondisional, pilihan, format dan batas data. Maksimal 10.000 karakter per teks serta 64 KiB dokumen; batas kata/pilihan mengikuti setiap pertanyaan.
 

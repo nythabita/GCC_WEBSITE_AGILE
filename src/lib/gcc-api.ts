@@ -1,8 +1,8 @@
-import { isProgramSlug, normalizeAnswers, validateAnswers, type Answers, type ProgramSlug } from '../../shared/forms.ts';
+import { currentFormVersion, type FormVersion, isProgramSlug, normalizeAnswers, validateAnswers, type Answers, type ProgramSlug } from '../../shared/forms.ts';
 import type { AccessSession } from '../../shared/auth.ts';
 
 export type PublicConfig = { url: string; key: string };
-export type ApplicationReceipt = { id: string; user_id: string; program_slug: ProgramSlug; form_version: 1; submitted_at: string };
+export type ApplicationReceipt = { id: string; user_id: string; program_slug: ProgramSlug; form_version: FormVersion; submitted_at: string };
 export type SavedApplication = ApplicationReceipt & { answers: Answers };
 export type ApplicationAutofill = { sourceProgram: ProgramSlug; answers: Record<string, string> };
 const autofillKeys = new Set(['name', 'contactType', 'contact', 'university', 'program', 'semester', 'city']);
@@ -19,7 +19,7 @@ export function validatePublicConfig(url: string | undefined, key: string | unde
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 function receipt(value: unknown, slug: ProgramSlug, session: AccessSession): ApplicationReceipt {
   const row = value as ApplicationReceipt;
-  if (!row || !uuid.test(row.id) || row.user_id !== session.userId || row.program_slug !== slug || row.form_version !== 1 || typeof row.submitted_at !== 'string' || !Number.isFinite(Date.parse(row.submitted_at))) throw new ApiError('Konfirmasi pengajuan tidak valid. Periksa pengajuan sebelum mencoba lagi.');
+  if (!row || !uuid.test(row.id) || row.user_id !== session.userId || row.program_slug !== slug || (row.form_version !== 1 && row.form_version !== 2) || typeof row.submitted_at !== 'string' || !Number.isFinite(Date.parse(row.submitted_at))) throw new ApiError('Konfirmasi pengajuan tidak valid. Periksa pengajuan sebelum mencoba lagi.');
   return row;
 }
 const receiptFields = 'id,user_id,program_slug,form_version,submitted_at';
@@ -83,7 +83,7 @@ export function createGccApi(config: PublicConfig, transport: typeof fetch = fet
       const answers = normalizeAnswers(slug, input);
       if (Object.keys(validateAnswers(slug, answers)).length) throw new ApiError('Jawaban belum lengkap.', 'validation');
       try {
-        const rows = await request(`program_applications?select=${receiptFields}`, session, 'POST', { program_slug: slug, answers });
+        const rows = await request(`program_applications?select=${receiptFields}`, session, 'POST', { program_slug: slug, form_version: currentFormVersion, answers });
         if (!Array.isArray(rows) || rows.length !== 1) throw new ApiError('Belum ada konfirmasi pengajuan tersimpan.');
         return receipt(rows[0], slug, session);
       } catch (error) {
