@@ -87,7 +87,7 @@ export default function App() {
         <Route path="/apply/growthclient/form" element={<RequireAuth><ProgramForm config={formConfigs.growthconnect} /></RequireAuth>} />
         {/* Old program names (GrowthX → GrowthWork, GrowthConnect → GrowthClient). */}
         <Route path="/apply/growthx" element={<Navigate to="/apply/growthwork" replace />} />
-        <Route path="/apply/growthx/form" element={<RequireAuth><ProgramForm config={formConfigs.growthx} /></RequireAuth>} />
+        <Route path="/apply/growthx/form" element={<Navigate to="/apply/growthwork" replace />} />
         <Route path="/apply/growthconnect" element={<Navigate to="/apply/growthclient" replace />} />
         <Route path="/apply/growthconnect/form" element={<Navigate to="/apply/growthclient/form" replace />} />
         <Route path="/profil" element={<RequireAuth><ProfilePage /></RequireAuth>} />

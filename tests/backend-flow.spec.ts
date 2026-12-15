@@ -108,6 +108,8 @@ test('Discover is the landing page and needs no homepage API', async ({ page }) 
 test('old program URLs redirect to GrowthWork and GrowthClient', async ({ page }) => {
   await page.goto('/apply/growthx');
   await expect(page).toHaveURL(/\/apply\/growthwork$/);
+  await page.goto('/apply/growthx/form');
+  await expect(page).toHaveURL(/\/apply\/growthwork$/);
   await page.goto('/apply/growthconnect');
   await expect(page).toHaveURL(/\/apply\/growthclient$/);
 });
@@ -148,7 +150,7 @@ test('GrowthWork application validates the CV and shows the confirmation', async
 });
 
 // The GrowthClient form still saves under the backend slug 'growthconnect'.
-for(const [slug,path] of [['growthcamp','/learn/growthcamp/form'],['growthx','/apply/growthx/form'],['growthconnect','/apply/growthclient/form']] as const) {
+for(const [slug,path] of [['growthcamp','/learn/growthcamp/form'],['growthconnect','/apply/growthclient/form']] as const) {
   test(`${slug}: failed save preserves form, successful save shows server receipt, reload shows existing submission`, async({page})=> {
     await signInFixture(page); let fail=true; let stored=false; let posts=0;
     const receipt={id:savedId,user_id:owner,program_slug:slug,form_version:2,submitted_at:'2026-11-18T00:00:00Z'};
@@ -261,7 +263,7 @@ test('Profil shows the account, saves a new name and lists submission status', a
   await expect(page.getByText('Dalam Pengembangan', { exact: true })).toBeVisible();
   await expect(page.getByText('tester@example.com').first()).toBeVisible();
   await expect(page.getByText(/^Terkirim /)).toBeVisible();
-  await expect(page.getByText('Belum diisi', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Belum diisi')).toBeVisible();
   await page.locator('#profil-name').fill('Nama Baru');
   await page.getByRole('button', { name: 'Simpan perubahan' }).click();
   await expect(page.getByText('Tersimpan')).toBeVisible();

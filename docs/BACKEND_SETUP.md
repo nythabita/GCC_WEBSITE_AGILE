@@ -39,7 +39,7 @@ Untuk menyiapkan environment lain, terapkan sebagai pengelola dengan urutan:
 2. `backend/forms.generated.sql`: metadata validasi tiga form.
 3. `backend/accounts.sql`: profil, pengajuan, trigger dan RLS.
 4. `backend/autofill.sql`: RPC baca terbatas untuk autofill antarprogram.
-5. Terapkan `backend/forms-v2.generated.sql` setelah schema akun dan autofill.
+5. Terapkan `backend/forms-v2.generated.sql` setelah schema akun dan autofill. File ini harus dijalankan ulang setiap kali `backend/accounts.sql` atau `backend/autofill.sql` dijalankan ulang, karena keduanya menimpa fungsi validasi/autofill yang diperbarui v2. Jalankan di Supabase sebelum frontend di-deploy.
 6. Publikasikan `backend/homepage.v2.json` lewat perintah konten tepercaya atau SQL Editor. Konten ditandai `example`, menunggu persetujuan PO.
 
 Simpan setiap penerapan dalam migration history Supabase. Pada deployment melalui MCP, nama migration dicatat dalam `backend/DEPLOYMENT.md`. File schema dapat dijalankan ulang dan tidak menghapus/mengganti pengajuan.

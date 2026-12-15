@@ -11,7 +11,7 @@ import CtaLink from "../components/UI/cta-link";
 // Submissions are immutable in the backend (one per program, no edit), so this page only shows them.
 
 const formatter = new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeStyle: "short" });
-const formLink: Record<string, string> = { growthcamp: "/learn/growthcamp/form", growthx: "/apply/growthx/form", growthconnect: "/apply/growthclient/form" };
+const formLink: Record<string, string> = { growthcamp: "/learn/growthcamp/form", growthx: "/apply/growthwork", growthconnect: "/apply/growthclient/form" };
 
 function Submission({ item }: { item: SavedApplication }) {
   const config = formConfigs[item.program_slug];
@@ -78,7 +78,7 @@ export default function MyApplicationsPage() {
           <div className="mt-6 flex flex-col gap-4">
             {items.length === 0 && <p className="rounded-2xl bg-white p-5 text-base font-semibold leading-6">Belum ada pengajuan. Pilih program untuk mulai mengisi formulir; nama dan email Anda terisi otomatis dari akun Google.</p>}
             {items.map((item) => <Submission key={item.id} item={item} />)}
-            {pending.map((slug) => (
+            {pending.map((slug) => slug === "growthx" ? null : (
               <CtaLink key={slug} to={formLink[slug]} variant="outline" size="lg" fullWidth className="text-base">
                 Isi formulir {formConfigs[slug].programName}
               </CtaLink>
