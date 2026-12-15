@@ -29,11 +29,13 @@ export const footerNavigation: NavChild[] = [
   { label: "Apply", path: "/apply" },
   { label: "Grow", path: "/grow" },
   { label: "About GCC", path: "/about" },
+  { label: "Kebijakan Privasi", path: "/privacy-policy" },
 ];
 
 // Indicator labels for pages outside the main menu. The program list (/programs) stays under "Apply";
 // the Assessment page carries "Pilih Program" as in its Figma frame.
 const sectionLabels: NavChild[] = [
+  { label: "Privasi", path: "/privacy-policy" },
   ...navigation.filter((item) => item.path !== "/"),
   ...secondaryNavigation,
   { label: "Apply", path: "/programs" },

@@ -73,6 +73,7 @@ test('Google redirect exchanges the code and returns to the protected form', asy
   });
   await page.route('**/rest/v1/program_applications?*', (route) => route.fulfill({ json: [] }));
   await page.goto('/apply/growthclient/form');
+  await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Lanjutkan dengan Google' }).click();
   await expect(page.getByRole('heading', { name: 'Anda sudah masuk' })).toBeVisible();
   await expect(page.getByText('tester@example.com')).toBeVisible();
