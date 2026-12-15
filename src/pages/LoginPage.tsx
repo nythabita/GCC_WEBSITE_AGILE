@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import PrivacyConsent from "../components/PrivacyConsent";
 import { logoGccColor } from "../assets/brand";
 import LoadingScreen, { AuthBackdrop } from "../components/UI/loading";
 import { buttonStyles } from "../components/UI/button-styles";
@@ -134,18 +135,13 @@ export default function LoginPage() {
               </>
             ) : (
               <>
-                <p className="mt-5 text-base font-medium leading-6">
-                  Masuk dengan akun Google untuk mengirim pengajuan program GCC. Nama dan email Anda akan terisi otomatis di formulir, dan jawaban yang sudah dikirim dapat Anda lihat kembali kapan saja.
-                </p>
-                <button type="button" className={`${google} mt-8`} disabled={busy || !services || !googleEnabled} onClick={() => void signIn()}>
-                  <GoogleMark />
-                  Lanjutkan dengan Google
-                </button>
-                {googleEnabled ? (
-                  <p className="mt-5 text-base font-medium leading-5 text-forest/80">
-                    GCC hanya menerima nama dan alamat email dari akun Google Anda. Kata sandi Anda tidak dibagikan kepada GCC.
-                  </p>
-                ) : (
+                <PrivacyConsent onContinue={signIn}>
+                  <button type="submit" className={google} disabled={busy || !services || !googleEnabled}>
+                    <GoogleMark />
+                    Lanjutkan dengan Google
+                  </button>
+                </PrivacyConsent>
+                {!googleEnabled && (
                   <p role="status" className="mt-5 text-base font-medium leading-6">Login belum tersedia saat ini. Silakan hubungi pengelola GCC.</p>
                 )}
               </>

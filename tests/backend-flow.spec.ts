@@ -74,6 +74,7 @@ test('Google redirect exchanges the code and returns to the protected form', asy
   });
   await page.route('**/rest/v1/program_applications?*', (route) => route.fulfill({ json: [] }));
   await page.goto('/apply/growthclient/form');
+  await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Lanjutkan dengan Google' }).click();
   await expect(page.getByRole('heading', { name: 'Anda sudah masuk' })).toBeVisible();
   await expect(page.getByText('tester@example.com')).toBeVisible();
@@ -256,6 +257,8 @@ test('Profil shows the account, saves a new name and lists submission status', a
   }] }));
   await page.goto('/profil');
   await expect(page.getByRole('heading', { name: 'Profil Saya' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Badge & Sertifikasi' })).toBeVisible();
+  await expect(page.getByText('Dalam Pengembangan', { exact: true })).toBeVisible();
   await expect(page.getByText('tester@example.com').first()).toBeVisible();
   await expect(page.getByText(/^Terkirim /)).toBeVisible();
   await expect(page.getByText('Belum diisi', { exact: true })).toHaveCount(2);

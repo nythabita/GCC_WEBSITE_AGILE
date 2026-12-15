@@ -18,6 +18,7 @@ import GrowthClientPage from "./pages/GrowthClientPage";
 import GrowthCampArchivePage from "./pages/GrowthCampArchivePage";
 import LoginPage from "./pages/LoginPage";
 import MyApplicationsPage from "./pages/MyApplicationsPage";
+import PrivacyPage from "./pages/PrivacyPage";
 import ProfilePage from "./pages/ProfilePage";
 import ProgramForm from "./components/form/ProgramForm";
 import { formConfigs } from "../shared/forms";
@@ -68,6 +69,7 @@ export default function App() {
         {/* Discover is the landing page; there is no separate Home page any more. */}
         <Route path="/" element={<DiscoverPage />} />
         <Route path="/discover" element={<Navigate to="/" replace />} />
+        <Route path="/privacy-policy" element={<PrivacyPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/apply" element={<ApplyPage />} />

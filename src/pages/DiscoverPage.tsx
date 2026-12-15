@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Check, Goal, Users } from "lucide-react";
 import { logoGrowthCamp, logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { mentorAkmal, mentorKevin } from "../assets/discover";
 import { heroCircles, programCardBackground } from "../assets/home";
+import WhyGcc from "../components/discover/WhyGcc";
 import HeroCollage from "../components/discover/HeroCollage";
 import DetailButton from "../components/UI/detail-button";
 import { buttonStyles } from "../components/UI/button-styles";
@@ -275,6 +276,7 @@ export default function DiscoverPage() {
   return (
     <main>
       <Hero />
+      <WhyGcc />
       <WhyGrow />
       {/* Brand green fades to near-white behind the mentors, then back to green for the journey. */}
       <div className="bg-[linear-gradient(to_bottom,var(--color-brand-green)_0%,#f8fdfc_67%,var(--color-brand-green)_81%)]">
