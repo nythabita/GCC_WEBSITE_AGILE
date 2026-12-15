@@ -58,6 +58,6 @@ export type FormConfig = {
   backLabel: string; // top link, e.g. "Kembali ke GrowthX"
   startBackLabel?: string; // secondary button on step 1 (defaults to backLabel)
   steps: FormStep[];
-  review: { title: string; description: string; sections: ReviewSection[]; finishLabel: string };
+  review: { title: string; description: string; sections: ReviewSection[]; finishLabel: string; fields?: Field[] };
   done: { title: string; description: string; card?: { title: string; text: string }; backLabel: string; exploreLabel: string; exploreTo: string };
 };

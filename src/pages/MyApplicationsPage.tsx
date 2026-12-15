@@ -15,7 +15,7 @@ const formLink: Record<string, string> = { growthcamp: "/learn/growthcamp/form",
 
 function Submission({ item }: { item: SavedApplication }) {
   const config = formConfigs[item.program_slug];
-  const rows = describeAnswers(item.program_slug, item.answers);
+  const rows = describeAnswers(item.program_slug, item.answers, item.form_version);
   return (
     <section aria-labelledby={`app-${item.id}`} className="rounded-2xl bg-white p-5 text-forest">
       <h2 id={`app-${item.id}`} className="type-h3">{config.programName}</h2>

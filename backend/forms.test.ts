@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateAnswers, normalizeAnswers } from '../shared/forms.ts';
+import { validateAnswers as validate, normalizeAnswers as normalize, type ProgramSlug, type Answers } from '../shared/forms.ts';
 import { fixtures } from './test-fixtures.ts';
+const validateAnswers = (slug: string, input: unknown) => validate(slug, input, 1);
+const normalizeAnswers = (slug: ProgramSlug, answers: Answers) => normalize(slug, answers, 1);
 
 for (const slug of ['growthcamp', 'growthx', 'growthconnect'] as const) {
   test(`${slug}: accepts hand-checked complete answers and rejects missing/unknown/type-forged answers`, () => {

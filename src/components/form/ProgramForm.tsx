@@ -1,3 +1,4 @@
+import { describeFields } from "../../lib/application-view";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Info } from "lucide-react";
@@ -39,19 +40,6 @@ function resolveText(field: TextField, answers: Answers) {
   const variant = field.dynamic ? field.dynamic.map[asText(answers[field.dynamic.by])] : undefined;
   return { label: variant?.label ?? field.label, placeholder: variant?.placeholder ?? field.placeholder, inputMode: variant?.inputMode ?? field.inputMode };
 }
-
-function isAnswered(field: Flat, answers: Answers): boolean {
-  switch (field.type) {
-    case "checkboxes": return asList(answers[field.id]).length > 0;
-    case "consent": return answers[field.id] === "yes";
-    case "perSelection": return asText(answers[`${field.id}.0`]).trim() !== "";
-    case "matrix": return field.rows.every((_, index) => asText(answers[`${field.id}.${index}`]) !== "");
-    case "note": return false;
-    case "text": return asText(answers[field.id]).trim() !== "" || answers[`${field.id}.alt`] === "yes";
-    default: return asText(answers[field.id]).trim() !== "";
-  }
-}
-
 
 // Required-field asterisk, in the berry accent so it reads as a flag rather than part of the label.
 const Req = () => <span className="text-berry"> *</span>;
@@ -244,7 +232,7 @@ function FieldView({ field, answers, set, errors, sub = false }: { field: Field;
         <div className="mt-8" data-field={field.id}>
           <p className="text-base font-semibold leading-6 text-forest">{field.label}{marksRequired(field) && <Req />}</p>
           <label htmlFor={id} className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-line/70 bg-white p-4 text-base font-semibold leading-[23px] text-forest">
-            <input id={id} type="checkbox" checked={answers[field.id] === "yes"} onChange={(event) => set(field.id, event.target.checked ? "yes" : "")} aria-invalid={errors[field.id] ? true : undefined} className="mt-1 size-5 shrink-0 accent-brand-green" />
+            <input id={id} name={field.id} type="checkbox" checked={answers[field.id] === "yes"} onChange={(event) => set(field.id, event.target.checked ? "yes" : "")} aria-invalid={errors[field.id] ? true : undefined} className="mt-1 size-5 shrink-0 accent-brand-green" />
             {field.text}
           </label>
           {errors[field.id] && <p role="alert" className="mt-2 text-base font-semibold text-berry">{errors[field.id]}</p>}
@@ -281,7 +269,7 @@ function Progress({ labels, current }: { labels: string[]; current: number }) {
   return (
     <div className="mt-6">
       <p className="font-ui text-sm font-bold uppercase text-forest">Langkah {current + 1} dari {labels.length}</p>
-      <ol className="mt-5 grid grid-cols-5 gap-2">
+      <ol className="mt-5 grid grid-cols-3 gap-2">
         {labels.map((label, index) => (
           <li key={label} aria-current={index === current ? "step" : undefined}>
             <span aria-hidden="true" className={`block h-1 rounded-full ${index <= current ? "bg-brand-green" : "bg-sage"}`} />
@@ -420,15 +408,6 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
     setStage(stage + 1);
   };
 
-  const allFields = useMemo(() => config.steps.flatMap((step) => flatten(step.fields)), [config.steps]);
-  const itemState = (item: { fields: string[]; optional?: boolean; static?: string }): string => {
-    if (item.static) return item.static;
-    const fields = allFields.filter((field) => item.fields.includes(field.id) && isVisible(field, answers));
-    const hasError = item.fields.some((id) => Object.keys(merged).some((key) => key === id || key.startsWith(`${id}.`)));
-    const done = item.optional ? fields.some((field) => isAnswered(field, answers)) : !hasError;
-    return hasError ? "perlu diperbaiki" : done ? "terisi" : "belum diisi";
-  };
-
   const head = stage === reviewIndex ? { title: config.review.title as string | [string, string], description: config.review.description } : stepAt(stage)!;
   const title = Array.isArray(head.title) ? head.title : [head.title];
   const prevLabel = stage === 0 ? config.startBackLabel ?? config.backLabel : (stage < reviewIndex ? stepAt(stage)!.backLabel : undefined) ?? `Kembali ke ${labels[stage - 1]}`;
@@ -493,7 +472,7 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
 
         {stage === reviewIndex && (
           <div>
-            {missing && (
+            {Object.keys(merged).some(key => !config.review.fields?.some(field => field.id === key)) && (
               <div role="status">
                 <InfoCard title="Jawaban belum lengkap" text="Masih ada jawaban wajib yang belum diisi. Pilih Ubah jawaban untuk melengkapi sebelum menyelesaikan." />
               </div>
@@ -502,19 +481,21 @@ export default function ProgramForm({ config }: { config: FormConfig }) {
               {config.review.sections.map((section) => (
                 <section key={section.title} aria-label={section.title} className="rounded-2xl bg-white p-5 text-forest">
                   <h2 className="type-title">{section.title}</h2>
-                  <ul className="mt-4 flex flex-col gap-3 text-base font-semibold leading-6">
-                    {section.items.map((item) => (
-                      <li key={item.label}>
-                        {item.code ? `${item.code} ` : ""}{item.label}: {itemState(item)}{item.optional && !item.static ? " (opsional)" : ""}.
-                      </li>
+                  <dl className="mt-4 flex flex-col gap-3 text-base leading-6">
+                    {describeFields(config.steps[section.step].fields, answers).map(({ label, value }) => (
+                      <div key={label}>
+                        <dt className="font-semibold">{label}</dt>
+                        <dd className="whitespace-pre-line break-words">{value}</dd>
+                      </div>
                     ))}
-                  </ul>
+                  </dl>
                   <button type="button" onClick={() => setStage(section.step)} className="btn-glow mt-5 rounded-md px-1 text-sm font-bold text-teal-deep underline-offset-2 hover:underline">
                     Ubah jawaban<span className="sr-only"> {section.title}</span>
                   </button>
                 </section>
               ))}
             </div>
+            {config.review.fields?.map(field => <FieldView key={field.id} field={field} answers={answers} set={set} errors={errors} />)}
             <div className="mt-8 flex flex-col gap-3">
               {requestError && <p role="alert" className="text-base text-berry">{requestError}</p>}
               <button
