@@ -25,6 +25,11 @@ export const pageMeta: Record<string, PageMeta> = {
     title: "Growth Consulting Club — Think Structurally, Solve Strategically",
     description: DEFAULT_DESCRIPTION,
   },
+  "/privacy-policy": {
+    title: "Kebijakan Privasi",
+    description: "Draf informasi penggunaan data akun dan pengajuan program GCC.",
+    noindex: true,
+  },
   "/about": {
     title: "About GCC",
     description: "Kenali Growth Consulting Club: perjalanan, tujuan, dan orang-orang di balik komunitas pengembangan consulting untuk mahasiswa.",

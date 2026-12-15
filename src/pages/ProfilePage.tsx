@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Award, Check } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { googleIdentity } from "../auth/google-identity";
 import { BackLink, Eyebrow, PageContainer } from "../components/content/blocks";
@@ -137,6 +137,18 @@ export default function ProfilePage() {
                   {nameStatus === "saved" && <p role="status" className="inline-flex items-center gap-1.5 text-base font-semibold text-teal-deep"><Check size={16} aria-hidden="true" />Tersimpan</p>}
                 </div>
               </form>
+            </section>
+
+            <section aria-labelledby="profil-badge" className={card}>
+              <h2 id="profil-badge" className={cardTitle}>Badge &amp; Sertifikasi</h2>
+              <div className="mt-4 flex flex-col items-start gap-4 rounded-2xl bg-paper p-5 text-forest sm:flex-row">
+                <Award aria-hidden className="size-14 shrink-0 rounded-full bg-citron p-3" />
+                <div>
+                  <h3 className="type-title">Badge digital GCC</h3>
+                  <span className="my-2 inline-block rounded-full bg-teal-deep px-3 py-1 text-sm font-semibold text-white">Dalam Pengembangan</span>
+                  <p>Badge digital direncanakan untuk menandai keterampilan yang kamu tunjukkan selama program GCC. Bentuk, persyaratan, dan cara penerbitannya masih disusun.</p>
+                </div>
+              </div>
             </section>
 
             <section aria-labelledby="profil-pengajuan" className={card}>
