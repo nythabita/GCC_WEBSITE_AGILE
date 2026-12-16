@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, BookOpen, Check, Goal, Users } from "lucide-react";
+import { BookOpen, Check, Goal, Users } from "lucide-react";
 import { logoGrowthCamp, logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { mentorAkmal, mentorKevin } from "../assets/discover";
 import { heroCircles, programCardBackground } from "../assets/home";
@@ -21,6 +21,7 @@ import { community } from "../data/site-content";
 import CountUp from "../components/motion/CountUp";
 import { revealRef } from "../components/motion/reveal";
 import { useTapEffect } from "../components/motion/useTapEffect";
+import CtaArrow from "../components/UI/cta-arrow";
 
 // Landing page (/), from the Figma frame "GCC_Discover Revisi" (1. DISCOVER). Mobile values are the
 // design's 390px frame; md+ spreads the same blocks into columns.
@@ -74,7 +75,7 @@ function Hero() {
                 })}
               >
                 {action.label}
-                {index === 0 && <ArrowRight size={18} aria-hidden="true" />}
+                {index === 0 && <CtaArrow size={18} />}
               </Link>
             ))}
           </div>

@@ -1,11 +1,12 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useParams } from "react-router";
-import { ArrowRight, FileText, X } from "lucide-react";
+import { FileText, X } from "lucide-react";
 import { BackLink, JobNotFound } from "../components/growthwork/parts";
 import { useAuth } from "../auth/AuthContext";
 import { googleIdentity } from "../auth/google-identity";
 import CtaLink from "../components/UI/cta-link";
 import { findJob, growthWorkCopy as copy } from "../data/growthwork-jobs";
+import CtaArrow from "../components/UI/cta-arrow";
 
 // GrowthWork application (/apply/growthwork/:jobId/lamar, login required), from the second
 // "GrowthX — Form" frame and "GrowthX — Form / Konfirmasi" in Figma.
@@ -50,7 +51,7 @@ function Done() {
           <CtaLink to={done.primary.to} variant="berry" size="lg" fullWidth className="min-h-[52px] text-base font-bold md:w-auto">{done.primary.label}</CtaLink>
           <CtaLink to={done.secondary.to} variant="white" size="lg" fullWidth className="min-h-[52px] !border-teal-deep text-base font-bold text-forest md:w-auto">
             {done.secondary.label}
-            <ArrowRight size={18} aria-hidden="true" />
+            <CtaArrow size={18} />
           </CtaLink>
         </div>
       </div>
