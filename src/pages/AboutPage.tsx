@@ -102,9 +102,9 @@ function WhoWeAre() {
     <section aria-labelledby="who-title" className="overflow-hidden bg-white">
       <div className={`${container} pt-12 md:pt-24`}>
         <h2 id="who-title" className={`type-h2 ${ink}`}>{whoWeAre.title}</h2>
-        <p className={`mt-2 pl-2 font-body text-base font-semibold md:pl-1 md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
+        <p className={`mt-2 font-body text-base font-semibold md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
 
-        <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-12 md:grid md:grid-cols-[7fr_5fr] md:items-end md:gap-10">
+        <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-8 md:grid md:grid-cols-[7fr_5fr] md:items-center md:gap-10">
           <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-base leading-[1.45] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
             {whoWeAre.paragraph}
           </p>
@@ -112,11 +112,11 @@ function WhoWeAre() {
             src={whoPresenter}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 left-0 w-[150%] max-w-none opacity-50 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_92%)] md:static md:[mask-image:none] md:w-full md:max-w-[460px] md:justify-self-center md:opacity-90"
+            className="pointer-events-none absolute -top-10 left-0 w-[150%] max-w-none opacity-50 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_92%)] md:static md:[mask-image:none] md:w-full md:max-w-[400px] md:justify-self-center md:opacity-90"
           />
         </div>
 
-        <blockquote className="relative mt-10 border-l-4 border-crimson py-1 pl-5 md:mx-auto md:mt-16 md:max-w-3xl md:pl-8">
+        <blockquote className="relative mt-10 border-l-4 border-crimson py-1 pl-5 md:mt-12 md:max-w-3xl md:pl-8">
           <p className={`font-sub text-[22px] font-bold leading-[1.4] md:text-4xl md:leading-[1.3] ${ink}`}>{whoWeAre.quote}</p>
         </blockquote>
       </div>
