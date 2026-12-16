@@ -170,15 +170,15 @@ function Purpose() {
             <p className={`text-base font-semibold ${ink}`}>{ourPurpose.visionLabel}</p>
             <p className={`mt-4 font-sub text-[23px] font-bold leading-[1.43] md:text-[30px] ${ink}`}>{ourPurpose.vision}</p>
           </div>
-          <div ref={revealRef} className="rounded-[28px] bg-brand-green px-5 pb-10 pt-8 text-[#24272b] md:px-10 md:py-10">
+          <div ref={revealRef} className="rounded-[28px] bg-teal-deep px-5 pb-10 pt-8 text-white md:px-10 md:py-10">
             <h3 className="font-display text-xl font-bold md:text-2xl">{ourPurpose.missionLabel}</h3>
             <ol className="mt-8 flex flex-col">
               {ourPurpose.missions.map((mission, index) => (
                 <li key={mission.title} className="relative grid grid-cols-[32px_1fr] gap-x-3 pb-8 last:pb-0">
                   {index < ourPurpose.missions.length - 1 && (
-                    <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-11 w-0.5 rounded-full bg-[#24272b]" />
+                    <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-11 w-0.5 rounded-full bg-white" />
                   )}
-                  <span className={`flex size-8 items-center justify-center rounded-full text-sm font-bold ${index % 2 === 0 ? "bg-rose text-white" : "bg-white text-black"}`}>
+                  <span className={`flex size-8 items-center justify-center rounded-full text-sm font-bold ${index % 2 === 0 ? "bg-rose text-white ring-2 ring-white" : "bg-white text-black"}`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h4 className="type-title self-center">{mission.title}</h4>
