@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, Users } from "lucide-react";
+import { ArrowUpRight, Check, Users } from "lucide-react";
 import {
   divisionCurriculum, divisionExecution, divisionExternal, divisionHumanCapital, divisionMarketing, divisionProduct,
   growthcamp2026, heroGroup, ornateFrame, peoplePlayful, trophy, whoPresenter,
@@ -9,6 +9,7 @@ import CtaLink from "../components/UI/cta-link";
 import CountUp from "../components/motion/CountUp";
 import { revealRef } from "../components/motion/reveal";
 import { aboutClosing, aboutHero, ourImpact, ourJourney, ourPeople, ourPurpose, ourValues, ourWinners, whoWeAre } from "../data/about-content";
+import CtaArrow from "../components/UI/cta-arrow";
 
 // About GCC (/about), from the mobile design "GCC_About Revisi" (Dec 2026). Below md the layout follows
 // the design; from md up each section gets a wider desktop arrangement of the same content.
@@ -339,7 +340,7 @@ function Closing() {
         <div className="mx-auto mt-8 flex max-w-xl flex-col gap-3 md:mt-10 md:flex-row md:justify-center md:gap-4">
           <CtaLink to={aboutClosing.actions[0].to} variant="rose" size="lg" fullWidth className="min-h-[52px] !border-crimson !bg-crimson text-base font-bold hover:!border-crimson-hover hover:!bg-crimson-hover md:w-auto md:px-10">
             {aboutClosing.actions[0].label}
-            <ArrowRight size={18} aria-hidden="true" />
+            <CtaArrow size={18} />
           </CtaLink>
           <CtaLink to={aboutClosing.actions[1].to} variant="white" size="lg" fullWidth className={`min-h-[52px] !border-brand-green text-base font-bold md:w-auto md:px-10 ${ink}`}>
             {aboutClosing.actions[1].label}

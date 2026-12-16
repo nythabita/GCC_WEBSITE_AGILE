@@ -1,10 +1,11 @@
-import { ArrowRight, BookOpen, Goal, MessageSquareText } from "lucide-react";
+import { BookOpen, Goal, MessageSquareText } from "lucide-react";
 import { applyCampPhoto } from "../assets/discover";
 import { logoGrowthClient, logoGrowthWork } from "../assets/brand";
 import { FaqList, StepBadge } from "../components/content/blocks";
 import CtaLink from "../components/UI/cta-link";
 import { applyClosing, applyFaq, applyHero, choosePath, collaborate, contribute, expectations, pathCards } from "../data/apply-content";
 import { revealRef } from "../components/motion/reveal";
+import CtaArrow from "../components/UI/cta-arrow";
 
 const contributeIcons = {
   book: <BookOpen size={22} aria-hidden="true" />,
@@ -39,7 +40,7 @@ export default function ApplyPage() {
               <p className="mt-5 text-base font-bold leading-snug text-forest md:text-lg">{applyHero.description}</p>
               <CtaLink to={applyHero.cta.to} variant="berry" size="lg" fullWidth className="mt-7 text-base md:w-auto">
                 {applyHero.cta.label}
-                <ArrowRight size={18} aria-hidden="true" />
+                <CtaArrow size={18} />
               </CtaLink>
             </div>
             <div className="mt-12 md:mt-0">
@@ -78,7 +79,7 @@ export default function ApplyPage() {
                     </dl>
                     <CtaLink to={card.cta.to} variant={dark ? "white" : "berry"} size="lg" fullWidth className="mt-3 text-base">
                       {card.cta.label}
-                      <ArrowRight size={16} aria-hidden="true" />
+                      <CtaArrow size={16} />
                     </CtaLink>
                   </article>
                 );
@@ -125,7 +126,7 @@ export default function ApplyPage() {
           <p className="mt-6 text-base leading-snug text-white">{contribute.note}</p>
           <CtaLink to={contribute.cta.to} variant="white" size="lg" fullWidth className="mt-4 border-teal-deep text-base md:w-auto">
             {contribute.cta.label}
-            <ArrowRight size={16} aria-hidden="true" />
+            <CtaArrow size={16} />
           </CtaLink>
         </div>
       </section>
@@ -158,7 +159,7 @@ export default function ApplyPage() {
                 <p className="mt-4 text-base leading-snug text-white">{applyClosing.description}</p>
                 <CtaLink to={applyClosing.cta.to} variant="white" size="lg" fullWidth className="mt-6 text-base">
                   {applyClosing.cta.label}
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <CtaArrow size={16} />
                 </CtaLink>
               </section>
             </div>

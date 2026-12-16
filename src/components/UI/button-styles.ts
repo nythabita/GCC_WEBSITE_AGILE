@@ -40,7 +40,7 @@ const darkVariants: ButtonVariant[] = ["primary", "rose", "berry"];
 // Share presentation with Link/anchor while preserving native navigation semantics.
 export function buttonStyles({ variant = "primary", size = "md", fullWidth = false, effect = "glow", className = "" }: ButtonStyleOptions = {}) {
   return [
-    "inline-flex min-w-11 items-center justify-center gap-2 rounded-lg border text-center leading-[1.4] transition-colors duration-150 disabled:pointer-events-none disabled:border-line disabled:bg-line disabled:text-muted disabled:cursor-not-allowed",
+    "group inline-flex min-w-11 items-center justify-center gap-2 rounded-lg border text-center leading-[1.4] transition-colors duration-150 disabled:pointer-events-none disabled:border-line disabled:bg-line disabled:text-muted disabled:cursor-not-allowed",
     variants[variant], sizes[size], fullWidth ? "w-full" : "",
     effect === "sweep" ? `btn-sweep ${darkVariants.includes(variant) ? "sweep-light" : ""}` : effect === "glow" ? "btn-glow" : "",
     className,
