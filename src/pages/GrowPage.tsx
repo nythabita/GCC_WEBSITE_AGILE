@@ -1,9 +1,10 @@
-import { ArrowRight, BookOpen, Goal, Info, MessageSquareText } from "lucide-react";
+import { BookOpen, Goal, Info, MessageSquareText } from "lucide-react";
 import { growEnvelope } from "../assets/discover";
 import { FaqList, StepBadge } from "../components/content/blocks";
 import CtaLink from "../components/UI/cta-link";
 import { growClosing, growFaq, growHero, keepMoving, nextStep, reflection, whatComesNext } from "../data/grow-content";
 import { revealRef } from "../components/motion/reveal";
+import CtaArrow from "../components/UI/cta-arrow";
 
 const icons = {
   book: <BookOpen size={22} aria-hidden="true" className="text-brand-blue" />,
@@ -30,7 +31,7 @@ export default function GrowPage() {
               <p className="mt-5 text-base leading-snug text-black md:text-lg">{growHero.description}</p>
               <CtaLink to={growHero.cta.to} variant="berry" size="lg" fullWidth className="mt-7 text-base md:w-auto">
                 {growHero.cta.label}
-                <ArrowRight size={18} aria-hidden="true" />
+                <CtaArrow size={18} />
               </CtaLink>
             </div>
             <figure className="mx-auto mt-9 max-w-[226px] md:mt-0 md:max-w-[340px]">
@@ -60,7 +61,7 @@ export default function GrowPage() {
               </ul>
               <CtaLink plain to={whatComesNext.card.cta.to} className="mx-auto mt-8 flex min-h-12 max-w-[302px] items-center justify-center gap-2 rounded-xl border border-brand-blue bg-white px-6 font-plain text-base font-black text-navy md:mt-10">
                 {whatComesNext.card.cta.label}
-                <ArrowRight size={16} aria-hidden="true" />
+                <CtaArrow size={16} />
               </CtaLink>
             </div>
           </section>
@@ -119,7 +120,7 @@ export default function GrowPage() {
                   <p className="mt-3 text-base leading-snug text-black">{card.description}</p>
                   <CtaLink to={card.cta.to} variant={card.tone === "sun" ? "white" : "sun"} size="md" fullWidth className="mt-5 text-base">
                     {card.cta.label}
-                    <ArrowRight size={16} aria-hidden="true" />
+                    <CtaArrow size={16} />
                   </CtaLink>
                 </div>
               ))}
@@ -139,7 +140,7 @@ export default function GrowPage() {
         <h2 className="type-h3 text-white">{growClosing.title}</h2>
         <CtaLink to={growClosing.cta.to} variant="white" size="lg" fullWidth className="mx-auto mt-10 max-w-[302px] text-base md:w-auto">
           {growClosing.cta.label}
-          <ArrowRight size={16} aria-hidden="true" />
+          <CtaArrow size={16} />
         </CtaLink>
       </section>
     </main>

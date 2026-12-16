@@ -19,7 +19,7 @@ const NAVIGATE_MS = 400;
 
 export default function CtaLink({ to, children, onClick, variant, size, fullWidth, className = "", plain = false, fill = "berry" }: CtaLinkProps) {
   const tap = useTapEffect({ holdMs: 600, navigateMs: NAVIGATE_MS })(to);
-  const classes = plain ? `btn-sweep ${fill === "light" ? "sweep-light" : ""} ${className}` : buttonStyles({ variant, size, fullWidth, className, effect: "sweep" });
+  const classes = plain ? `group btn-sweep ${fill === "light" ? "sweep-light" : ""} ${className}` : buttonStyles({ variant, size, fullWidth, className, effect: "sweep" });
   return (
     <Link
       to={to}

@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowRight, Camera, ChevronLeft, Minus, Plus } from "lucide-react";
+import { Camera, ChevronLeft, Minus, Plus } from "lucide-react";
 import { type ButtonStyleOptions } from "../UI/button-styles";
 import CtaLink from "../UI/cta-link";
 import { revealRef } from "../motion/reveal";
+import CtaArrow from "../UI/cta-arrow";
 
 // Shared building blocks for the inner pages (Learn, Apply, Grow, Tentang, Assessment, program detail).
 // Geometry follows the Figma mobile frames: 342px content column, 24px gutters, 16px card radius.
@@ -34,7 +35,7 @@ export function ArrowLink({ to, children, variant = "rose", size = "lg", classNa
   return (
     <CtaLink to={to} variant={variant} size={size} fullWidth={fullWidth} className={`group text-base ${arrow === "circle" ? "gap-3" : ""} ${className}`}>
       {children}
-      {arrow === "circle" ? <CircleArrow /> : <ArrowRight size={16} aria-hidden="true" />}
+      {arrow === "circle" ? <CircleArrow /> : <CtaArrow size={16} />}
     </CtaLink>
   );
 }
@@ -53,7 +54,7 @@ export function ActionRow({ to, children, tone = "rose" }: { to: string; childre
   return (
     <CtaLink plain fill={tone === "rose" ? "light" : "berry"} to={to} className={`flex min-h-[52px] items-center justify-between rounded-xl px-4 text-base font-semibold ${tones[tone]}`}>
       <span>{children}</span>
-      <ArrowRight size={18} aria-hidden="true" />
+      <CtaArrow size={18} />
     </CtaLink>
   );
 }

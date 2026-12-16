@@ -1,7 +1,7 @@
-import { ArrowRight, ArrowUpRight, Check, Users } from "lucide-react";
+import { ArrowUpRight, Check, Users } from "lucide-react";
 import {
   divisionCurriculum, divisionExecution, divisionExternal, divisionHumanCapital, divisionMarketing, divisionProduct,
-  growthcamp2026, heroGroup, ornateFrame, peoplePlayful, trophy, whoPresenter,
+  growthcamp2026, heroGroup, peoplePlayful, trophy, whoPresenter,
   winnerGoogleCalendarFc, winnerKanarazukatsu, winnerValexa,
 } from "../assets/about";
 import { starA, starB } from "../assets/home";
@@ -9,6 +9,7 @@ import CtaLink from "../components/UI/cta-link";
 import CountUp from "../components/motion/CountUp";
 import { revealRef } from "../components/motion/reveal";
 import { aboutClosing, aboutHero, ourImpact, ourJourney, ourPeople, ourPurpose, ourValues, ourWinners, whoWeAre } from "../data/about-content";
+import CtaArrow from "../components/UI/cta-arrow";
 
 // About GCC (/about), from the mobile design "GCC_About Revisi" (Dec 2026). Below md the layout follows
 // the design; from md up each section gets a wider desktop arrangement of the same content.
@@ -56,6 +57,21 @@ function Sparkle({ className }: { className: string }) {
   );
 }
 
+// Rose frame with a hand-torn edge (SVG turbulence), behind the GrowthCamp 2026 photo.
+function RoughFrame() {
+  return (
+    <>
+      <svg aria-hidden="true" className="absolute size-0">
+        <filter id="rough-edge">
+          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" />
+          <feDisplacementMap in="SourceGraphic" scale="7" />
+        </filter>
+      </svg>
+      <span aria-hidden="true" className="absolute inset-0 bg-rose [filter:url(#rough-edge)]" />
+    </>
+  );
+}
+
 function Hero() {
   return (
     <section aria-labelledby="about-title" className="bg-brand-green">
@@ -64,7 +80,7 @@ function Hero() {
           <div>
             <h1 id="about-title" className="type-h1 text-white">
               <Lines lines={aboutHero.title} />
-              <span className="block text-[#00ff6a]">{aboutHero.accent}</span>
+              <span className="block text-black">{aboutHero.accent}</span>
             </h1>
             <p className="mt-8 type-body text-white md:max-w-lg">{aboutHero.description}</p>
           </div>
@@ -74,7 +90,7 @@ function Hero() {
         </div>
         <p className="mt-10 text-center font-display text-xl font-bold italic leading-[1.3] text-white md:mt-16 md:text-[32px]">
           {aboutHero.tagline}
-          <span className="block text-[#dcff12] md:inline md:pl-3">{aboutHero.taglineAccent}</span>
+          <span className="block text-black md:inline md:pl-3">{aboutHero.taglineAccent}</span>
         </p>
       </div>
     </section>
@@ -86,9 +102,9 @@ function WhoWeAre() {
     <section aria-labelledby="who-title" className="overflow-hidden bg-white">
       <div className={`${container} pt-12 md:pt-24`}>
         <h2 id="who-title" className={`type-h2 ${ink}`}>{whoWeAre.title}</h2>
-        <p className={`mt-2 pl-2 font-body text-base font-semibold md:pl-1 md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
+        <p className={`mt-2 font-body text-base font-semibold md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
 
-        <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-12 md:grid md:grid-cols-[7fr_5fr] md:items-end md:gap-10">
+        <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-8 md:grid md:grid-cols-[7fr_5fr] md:items-center md:gap-10">
           <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-base leading-[1.45] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
             {whoWeAre.paragraph}
           </p>
@@ -96,11 +112,11 @@ function WhoWeAre() {
             src={whoPresenter}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 left-0 w-[150%] max-w-none opacity-50 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_92%)] md:static md:[mask-image:none] md:w-full md:max-w-[460px] md:justify-self-center md:opacity-90"
+            className="pointer-events-none absolute -top-10 left-0 w-[150%] max-w-none opacity-50 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_92%)] md:static md:[mask-image:none] md:w-full md:max-w-[400px] md:justify-self-center md:opacity-90"
           />
         </div>
 
-        <blockquote className="relative mt-10 border-l-4 border-crimson py-1 pl-5 md:mx-auto md:mt-16 md:max-w-3xl md:pl-8">
+        <blockquote className="relative mt-10 border-l-4 border-crimson py-1 pl-5 md:mt-12 md:max-w-3xl md:pl-8">
           <p className={`font-sub text-[22px] font-bold leading-[1.4] md:text-4xl md:leading-[1.3] ${ink}`}>{whoWeAre.quote}</p>
         </blockquote>
       </div>
@@ -130,8 +146,9 @@ function Journey() {
           </ol>
 
           <figure ref={revealRef} className="mx-auto mt-16 max-w-[320px] md:mt-0 md:max-w-none">
-            <div className="relative bg-white bg-[length:100%_100%] bg-no-repeat px-[6.5%] py-[10%]" style={{ backgroundImage: `url(${ornateFrame})` }}>
-              <img src={growthcamp2026} alt="Peserta GrowthCamp 2026 berfoto bersama di ruang kelas" loading="lazy" decoding="async" className="block aspect-[16/9] w-full object-cover" />
+            <div className="relative p-[3.5%]">
+              <RoughFrame />
+              <img src={growthcamp2026} alt="Peserta GrowthCamp 2026 berfoto bersama di ruang kelas" loading="lazy" decoding="async" className="relative block aspect-[16/9] w-full object-cover" />
             </div>
             <figcaption className="mt-2 text-center font-display text-base font-bold text-black md:text-xl">{ourJourney.photoCaption}</figcaption>
           </figure>
@@ -153,14 +170,19 @@ function Purpose() {
             <p className={`text-base font-semibold ${ink}`}>{ourPurpose.visionLabel}</p>
             <p className={`mt-4 font-sub text-[23px] font-bold leading-[1.43] md:text-[30px] ${ink}`}>{ourPurpose.vision}</p>
           </div>
-          <div ref={revealRef} className="rounded-[28px] border border-[#24272b] bg-paper-soft px-5 pb-8 pt-10 md:px-10 md:py-10">
-            <h3 className={`type-title ${ink}`}>{ourPurpose.missionLabel}</h3>
-            <ol className="mt-6 flex flex-col gap-7 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-8">
+          <div ref={revealRef} className="rounded-[28px] bg-brand-green px-5 pb-10 pt-8 text-white md:px-10 md:py-10">
+            <h3 className="font-display text-xl font-bold md:text-2xl">{ourPurpose.missionLabel}</h3>
+            <ol className="mt-8 flex flex-col">
               {ourPurpose.missions.map((mission, index) => (
-                <li key={mission.title} className="md:last:col-span-2">
-                  <span className={`block text-center text-sm font-semibold md:text-left ${ink}`}>{String(index + 1).padStart(2, "0")}</span>
-                  <h4 className={`type-title mt-1 ${ink}`}>{mission.title}</h4>
-                  <p className={`mt-2 text-base leading-[1.6] ${ink}`}>{mission.description}</p>
+                <li key={mission.title} className="relative grid grid-cols-[32px_1fr] gap-x-3 pb-8 last:pb-0">
+                  {index < ourPurpose.missions.length - 1 && (
+                    <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-11 w-0.5 rounded-full bg-white" />
+                  )}
+                  <span className={`flex size-8 items-center justify-center rounded-full text-sm font-bold ${index % 2 === 0 ? "bg-rose text-white" : "bg-white text-black"}`}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h4 className="type-title self-center">{mission.title}</h4>
+                  <p className="col-start-2 mt-4 text-base leading-[1.6]">{mission.description}</p>
                 </li>
               ))}
             </ol>
@@ -280,7 +302,7 @@ function Winners() {
                 className={`absolute h-auto ${winnerLayout[index].photo}`}
               />
               <figcaption
-                className={`absolute w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#8f8f8f]/85 px-2 py-2.5 text-center text-white md:rounded-2xl md:py-3 ${winnerLayout[index].label}`}
+                className={`absolute w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#24272b]/85 px-2 py-2.5 text-center text-white md:rounded-2xl md:py-3 ${winnerLayout[index].label}`}
               >
                 <span className="block font-display text-[17px] font-bold leading-tight text-[#ffe36e] md:text-2xl">{winner.name}</span>
                 <span className="hidden font-sub text-sm font-bold leading-snug md:block">{winner.award}</span>
@@ -339,7 +361,7 @@ function Closing() {
         <div className="mx-auto mt-8 flex max-w-xl flex-col gap-3 md:mt-10 md:flex-row md:justify-center md:gap-4">
           <CtaLink to={aboutClosing.actions[0].to} variant="rose" size="lg" fullWidth className="min-h-[52px] !border-crimson !bg-crimson text-base font-bold hover:!border-crimson-hover hover:!bg-crimson-hover md:w-auto md:px-10">
             {aboutClosing.actions[0].label}
-            <ArrowRight size={18} aria-hidden="true" />
+            <CtaArrow size={18} />
           </CtaLink>
           <CtaLink to={aboutClosing.actions[1].to} variant="white" size="lg" fullWidth className={`min-h-[52px] !border-brand-green text-base font-bold md:w-auto md:px-10 ${ink}`}>
             {aboutClosing.actions[1].label}

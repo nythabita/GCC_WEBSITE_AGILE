@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { ArrowRight, Check, ChevronDown, Menu, X } from "lucide-react";
+import { Check, ChevronDown, Menu, X } from "lucide-react";
 import { getSectionLabel, isPathActive, navigation, secondaryNavigation } from "../../data/navigation";
 import { logoGccColor } from "../../assets/brand";
 import CtaLink from "../UI/cta-link";
 import { useAuth } from "../../auth/AuthContext";
+import CtaArrow from "../UI/cta-arrow";
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center border-b-2 px-1 text-base font-semibold transition-colors duration-150 ${isActive ? "border-teal-deep text-nav-ink" : "border-transparent text-nav-ink/70 hover:text-nav-ink"}`;
@@ -173,11 +174,11 @@ export default function Navbar() {
             <div className="mt-6 flex flex-col gap-3">
               <CtaLink to="/programs" onClick={close} variant="rose" size="md" fullWidth className="text-sm">
                 <span className="flex-1 text-center">Pilih Program</span>
-                <ArrowRight size={18} aria-hidden="true" />
+                <CtaArrow size={18} />
               </CtaLink>
               <CtaLink to="/assessment" onClick={close} variant="outline" size="md" fullWidth className="border-teal-deep text-sm">
                 <span className="flex-1 text-center">Temukan Jalurmu</span>
-                <ArrowRight size={18} aria-hidden="true" />
+                <CtaArrow size={18} />
               </CtaLink>
             </div>
 
