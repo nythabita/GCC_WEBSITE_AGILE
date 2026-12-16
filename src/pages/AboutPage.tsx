@@ -104,16 +104,19 @@ function WhoWeAre() {
         <h2 id="who-title" className={`type-h2 ${ink}`}>{whoWeAre.title}</h2>
         <p className={`mt-2 font-body text-base font-semibold md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
 
-        <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-8 md:grid md:grid-cols-[7fr_5fr] md:items-center md:gap-10">
-          <p className={`relative z-10 w-[64%] rounded-[24px] border border-brand-green bg-white px-4 py-4 text-sm leading-[1.6] md:w-auto md:rounded-[28px] md:px-10 md:py-10 md:text-lg md:leading-[1.6] ${ink}`}>
+        <div className="-mr-6 mt-4 grid grid-cols-[58fr_42fr] items-end gap-2 md:mr-0 md:mt-8 md:grid-cols-[7fr_5fr] md:items-center md:gap-10">
+          <p className={`relative z-10 rounded-[20px] border border-brand-green bg-white px-3 py-3 text-[13px] leading-[1.5] md:rounded-[28px] md:rounded-[28px] md:px-10 md:py-10 md:text-lg md:leading-[1.6] ${ink}`}>
             {whoWeAre.paragraph}
           </p>
-          <img
-            src={whoPresenter}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 w-[44%] max-w-none [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)] md:static md:w-full md:max-w-[300px] md:justify-self-center"
-          />
+          {/* Mobile: the photo is as tall as the text box and sits partly behind it; md+: its own column. */}
+          <div className="relative self-stretch md:self-auto">
+            <img
+              src={whoPresenter}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 right-0 h-full w-auto max-w-none [mask-image:linear-gradient(to_bottom,#000_85%,transparent_100%)] md:static md:h-auto md:w-full md:max-w-[300px] md:mx-auto"
+            />
+          </div>
         </div>
 
         <blockquote className="relative mt-10 border-l-4 border-crimson py-1 pl-5 md:mt-12 md:max-w-3xl md:pl-8">
