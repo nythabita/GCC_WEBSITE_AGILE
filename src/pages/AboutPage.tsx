@@ -19,7 +19,7 @@ const container = "mx-auto w-full max-w-7xl px-6 md:px-10";
 const sectionTitle = ink;
 
 const valueStyles = {
-  green: { card: "bg-brand-green text-white", Icon: ArrowUpRight },
+  green: { card: "bg-brand-green text-[#24272b]", Icon: ArrowUpRight },
   rose: { card: "bg-rose text-white", Icon: Users },
   sun: { card: "bg-sun text-[#24272b]", Icon: Check },
 } as const;
@@ -78,17 +78,17 @@ function Hero() {
       <div className={`${container} pb-16 pt-10 md:pb-20 md:pt-20`}>
         <div className="md:grid md:grid-cols-[5fr_6fr] md:items-center md:gap-14">
           <div>
-            <h1 id="about-title" className="type-h1 text-white">
+            <h1 id="about-title" className="type-h1 text-forest">
               <Lines lines={aboutHero.title} />
               <span className="block text-black">{aboutHero.accent}</span>
             </h1>
-            <p className="mt-8 type-body text-white md:max-w-lg">{aboutHero.description}</p>
+            <p className={`mt-8 type-body md:max-w-lg ${ink}`}>{aboutHero.description}</p>
           </div>
           <div className="mt-8 rounded-[20px] border border-[#e6e1d6] bg-white p-3 shadow-[0_10px_30px_rgba(0,0,0,0.08)] md:mt-0 md:p-4">
             <img src={heroGroup} alt="Anggota GCC berfoto bersama di sebuah kafe" className="block aspect-[16/9] w-full rounded-xl object-cover" />
           </div>
         </div>
-        <p className="mt-10 text-center font-display text-xl font-bold italic leading-[1.3] text-white md:mt-16 md:text-[32px]">
+        <p className="mt-10 text-center font-display text-xl font-bold italic leading-[1.3] text-forest md:mt-16 md:text-[32px]">
           {aboutHero.tagline}
           <span className="block text-black md:inline md:pl-3">{aboutHero.taglineAccent}</span>
         </p>
@@ -105,7 +105,7 @@ function WhoWeAre() {
         <p className={`mt-2 pl-2 font-body text-base font-semibold md:pl-1 md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
 
         <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-12 md:grid md:grid-cols-[7fr_5fr] md:items-end md:gap-10">
-          <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-sm leading-[1.5] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
+          <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-base leading-[1.45] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
             {whoWeAre.paragraph}
           </p>
           <img
@@ -170,15 +170,15 @@ function Purpose() {
             <p className={`text-base font-semibold ${ink}`}>{ourPurpose.visionLabel}</p>
             <p className={`mt-4 font-sub text-[23px] font-bold leading-[1.43] md:text-[30px] ${ink}`}>{ourPurpose.vision}</p>
           </div>
-          <div ref={revealRef} className="rounded-[28px] bg-brand-green px-5 pb-10 pt-8 text-white md:px-10 md:py-10">
+          <div ref={revealRef} className="rounded-[28px] bg-brand-green px-5 pb-10 pt-8 text-[#24272b] md:px-10 md:py-10">
             <h3 className="font-display text-xl font-bold md:text-2xl">{ourPurpose.missionLabel}</h3>
             <ol className="mt-8 flex flex-col">
               {ourPurpose.missions.map((mission, index) => (
                 <li key={mission.title} className="relative grid grid-cols-[32px_1fr] gap-x-3 pb-8 last:pb-0">
                   {index < ourPurpose.missions.length - 1 && (
-                    <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-11 w-0.5 rounded-full bg-white" />
+                    <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-11 w-0.5 rounded-full bg-[#24272b]" />
                   )}
-                  <span className={`flex size-8 items-center justify-center rounded-full text-xs font-bold ${index % 2 === 0 ? "bg-rose text-white" : "bg-white text-black"}`}>
+                  <span className={`flex size-8 items-center justify-center rounded-full text-sm font-bold ${index % 2 === 0 ? "bg-rose text-white" : "bg-white text-black"}`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h4 className="type-title self-center">{mission.title}</h4>
@@ -302,7 +302,7 @@ function Winners() {
                 className={`absolute h-auto ${winnerLayout[index].photo}`}
               />
               <figcaption
-                className={`absolute w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#8f8f8f]/85 px-2 py-2.5 text-center text-white md:rounded-2xl md:py-3 ${winnerLayout[index].label}`}
+                className={`absolute w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#24272b]/85 px-2 py-2.5 text-center text-white md:rounded-2xl md:py-3 ${winnerLayout[index].label}`}
               >
                 <span className="block font-display text-[17px] font-bold leading-tight text-[#ffe36e] md:text-2xl">{winner.name}</span>
                 <span className="hidden font-sub text-sm font-bold leading-snug md:block">{winner.award}</span>
@@ -325,7 +325,7 @@ function People() {
     <section aria-labelledby="people-title" className="mt-14 bg-brand-green md:mt-20">
       <div className="bg-[linear-gradient(to_bottom,#53d4b4,#2ecba4)] pb-14 pt-12 md:pb-20 md:pt-20">
         <div className={container}>
-          <h2 id="people-title" className="type-h2 text-center text-white">{ourPeople.title}</h2>
+          <h2 id="people-title" className={`type-h2 text-center ${ink}`}>{ourPeople.title}</h2>
           <div className="relative mx-auto mt-10 w-[71%] max-w-[640px] md:mt-14">
             <Sparkle className="-right-[14%] -top-[10%] w-[22%]" />
             <div className="bg-white p-[3.6%] pb-[11%]">
@@ -341,8 +341,8 @@ function People() {
           <li key={division.title} className="relative isolate flex min-h-[160px] flex-col items-center justify-center overflow-hidden px-4 py-6 text-center md:min-h-[260px] md:px-8">
             <img src={divisionPhotos[division.photo]} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 -z-20 size-full object-cover" />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[#2ecba4]/80" />
-            <h3 className="type-h3 text-white">{division.title}</h3>
-            <p className="mt-2 max-w-[340px] type-body text-white">{division.description}</p>
+            <h3 className={`type-h3 ${ink}`}>{division.title}</h3>
+            <p className={`mt-2 max-w-[340px] type-body ${ink}`}>{division.description}</p>
           </li>
         ))}
       </ul>
