@@ -105,16 +105,21 @@ function WhoWeAre() {
         <p className={`mt-2 font-body text-base font-semibold md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
 
         <div className="-mr-6 mt-4 grid grid-cols-[58fr_42fr] items-end gap-2 md:mr-0 md:mt-8 md:grid-cols-[7fr_5fr] md:items-center md:gap-10">
-          <p className={`relative z-10 rounded-[20px] border border-brand-green bg-white px-3 py-3 text-[13px] leading-[1.5] md:rounded-[28px] md:rounded-[28px] md:px-10 md:py-10 md:text-lg md:leading-[1.6] ${ink}`}>
-            {whoWeAre.paragraph}
-          </p>
+          <div className="relative z-10 rounded-[20px] border border-brand-green bg-white px-3 pb-3 pt-5 shadow-[0_8px_24px_-12px_rgba(25,62,52,0.35)] md:rounded-[28px] md:px-10 md:pb-10 md:pt-12">
+            <span aria-hidden="true" className="absolute -top-5 left-3 font-display text-[64px] font-bold leading-none text-rose md:-top-9 md:left-8 md:text-[110px]">&ldquo;</span>
+            <p className={`text-[13px] leading-[1.5] md:text-lg md:leading-[1.6] ${ink}`}>{whoWeAre.paragraph}</p>
+          </div>
           {/* Mobile: the photo is as tall as the text box and sits partly behind it; md+: its own column. */}
-          <div className="relative self-stretch md:self-auto">
+          <div className="relative self-stretch md:mx-auto md:w-full md:max-w-[340px] md:self-auto">
+            {/* Arch backdrop with a dotted ring and a small accent circle, so the cut-out photo doesn't float on plain white. */}
+            <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-[82%] w-[92%] -translate-x-1/2 rounded-t-full bg-linear-to-b from-brand-green to-teal-deep md:h-[78%] md:w-[88%]" />
+            <span aria-hidden="true" className="absolute left-[2%] top-[8%] size-12 rounded-full border-2 border-dotted border-teal-deep md:size-20" />
+            <span aria-hidden="true" className="absolute right-0 top-[22%] size-4 rounded-full bg-rose md:size-6" />
             <img
               src={whoPresenter}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-0 h-full w-auto max-w-none [mask-image:linear-gradient(to_bottom,#000_85%,transparent_100%)] md:static md:h-auto md:w-full md:max-w-[300px] md:mx-auto"
+              className="pointer-events-none absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 md:relative md:left-auto md:h-auto md:w-[86%] md:translate-x-0 md:mx-auto"
             />
           </div>
         </div>
