@@ -105,14 +105,14 @@ function WhoWeAre() {
         <p className={`mt-2 font-body text-base font-semibold md:text-xl ${ink}`}>{whoWeAre.subtitle}</p>
 
         <div className="relative -mr-6 mt-1 pt-3 max-md:overflow-x-clip md:mr-0 md:pt-0 md:mt-8 md:grid md:grid-cols-[7fr_5fr] md:items-center md:gap-10">
-          <p className={`relative z-10 w-[57%] rounded-[28px] border border-brand-green bg-white px-3 pb-4 pt-3.5 text-base leading-[1.45] md:w-auto md:px-10 md:py-10 md:text-xl md:leading-[1.6] ${ink}`}>
+          <p className={`relative z-10 w-[64%] rounded-[24px] border border-brand-green bg-white px-4 py-4 text-sm leading-[1.6] md:w-auto md:rounded-[28px] md:px-10 md:py-10 md:text-lg md:leading-[1.6] ${ink}`}>
             {whoWeAre.paragraph}
           </p>
           <img
             src={whoPresenter}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 left-0 w-[150%] max-w-none opacity-50 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_92%)] md:static md:[mask-image:none] md:w-full md:max-w-[400px] md:justify-self-center md:opacity-90"
+            className="pointer-events-none absolute right-0 top-0 w-[44%] max-w-none [mask-image:linear-gradient(to_bottom,#000_70%,transparent_98%)] md:static md:w-full md:max-w-[300px] md:justify-self-center"
           />
         </div>
 
