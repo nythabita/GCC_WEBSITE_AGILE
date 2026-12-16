@@ -60,7 +60,7 @@ export default function ApplyPage() {
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                       <h3 id={`path-${card.slug}`} className="type-h3">{card.name}</h3>
                       {dark ? (
-                        <img src={logoGrowthWork} alt="Logo GrowthWork" className="w-[110px] shrink-0" />
+                        <img src={logoGrowthWork} alt="Logo GrowthWork" className="w-[110px] shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]" />
                       ) : (
                         <img src={logoGrowthClient} alt="Logo GrowthClient" className="w-[72px] shrink-0" />
                       )}

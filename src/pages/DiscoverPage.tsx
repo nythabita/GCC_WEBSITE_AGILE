@@ -31,8 +31,8 @@ const whyIcons = { structure: Goal, doing: BookOpen, people: Users } as const;
 // Logos inside the program cards.
 const programLogos: Record<DiscoverProgram["slug"], { src: string; alt: string; className: string }> = {
   growthcamp: { src: logoGrowthCamp, alt: "Logo GrowthCamp", className: "mr-1 w-[77px] md:mr-0 md:w-[96px]" },
-  // The GrowthWork artwork is white with a teal outline, so on the light card it sits on a forest tile.
-  growthwork: { src: logoGrowthWork, alt: "Logo GrowthWork", className: "w-[102px] rounded-lg bg-forest px-1.5 py-1" },
+  // The GrowthWork artwork is white, so on the light card it gets a dark shadow behind it.
+  growthwork: { src: logoGrowthWork, alt: "Logo GrowthWork", className: "w-[102px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)]" },
   growthclient: { src: logoGrowthClient, alt: "Logo GrowthClient", className: "w-[60px]" },
 };
 
