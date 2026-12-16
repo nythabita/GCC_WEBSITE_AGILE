@@ -31,7 +31,8 @@ const whyIcons = { structure: Goal, doing: BookOpen, people: Users } as const;
 // Logos inside the program cards.
 const programLogos: Record<DiscoverProgram["slug"], { src: string; alt: string; className: string }> = {
   growthcamp: { src: logoGrowthCamp, alt: "Logo GrowthCamp", className: "mr-1 w-[77px] md:mr-0 md:w-[96px]" },
-  growthwork: { src: logoGrowthWork, alt: "Logo GrowthWork", className: "w-[102px]" },
+  // The GrowthWork artwork is white with a teal outline, so on the light card it sits on a forest tile.
+  growthwork: { src: logoGrowthWork, alt: "Logo GrowthWork", className: "w-[102px] rounded-lg bg-forest px-1.5 py-1" },
   growthclient: { src: logoGrowthClient, alt: "Logo GrowthClient", className: "w-[60px]" },
 };
 
@@ -119,7 +120,7 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
   const logo = programLogos[program.slug];
   const titleId = `discover-program-${program.slug}`;
   return (
-    <article ref={revealRef} aria-labelledby={titleId} className="relative isolate flex flex-col overflow-hidden rounded-[15px] border border-white bg-brand-green px-[17px] pb-7 pt-5 text-white md:mx-auto md:w-full md:max-w-xl md:px-7 md:pt-7 lg:row-span-6 lg:mx-0 lg:grid lg:max-w-none lg:grid-rows-subgrid">
+    <article ref={revealRef} aria-labelledby={titleId} className="relative isolate flex flex-col overflow-hidden rounded-[15px] border border-white bg-paper px-[17px] pb-7 pt-5 text-[#24272b] md:mx-auto md:w-full md:max-w-xl md:px-7 md:pt-7 lg:row-span-6 lg:mx-0 lg:grid lg:max-w-none lg:grid-rows-subgrid">
       <img src={programCardBackground} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-10" />
       <div className="flex items-center justify-between gap-3 lg:row-start-1">
         <h3 id={titleId} className="type-h3">{program.name}</h3>
@@ -128,7 +129,7 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
       {program.status && (
         <p className="mt-4 w-fit rounded-full border border-[#f0d070] bg-[#f0d070] px-3 py-0.5 text-base font-bold text-[#24272b] lg:row-start-2">{program.status}</p>
       )}
-      <p className={`${program.status ? "mt-4 text-2xl" : "mt-3 text-[21px]"} font-display font-bold italic leading-[1.4] text-mist md:text-[22px] lg:row-start-3 lg:mt-4`}>
+      <p className={`${program.status ? "mt-4 text-2xl" : "mt-3 text-[21px]"} font-display font-bold italic leading-[1.4] text-black md:text-[22px] lg:row-start-3 lg:mt-4`}>
         {program.tagline.map((line) => <span key={line} className="block">{line}</span>)}
       </p>
       <div className="lg:row-start-4">
@@ -141,12 +142,9 @@ function DiscoverProgramCard({ program }: { program: DiscoverProgram }) {
           <li key={tag} className="rounded-full bg-sun px-2 py-0.5 text-base font-semibold leading-[21px] text-[#24272b]">{tag}</li>
         ))}
       </ul>
-      {/* Below lg the button is the berry-to-white sweep pill (same as "Explore GrowthCamp"); from lg it is white-to-berry. */}
-      <div className="mt-7 lg:hidden">
+      {/* Light card, so the berry pill (fills white on hover) is used at every width. */}
+      <div className="mt-7 lg:row-start-6">
         <DetailButton tone="berry" to={program.cta.to} label={program.cta.label} className="w-full" />
-      </div>
-      <div className="mt-7 hidden lg:row-start-6 lg:block">
-        <DetailButton to={program.cta.to} label={program.cta.label} className="w-full" />
       </div>
     </article>
   );
